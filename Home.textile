@@ -1,6 +1,10 @@
-h3.  Getting started
+h3.  Getting started (Unix)
 
-"wiki.github.com/meskyanichi/backup/getting-started":http://wiki.github.com/meskyanichi/backup/getting-started
+"http://wiki.github.com/meskyanichi/backup/getting-started-unix":http://wiki.github.com/meskyanichi/backup/getting-started-unix
+
+h3.  Getting started (Ruby on Rails)
+
+"http://wiki.github.com/meskyanichi/backup/getting-started-ruby-on-rails":http://wiki.github.com/meskyanichi/backup/getting-started-ruby-on-rails
 
 h3. Production Mode (important)
 
