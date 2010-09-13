@@ -1,5 +1,8 @@
 h3. You will most likely want to frequently run backups of either your database(s) and/or your assets.
 
+*I recommend reading my quick and easy guide on accomplishing this with Capistrano and Whenever!*
+"http://wiki.github.com/meskyanichi/backup/capistrano-whenever":http://wiki.github.com/meskyanichi/backup/capistrano-whenever
+
 What should you use to frequently make backups of your database(s) and/or assets? 
 Well, what I use to do this, and I love it, is the *"Whenever"* RubyGem, by Javan.
 
