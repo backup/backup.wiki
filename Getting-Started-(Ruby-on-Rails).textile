@@ -2,7 +2,11 @@ h2. Installation
 
 Well, this is ridiculously easy to set up! So let's do this.
 
-Installing the Backup gem
+You need *make* and the sqlite3 header files installed. On Debian/Ubuntu the following will install them:
+
+bc. sudo apt-get install libsqlite3-dev make
+
+Install the Backup gem
 
 bc. sudo gem install backup
 
