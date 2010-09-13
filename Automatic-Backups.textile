@@ -3,8 +3,7 @@ h3. Want to frequently run backups of either your database(s) and/or your files 
 *I recommend reading my quick and easy guide on accomplishing this with Capistrano and Whenever!*
 "http://wiki.github.com/meskyanichi/backup/capistrano-whenever":http://wiki.github.com/meskyanichi/backup/capistrano-whenever
 
-What should you use to frequently make backups of your database(s) and/or files and folders? 
-Well, what I use to do this, and I love it, is the *"Whenever"* Ruby Gem, by Javan.
+You can just use a Cronjob. What I use, however, is the Whenever Gem by Javan to handle that for me!
 
 h3. Javan's Whenever Gem Example
 
@@ -34,13 +33,14 @@ every 12.hours do
 end
 
 
-For more information on this gem and on how to use it:
+Ryan Bates has created a screencast for the *Whenever* Ruby Gem, watch it here, it's all you need to get it up and running:
+
+"http://railscasts.com/episodes/164-cron-in-ruby":http://railscasts.com/episodes/164-cron-in-ruby
+
+
+For more information about this gem, check out the following link:
 
 "http://github.com/javan/whenever":http://github.com/javan/whenever
 
-
-Also, Ryan Bates has created a screencast for the *Whenever* Ruby Gem, watch it here, it's all you need to get it up and running:
-
-"http://railscasts.com/episodes/164-cron-in-ruby":http://railscasts.com/episodes/164-cron-in-ruby
 
 *It's great!*
