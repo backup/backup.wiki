@@ -1,0 +1,59 @@
+Here's what I use in my Capistrano Deployment Recipes to handle Backup.
+
+Let me start by showing you the tasks I include inside my *deploy.rb*
+
+bc. namespace :deploy do
+  ###
+  desc "Setup the shared folder structure."
+  task :setup_shared do
+    run "mkdir #{shared_path}/db #{shared_path}/assets #{shared_path}/config"
+  end
+  ###
+  desc "Syncs the backup.sqlite3 to the server"
+  task :sync_backup_database do
+    system "rsync -vr --exclude='.DS_Store' db/backup.sqlite3 #{user}@#{ssh_address}:#{shared_path}/db/"
+  end
+  ###
+  desc "Sets up symbolic links."
+  task :setup_symlinks do
+    run "ln -nfs #{shared_path}/config/database.yml #{release_path}/config/database.yml"
+    run "ln -nfs #{shared_path}/db/production.sqlite3 #{release_path}/db/production.sqlite3"
+    run "ln -nfs #{shared_path}/db/backup.sqlite3 #{release_path}/db/backup.sqlite3"
+    run "ln -nfs #{shared_path}/assets #{release_path}/public/assets"
+  end
+  ###
+  desc "Update the crontab"
+  task :update_crontab, :roles => :db do
+    # If using Javan-Whenever RubyGem for CronTab management
+    #run "cd #{release_path} && whenever --update-crontab #{crontab_id}"
+  end
+  ###
+end
+
+And the Callbacks:
+
+bc. after 'deploy:setup',       'deploy:setup_shared'
+after 'deploy:update_code', 'deploy:setup_symlinks'
+after 'deploy:symlink',     'deploy:update_crontab'
+
+h3. The Explanation
+
+So these are the basic 4 tasks which you can use to handle Backup.
+
+*:setup_shared*
+With this, (which gets invoked after you run the *cap deploy:setup* initially to set up your deployment area on the production server), you create a few directories in the "shared_path" created by Capistrano. This is where some of your files will reside, like the *backup.sqlite3*.
+
+*:setup_symlinks*
+After deployment, this will create the symlinks for the specific files. One of them being *backup.sqlite3*. It is important that you place de *backup.sqlite3* file in the shared folder so it doesn't get overwritten after every deployment. This database is used by Backup to register what gets backed up and where. If this file were to be erased after every deployment (or overwritten or whatever), it would mean it does not know what resides on either S3 or your remote backup servers. Backup uses this database to determine how many files are stored, what category they belong to, the age of a file, and such. If this file is overwritten or erase after every deployment, chances are it will no longer (in the future) remove old file that were 'already' stored on for example, S3. (Of course you can manually remove them if this happens by accident). Just keep in mind you want, like if you were using your *production.sqlite3* database, to not overwrite it after every deployment, so keep it stashed in the *shared/db* path. This recipe will handle it though!
+
+*:sync_backup_database*
+Now this command is handy for when you are initially deploying your application and want to sync/copy the (already locally set up) backup.sqlite3 database to the production server's shared path. Note, that if you do this, you will most likely want to truncate the database before copying it to the shared/db path on the server. You can do so by running the following command:
+
+bc. rake backup:db:truncate:all
+
+This will ensure that there are no records stored inside the local backup.sqlite3 file. After the database has been truncated, can can issue the following command to copy it to the right location (in the shared path) on the production server:
+
+bc. cap deploy:sync_backup_database
+
+*:update_crontab*
+This isn't a task "dedicated" to, or "required" for *Backup*. But if you are using the Whenever RubyGem to manage the Crontab like I do, then after every deployment, this task will update the crontab on your production server, based on the specifications inside the *config/schedule.rb*. Check out "http://github.com/javan/whenever":http://github.com/javan/whenever for more information on this gem.
