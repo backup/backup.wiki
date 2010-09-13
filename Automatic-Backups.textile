@@ -15,6 +15,7 @@ bc. every 2.hours do
 end
 
 The above, once deployed on the remote server, will update the crontab to backup the MySQL database every 2 hours.
+
 If you wish to back up your MySQL database as well as some other files such as "user uploaded content", you could do something like this:
 
 bc. every 2.hours do
