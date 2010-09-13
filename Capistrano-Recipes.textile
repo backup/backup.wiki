@@ -25,7 +25,7 @@ bc. namespace :deploy do
   desc "Update the crontab"
   task :update_crontab, :roles => :db do
     # If using Javan-Whenever RubyGem for CronTab management
-    #run "cd #{release_path} && whenever --update-crontab #{crontab_id}"
+    #run "cd #{release_path} && whenever --update-crontab my_application_name"
   end
   ###
 end
