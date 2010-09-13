@@ -1,6 +1,6 @@
 h2. What is "Backup"?
 
-Backup is a RubyGem written for Rails to (easily) handle backing up your database files and assets.
+"Backup" is a RubyGem written for Rails to (easily) handle backing up your database files and assets to either Amazon S3, or any other server using SSH.
 
 h3. Backup makes use of two storage methods:
 
