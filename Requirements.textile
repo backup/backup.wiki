@@ -1,6 +1,6 @@
 h3. Ruby on Rails
 
-Backup requires Ruby on Rails version 2.3.x or later.
+If you are using the Rails Environment, Backup requires Ruby on Rails version 2.3.x or later.
 
 h3. Note
 
