@@ -12,3 +12,42 @@ So just make sure, in any way you want, to just put it in the "shared/db" folder
 
 I have a Wiki page on working with Capistrano for Backup:
 "http://wiki.github.com/meskyanichi/backup/capistrano-recipes":http://wiki.github.com/meskyanichi/backup/capistrano-recipes
+
+h2. What has been recorded to it? How can I see?
+
+Simple. Start up the console:
+
+bc. ./script/console
+
+And issue the following command for S3:
+
+bc. Backup::BackupRecord::S3.all
+
+Or the following command for SSH:
+
+bc. Backup::BackupRecord::SSH.all
+
+This will read from the "RAILS_ROOT/db/backup.sqlite3" file. It acts like an ActiveRecord object.
+You can add conditions to the *.all* scope.
+
+Example:
+
+bc. Backup::BackupRecord::S3.all(:conditions => {:index => 2, :adapter => "mysql"}) # etc..
+
+h3. Showing the result more elegantly!
+
+*Hirb*
+I love this gem, check it out: "http://github.com/cldwalker/hirb/":http://github.com/cldwalker/hirb/
+
+This will make displaying your records a LOT nicer! It works as following, (after installing the gem)
+
+bc. sudo gem install cldwalker-hirb --source http://gems.github.com
+
+Once again, open the console and execute the following:
+
+bc. require 'hirb'
+Hirb.enable
+Backup::BackupRecord::S3.all
+Backup::BackupRecord::SSH.all
+
+Now it's nicely formatted in a table-like structure! 
