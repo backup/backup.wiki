@@ -22,6 +22,21 @@ I built in a simple class (called: Custom) that will allow you to manually creat
 h3. Encryption
 
 Backup also provides encryption. Adding a single line to one of the configuration files will enable encryption for your backups!
+This is what that line looks like:
+
+bc. encrypt: my_secret_password
+
+Now all backups will be encrypted with the specified password.
+
+
+h3. Backup Cleaning
+
+Backup has the ability to clean up old backup files. If you don't feel the need to have more than 120 backups on your S3 account then you can easily specify so! It's as simple as adding this line to your configuration file. (or rather, uncommenting it)
+
+bc. keep_backups: 120 
+
+It will now automagically remove the oldest backup from for example, S3, when the 121st backup gets uploaded.
+
 
 h2. Why?
 
