@@ -24,7 +24,7 @@ h2.  Capistrano, Whenever!
 
 h2.  Understanding "The Backup Database"
 
-"wiki.github.com/meskyanichi/backup/the-backup-database":wiki.github.com/meskyanichi/backup/the-backup-database
+"wiki.github.com/meskyanichi/backup/the-backup-database":http://wiki.github.com/meskyanichi/backup/the-backup-database
 
 h2.  Trouble Shooting
 
