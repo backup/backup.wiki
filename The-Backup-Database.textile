@@ -15,18 +15,18 @@ bc. ./script/console
 
 And issue the following command for S3:
 
-bc. Backup::BackupRecord::S3.all
+bc. Backup::Record::S3.all
 
 Or the following command for SSH:
 
-bc. Backup::BackupRecord::SSH.all
+bc. Backup::Record::SCP.all
 
 This will read from the "RAILS_ROOT/db/backup.sqlite3" file. It acts like an ActiveRecord object.
 You can add conditions to the *.all* scope.
 
 Example:
 
-bc. Backup::BackupRecord::S3.all(:conditions => {:index => 2, :adapter => "mysql"}) # etc..
+bc. Backup::Record::S3.all(:conditions => {:trigger => "my-mysql-backup"})
 
 h3. Showing the result more elegantly!
 
@@ -41,7 +41,7 @@ Once again, open the console and execute the following:
 
 bc. require 'hirb'
 Hirb.enable
-Backup::BackupRecord::S3.all
-Backup::BackupRecord::SSH.all
+Backup::Record::S3.all
+Backup::Record::SCP.all
 
 Now it's nicely formatted in a table-like structure! 
