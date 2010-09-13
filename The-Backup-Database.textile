@@ -33,7 +33,7 @@ h3. Showing the result more elegantly!
 *Hirb*
 I love this gem, check it out: "http://github.com/cldwalker/hirb/":http://github.com/cldwalker/hirb/
 
-This will make displaying your records a LOT nicer! It works as following, (after installing the gem)
+This will make displaying your records a LOT nicer! It works as follows, (after installing the gem)
 
 bc. sudo gem install cldwalker-hirb --source http://gems.github.com
 
