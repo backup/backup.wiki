@@ -27,11 +27,5 @@ Truncates everything.
 
 bc. rake backup:truncate_all
 
-Automatically sets up Backup for Capistrano on deployment and maintains symlinks!
-This is used in production environment when using Capistrano.
-Refer to "http://wiki.github.com/meskyanichi/backup/capistrano-recipes":http://wiki.github.com/meskyanichi/backup/capistrano-recipes
-
-bc. rake backup:setup:capistrano
-
 *For more information on this so called "Backup" database, check this out:*
 "http://wiki.github.com/meskyanichi/backup/the-backup-database":http://wiki.github.com/meskyanichi/backup/the-backup-database
