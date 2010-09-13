@@ -21,3 +21,23 @@ h3. Setting Up A Key For SSH
 Please refer to my Wiki page to learn how to set up a key for SSH:
 
 "http://wiki.github.com/meskyanichi/backup/setting-up-a-key-for-ssh":http://wiki.github.com/meskyanichi/backup/setting-up-a-key-for-ssh
+
+h3. OpenSSL
+
+Backup uses OpenSSL to encrypt the backup files.
+If you are running on a Mac or Linux machine, you most likely already have this installed.
+
+h3. SSH, SCP
+
+Backup uses SSH/SCP to manage files on a remote server. Be sure to have it installed.
+If you are running on a Mac or Linux machine, you most likely already have this installed.
+
+h3. Gems
+
+The gems required are installed when installing Backup:
+
+* aws-s3
+* net-ssh
+* net-scp
+
+These should already be installed if you have Backup installed.
