@@ -1,3 +1,6 @@
+
+h3. The Backup Deployment Recipe. Easy as can be!
+
 Copy/Paste the following snippets into your *config/deploy.rb*
 
 bc. namespace :deploy do
@@ -24,23 +27,23 @@ Remember how I said I didn't want this gem to force the user (me, you, etc) to d
 Just copy/paste the two snippets above into your config/deploy.rb file and you're done.
 (As of Backup version 1.3.1)
 
-h2. Whenever Crontab Update Recipe
+h2. Whenever Gem's Crontab Update Recipe
+
+If you're using the Whenever RubyGem, you can use the following command to update the crontab on the production server.
 
 *config/deploy.rb*
 
 bc. namespace :deploy do
-  ###
     desc "Update the crontab"
     task :update_crontab, :roles => :db do
       # If using Javan-Whenever RubyGem for CronTab management
       #run "cd #{release_path} && whenever --update-crontab my_application_name"
     end
-  ###
 end
-
-*And the callback:*
 
 bc. after 'deploy:symlink', 'deploy:update_crontab'
 
 *:update_crontab*
-This isn't a task "dedicated" to, or "required" for *Backup*. But if you are using the Whenever RubyGem to manage the Crontab like I do, then after every deployment, this task will update the crontab on your production server, based on the specifications inside the *config/schedule.rb*. Check out "http://github.com/javan/whenever":http://github.com/javan/whenever for more information on this gem.
+This isn't a task "dedicated" to, or "required" for *Backup*. But if you are using the Whenever RubyGem to manage the Crontab like I do, then after every deployment, this task will update the crontab on your production server, based on the specifications inside the *config/schedule.rb*.
+
+Check out "http://github.com/javan/whenever":http://github.com/javan/whenever for more information on this gem.
