@@ -33,6 +33,36 @@ bc. backup "my-trigger" do
   keep_backups :all
 end
 
+h3. Email Notifications
+
+The *notify* method takes a boolean true or false. When active, it will look at the *notifier_settings* block for your email configuration.
+
+bc. backup "my-trigger" do
+  notify true
+  # OR
+  notify false
+end
+
+h3. Notifier Settings
+
+Just fill in the values correctly. This is only required if you want to be sent email notifications on successfully created backups. To enable notifications for a particular backup, set the *notify* method to *true* inside one of the backup settings. (see the example above)
+
+bc.. notifier_settings do
+
+  to    "example1@gmail.com"
+  from  "example2@gmail.com"
+
+  smtp do
+    host            "smtp.gmail.com"
+    port            "587"
+    username        "example1@gmail.com"
+    password        "example1password"
+    authentication  "plain"
+    domain          "localhost.localdomain"
+    tls             true
+  end
+
+end
 
 h2. Adapters
 
@@ -168,6 +198,8 @@ bc. backup "my-trigger" do
   encrypt_with_password "my-secret-password" # or false (boolean)
   # Backup Cleaning
   keep_backups 25 # or :all
+  # Enable Email Notifications
+  notify true
 end
 
 *Just combine a single adapter with a single storage method and optional (multiple) global options.*
@@ -210,17 +242,18 @@ bc..
 #  - Custom
 #
 # STORAGE METHODS
-#  - S3 (Amazon)
-#  - SCP (Remote Server)
-#  - FTP (Remote Server)
-#  - SFTP (Remote Server)
+#  - S3     (Amazon)
+#  - SCP    (Remote Server)
+#  - FTP    (Remote Server)
+#  - SFTP   (Remote Server)
 #
 # GLOBAL OPTIONS
 #  - Keep Backups (keep_backups)
 #  - Encrypt With Pasword (encrypt_with_password)
+#  - Notify (notify)
 #
 #  This is the "decrypt" command for all encrypted backups:
-#    openssl enc -des-cbc -d -in encrypted_file -out decrypted_file
+#    sudo backup --decrypt /path/to/encrypted/file
 #
 # Each Backup Setting can contain:
 # - 1 Adapter
@@ -229,8 +262,33 @@ bc..
 #
 # The combination of these, however, do not matter! So experiment with it.
 # 
+# You can also let Backup notify you by email on successfully created backups.
+# - Just uncomment the block of code below (notifier_settings) and fill in your credentials.
+# - Then for set "notify" to "true" in each (backup) block you wish to be notified of.
+# 
 # For more information on "Backup", please refer to the wiki on github
 #   http://wiki.github.com/meskyanichi/backup/configuration-file
+
+
+# Notifier
+#   Uncomment this if you want to enable notification by email on successful backup runs
+#   You will also have to set "notify true" inside each backup block below to enable it for that particular backup
+# notifier_settings do
+#   
+#   to    "example1@gmail.com"
+#   from  "example2@gmail.com"
+#   
+#   smtp do
+#     host            "smtp.gmail.com"
+#     port            "587"
+#     username        "example1@gmail.com"
+#     password        "example1password"
+#     authentication  "plain"
+#     domain          "localhost.localdomain"
+#     tls             true
+#   end
+# 
+# end
 
 
 # Initialize with:
@@ -249,16 +307,19 @@ backup 'mysql-backup-s3' do
     #   port    '80'
     #   socket  '/tmp/socket.sock'
     # end
+    # additional_options '--single-transaction  --quick'
   end
 
   storage :s3 do
     access_key_id     'access_key_id'
     secret_access_key 'secret_access_key'
     bucket            '/bucket/backups/mysql/'
+    use_ssl           true
   end
 
   keep_backups 25
   encrypt_with_password 'password'
+  notify false
 
 end
 
@@ -278,6 +339,7 @@ backup 'postgresql-backup-scp' do
     #   port    '80'
     #   socket  '/tmp/socket.sock'
     # end
+    # additional_options '--clean --blobs'
   end
 
   storage :scp do
@@ -289,6 +351,7 @@ backup 'postgresql-backup-scp' do
 
   keep_backups :all
   encrypt_with_password false
+  notify false
 
 end
 
@@ -299,7 +362,6 @@ backup 'archive-backup-ftp' do
 
   adapter :archive do
     files ["#{RAILS_ROOT}/log", "#{RAILS_ROOT}/db"]
-    # files "#{RAILS_ROOT}/log"
   end
 
   storage :ftp do
@@ -311,6 +373,7 @@ backup 'archive-backup-ftp' do
 
   keep_backups 10
   encrypt_with_password false
+  notify false
 
 end
 
@@ -335,5 +398,6 @@ backup 'custom-backup-sftp' do
 
   keep_backups :all
   encrypt_with_password 'password'
+  notify false
 
 end
