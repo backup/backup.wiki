@@ -6,6 +6,10 @@ bc. backup --help
 
 This will obviously display a list of available commands/options.
 
+*Here's a Wiki page containing all of them as well:*
+
+"wiki.github.com/meskyanichi/backup/utility-commands":http://wiki.github.com/meskyanichi/backup/utility-commands
+
 
 h2. Setting up and using Backup!
 
