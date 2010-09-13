@@ -25,4 +25,4 @@ h3. Setting Up A Key For SSH
 
 Please refer to my Wiki page to learn how to set up a key for SSH:
 
-http://wiki.github.com/meskyanichi/backup/setting-up-a-key-for-ssh
+[http://wiki.github.com/meskyanichi/backup/setting-up-a-key-for-ssh]http://wiki.github.com/meskyanichi/backup/setting-up-a-key-for-ssh
