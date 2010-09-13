@@ -36,6 +36,7 @@ h3. Gems
 
 The gems required are installed when installing Backup:
 
+* sqlite3-ruby
 * aws-s3
 * net-ssh
 * net-scp
