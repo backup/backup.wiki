@@ -1,25 +1,16 @@
 *My Backup Gem*
 
-<pre>
-# GemCutter Version
-sudo gem install backup
-# GitHub Version
-sudo gem install meskyanichi-backup
-</pre>
+bc. sudo gem install backup --source http://gemcutter.org
 
 *AWS-S3 Gem*
 
-<pre>
-# Will be installed automatically when installing the "Gem" version of "Backup"
+bc. # Will be installed automatically when installing the "Gem" version of "Backup"
 sudo gem install aws-s3
-</pre>
 
 *Whenever Gem* (Screencast: "http://railscasts.com/episodes/164-cron-in-ruby":http://railscasts.com/episodes/164-cron-in-ruby)
 
-<pre>
-# For easy Cronjob Management
+bc. # For easy Cronjob Management
 sudo gem install javan-whenever
-</pre>
 
 *Amazon S3 Account Creation*
 "http://aws.amazon.com/s3":http://aws.amazon.com/s3
