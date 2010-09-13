@@ -1,0 +1,135 @@
+h2. Installation
+
+Well, this is ridiculously easy to set up! So let's do this.
+
+Installing the Backup gem
+
+bc. sudo gem install backup
+
+Adding it to the *config/environment.rb* file
+
+bc. config.gem "backup"
+
+Once that's done, run the following command from the "root" of your Rails App
+
+bc. ./script/generate backup
+
+This will generate thee files:
+* db/migrate/create_backup_tables
+* config/backup.rb
+* lib/tasks/backup/backup.rake
+
+First, migrate the database using the migration the generator provided, like so:
+
+bc. rake db:migrate
+
+This will create one table in your application's database, called *backup*.
+
+This table will be utilized by Backup to store records of backed up data.
+
+h3. Now we can start using Backup! Let's configure our *config/backup.rb* file.
+
+So open the *config/backup.rb* file which was also generated and you will see some information (comments).
+There are also two example "backup settings" in this generated file. Basically they provide you will all the currently available backup adapters and options. So you can just copy/modify/cut/paste/whatever these to your liking.
+
+*Let me give two quick examples of "backup settings".*
+
+*This is a Backup Setting for backing up my logs to Amazon S3*
+
+bc. backup 'my-log-example' do
+  adapter :archive do
+    files "#{RAILS_ROOT}/log"
+  end
+  storage :s3 do
+    access_key_id     'access_key_id'
+    secret_access_key 'secret_access_key'
+    bucket            '/bucket/backups/logs/'
+  end
+  keep_backups 30
+  encrypt_with_password false
+end
+
+*This is a Backup Setting for backing up my MySQL database to a Remove Server*
+
+bc. backup 'my-mysql-example' do
+  adapter :mysql do
+    user      "user"
+    password  "password"
+    database  "mydatabase"
+  end
+  storage :scp do
+    ip        "example.com"
+    user      "user"
+    password  "password"
+    path      "/var/backups/mysql"
+  end
+  keep_backups :all
+  encrypt_with_password "myencryptionpassword"
+end
+
+I have two *"backup settings"* defined inside my *config/backup.rb* file. You can add as many of these "backup settings" as you like inside of here. The key to running one of these individually is the *"trigger"*, which is the first argument of each *"backup setting block"*.
+
+h3. For a full list of "adapters, storage methods and options", check out this page:
+"http://wiki.github.com/meskyanichi/backup/configuration-file":http://wiki.github.com/meskyanichi/backup/configuration-file
+
+So how do we run these backup settings?
+
+*This command will run the backup setting which has the trigger "my-log-example".*
+
+bc. rake backup:run trigger='my-log-example'
+
+*This command will run the backup setting which has the trigger "my-mysql-example".*
+
+bc. rake backup:run trigger='my-mysql-example'
+
+h3. Run rake tasks with RAILS_ENV=production when your application has been deployed!
+"http://wiki.github.com/meskyanichi/backup/production-mode":http://wiki.github.com/meskyanichi/backup/production-mode
+
+
+To see what other backup rake tasks you have at your disposal, issue the following command:
+
+bc. rake -T
+
+Here's a list of the available rake tasks:
+"http://wiki.github.com/meskyanichi/backup/rake-tasks":http://wiki.github.com/meskyanichi/backup/rake-tasks
+
+h2. And that's it! More in depth info on optional options below!
+
+h3. Encryption
+
+If you wish to encrypt whatever you are backing up, just add this to the "backup setting".
+
+bc. encrypt_with_password "mypassword"
+
+If you do not wish to encrypt your backups for a specific "backup setting", change the value to *false* like so:
+
+bc. encrypt_with_password false
+
+ *To decrypt a file that has been encrypted, you can issue the following command:*
+bc. openssl enc -des-cbc -d -in encrypted_file -out decrypted_file
+
+
+It will then prompt you for your password, (which is the password specified in the adapter configuration). Fill it in and hit return. Your file will be decrypted and you can now open it regularly.
+
+If you're having some issues, please refer to the *Troubleshooting* Wiki Page to see if there's a solution for this:
+"http://wiki.github.com/meskyanichi/backup/troubleshooting":http://wiki.github.com/meskyanichi/backup/troubleshooting
+
+
+h3. Backup Cleaning (keep_backups)
+
+The "keep_backups" is a method you can use to make backup limit the amount of storage backups on Amazon or any other location you store your backups on.
+
+If you for example specify you want only 25 backups to remain stored, you can accomplish this by adding this option to your "backup setting"
+
+bc. keep_backups 25
+
+What happens now is that when the 26th backup gets pushed to the storage location, the *oldest* backup gets deleted.
+If you don't want to specify a limit of backups to store, you can provide the following value to the keep_backups option.
+
+bc. keep_backups :all
+
+Now Backup will not delete any backups when new ones get pushed to the storage location. However, if you have for example 50 backups already stored on a remote location such as Amazon S3, and you then adjust the "backup setting" to only allowed up to 25 backups again, like so:
+
+bc. keep_backups 25
+
+Then, the next time a backup (the 51st) gets pushed to, in this case, Amazon S3, the *OLDEST* 26 backups will be deleted so that you only have 25.
