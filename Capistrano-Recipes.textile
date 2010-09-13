@@ -1,32 +1,3 @@
-h3. The Backup Deployment Recipe. Easy as can be!
-
-__(As of Backup version 1.3.1)__
-
-Copy/Paste the following snippets into your *config/deploy.rb*
-
-bc. namespace :deploy do
-  task :setup_backup do
-    run "cd #{release_path} && rake backup:setup:capistrano"
-  end
-end
-
-bc. after 'deploy:update_code', 'deploy:setup_backup'
-
-h3. The Explanation
-
-(I initially had a LOT of explanation on this, since what YOU had to do, was a little more complex).
-Remember how I said I didn't want this gem to force the user (me, you, etc) to do a lot of work and take a lot of time to set up? Right. So I was actually not satisfied with how I had to set up more than I wanted to. So now I present you with a Rake Task that will handle the following:
-
-* Ensures the presence of the shared/db folder
-* Makes sure the backup.sqlite3 is present, if not, it will make it present
-* Creates a symbolic link from the shared/db/backup.sqlite3 to the current/db/backup.sqlite3
-* Every deployment, it will ensure that the symbolic link will be re-created
-
-*This is basically everything that needs to be done. Now you won't have to go out of your way to manually put that backup.sqlite3 on the server in the shared path and create more "deployment" tasks to create symlinks, neither will you have to make sure your "development" environment's backup.sqlite3 does not overwrite that of the production server, no need to add the sqlite3 file to the .gitignore, and what not. The Rake Task handles it all!*
-
-*Bottom Line*
-Just copy/paste the two snippets above into your config/deploy.rb file and you're done.
-
 h2. Whenever Gem's Crontab Update Recipe
 
 If you're using the Whenever RubyGem, you can use the following command to update the crontab on the production server.
