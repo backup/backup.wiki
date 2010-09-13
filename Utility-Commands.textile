@@ -35,14 +35,14 @@ Destroys all records for the specified "trigger", including the physical files o
 
 bc. sudo backup --destroy [trigger]
 
-Destroys all records for the specified "trigger", including the physical files on s3 or the remote server.
+Destroys all records, including the physical files on s3 or the remote server.
 
 bc. sudo backup --destroy-all
 
-Truncates all records for the specified "trigger", excluding the physical files on s3 or the remote server.
+Truncates all records for the specified "trigger", does not delete the physical files on s3 or the remote server.
 
 bc. sudo backup --truncate [trigger]
 
-Truncates everything.
+Truncates all records, does not delete the physical files on s3 or the remote server.
 
 bc. sudo backup --truncate-all
