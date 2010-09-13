@@ -32,13 +32,6 @@ Notice the *file: production_database_x.sqlite3*. There are three different prod
 
 So (at least for now) be sure never to swap the order of the adapter settings. You CAN change them, but you should ONLY do so if you are for example "resetting" everything, meaning you truncate the database and remove the files from S3. Though, you can always APPEND more settings. So if you'd like to add a 4th sqlite3 backup setting, this will not cause problems. So that'd look something like this:
 
-h2. The Order Matters!
-
-What I mean by this, is that when you configure your s3.yml and ssh.yml file, you should *never* "re-order" the adapter settings order.
-ok... What?
-
-*I mean, let's assume you have the following set up in your s3.yml*
-
 bc. sqlite3:
   -
     file: production_database_1.sqlite3
@@ -70,8 +63,6 @@ bc. sqlite3:
       bucket: my_bucket
 
 *This is no problem. Just don't go change the order after you're already running backups, unless you want to fully restart backing up, truncate the database and remove the physical files from S3 or your backup server, and start clean.*
-
-
 
 
 h2. MySQL
