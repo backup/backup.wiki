@@ -184,6 +184,7 @@ bc. ./script/generate backup
 
 bc.. 
 
+
 # Backup Configuration File
 # 
 # Use the "backup" block to add backup settings to the configuration file.
@@ -215,10 +216,15 @@ bc..
 #  - Keep Backups (keep_backups)
 #  - Encrypt With Pasword (encrypt_with_password)
 #
+#  This is the "decrypt" command for all encrypted backups:
+#    openssl enc -des-cbc -d -in encrypted_file -out decrypted_file
+#
 # Each Backup Setting can contain:
 # - 1 Adapter
 # - 1 Storage Method
 # - Multiple Global Options
+#
+# The combination of these, however, do not matter! So experiment with it.
 # 
 # For more information on "Backup", please refer to the wiki on github
 #   http://wiki.github.com/meskyanichi/backup/configuration-file
@@ -289,7 +295,7 @@ end
 backup 'archive-backup-ftp' do
 
   adapter :archive do
-    files ["#{RAILS_ROOT}/log", "#{RAILS_ROOT}/public/assets"]
+    files ["#{RAILS_ROOT}/log", "#{RAILS_ROOT}/db"]
     # files "#{RAILS_ROOT}/log"
   end
 
