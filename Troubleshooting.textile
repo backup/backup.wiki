@@ -1,3 +1,79 @@
+h2. The Order Matters!
+
+What I mean by this, is that when you configure your *s3.yml* and *ssh.yml* file, you should *never* "re-order" the adapter settings order.
+ok... What?
+
+*I mean, let's assume you have the following set up in your s3.yml*
+
+bc. sqlite3:
+  -
+    file: production_database_1.sqlite3
+    path: ':rails_root/db'
+    s3:
+      access_key_id: my_access_key_id
+      secret_access_key: my_secret_access_key
+      bucket: my_bucket
+  -
+    file: production_database_2.sqlite3
+    path: ':rails_root/db'
+    s3:
+      access_key_id: my_access_key_id
+      secret_access_key: my_secret_access_key
+      bucket: my_bucket
+  -
+    file: production_database_3.sqlite3
+    path: ':rails_root/db'
+    s3:
+      access_key_id: my_access_key_id
+      secret_access_key: my_secret_access_key
+      bucket: my_bucket
+
+Notice the *file: production_database_x.sqlite3*. There are three different production sqlite3 databases set up. What Backup does when it reads this and records it to the backup.sqlite3 database, is it "indexes" each record by each "setting" in the sqlite3 adapter. So in this case we have "3" settings. When you for example swap *file: production_database_1.sqlite3*'s position, for *file: production_database_2.sqlite3*, Backup will still of course, backup the databases as it should. However, now *production_database_1.sqlite3* will be indexed as if it were *production_database_2.sqlite3* and vice versa. This will result into "improper" file deletion on S3 or any other Backup Server.
+
+So (at least for now) be sure never to swap the order of the adapter settings. You CAN change them, but you should ONLY do so if you are for example "resetting" everything, meaning you truncate the database and remove the files from S3. Though, you can always APPEND more settings. So if you'd like to add a 4th sqlite3 backup setting, this will not cause problems. So that'd look something like this:
+
+h2. The Order Matters!
+
+What I mean by this, is that when you configure your s3.yml and ssh.yml file, you should *never* "re-order" the adapter settings order.
+ok... What?
+
+*I mean, let's assume you have the following set up in your s3.yml*
+
+bc. sqlite3:
+  -
+    file: production_database_1.sqlite3
+    path: ':rails_root/db'
+    s3:
+      access_key_id: my_access_key_id
+      secret_access_key: my_secret_access_key
+      bucket: my_bucket
+  -
+    file: production_database_2.sqlite3
+    path: ':rails_root/db'
+    s3:
+      access_key_id: my_access_key_id
+      secret_access_key: my_secret_access_key
+      bucket: my_bucket
+  -
+    file: production_database_3.sqlite3
+    path: ':rails_root/db'
+    s3:
+      access_key_id: my_access_key_id
+      secret_access_key: my_secret_access_key
+      bucket: my_bucket
+  -
+    file: production_database_4.sqlite3
+    path: ':rails_root/db'
+    s3:
+      access_key_id: my_access_key_id
+      secret_access_key: my_secret_access_key
+      bucket: my_bucket
+
+*This is no problem. Just don't go change the order after you're already running backups, unless you want to fully restart backing up, truncate the database and remove the physical files from S3 or your backup server, and start clean.*
+
+
+
+
 h2. MySQL
 
 If you are trying to use the MySQL adapter to create a backup of your MySQL database and it returns something like:
