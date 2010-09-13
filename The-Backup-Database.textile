@@ -7,15 +7,23 @@ Simple. Start up the console:
 
 bc. ./script/console
 
-And issue the following command for S3:
+Issue the following command for *S3*:
 
 bc. Backup::Record::S3.all
 
-Or the following command for SSH:
+Issue the following command for *SCP*:
 
 bc. Backup::Record::SCP.all
 
-Example:
+Issue the following command for *SFTP*:
+
+bc. Backup::Record::SFTP.all
+
+Issue the following command for *FTP*:
+
+bc. Backup::Record::FTP.all
+
+*Example:*
 
 bc. Backup::Record::S3.all(:conditions => {:trigger => "my-mysql-backup"})
 
@@ -34,5 +42,7 @@ bc. require 'hirb'
 Hirb.enable
 Backup::Record::S3.all
 Backup::Record::SCP.all
+Backup::Record::SFTP.all
+Backup::Record::FTP.all
 
 Now it's nicely formatted in a table-like structure! 
