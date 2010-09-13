@@ -18,10 +18,20 @@ You can get an account here: "http://aws.amazon.com/s3":http://aws.amazon.com/s3
 This storage method requires the aws-s3 gems.
 These are automatically installed when installing the backup gem.
 
-h3. Using SCP/SSH
+h3. Using SCP/SSH/SFTP/FTP
 
-This storage method require the net-ssh and net-scp gems. 
+This storage method require the net-ssh, net-scp and net-sftp gems. 
 These are automatically installed when installing the backup gem.
+
+h3. Pony / Email
+
+For email notifications the Pony gem is required.
+This is automatically installed when you install the backup gem.
+
+h3. Active Record
+
+Backup uses Active Record to interact with the database.
+This will be installed automatically when installing backup.
 
 h3. Setting Up A Key For SCP/SSH (optional)
 
@@ -42,5 +52,6 @@ The gems required are installed when installing Backup:
 * net-ssh
 * net-scp
 * net-sftp
+* activerecord
 
 *Again, these should already be installed if you have Backup installed, as they are dependencies and will be installed when you install Backup.*
