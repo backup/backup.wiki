@@ -6,66 +6,32 @@ It will generate a bunch of rake tasks. Here I want to show you what you have at
 
 h3. Rake Tasks for backing up
 
-bc. rake backup:s3:mysql
+Run Backup Procedure.
+You must pass in the "trigger" argument.
 
-When running the rake task above, Backup will look at your *config/s3.yml* file for the *mysql* settings.
-If configured correctly, it will create a backup of your mysql database(s) and transfer them to S3.
+bc. rake backup:run trigger="my-trigger"
 
-bc. rake backup:ssh:mysql
+Destroys all records for the specified "trigger", including the physical files on s3 or the remote server.
 
-When running the rake task above, Backup will look at your *config/ssh.yml* file for the *mysql* settings.
-If configured correctly, it will create a backup of your mysql database(s) and transfer them to the specified server.
+bc. rake backup:destroy
 
-bc. rake backup:s3:sqlite3
+Destroys all records for the specified "trigger", including the physical files on s3 or the remote server.
 
-When running the rake task above, Backup will look at your *config/s3.yml* file for the *sqlite3* settings.
-If configured correctly, it will create a backup of your sqlite3 database(s) and transfer them to S3.
+bc. rake backup:destroy_all
 
-bc. rake backup:ssh:sqlite3
+Truncates all records for the specified "trigger", excluding the physical files on s3 or the remote server.
 
-When running the rake task above, Backup will look at your *config/ssh.yml* file for the *sqlite3* settings.
-If configured correctly, it will create a backup of your sqlite3 database(s) and transfer them to the specified server.
+bc. rake backup:truncate
 
-bc. rake backup:s3:assets
+Truncates everything.
 
-When running the rake task above, Backup will look at your *config/s3.yml* file for the *assets* settings.
-If configured correctly, it will create a backup of your assets and transfer them to S3.
+bc. rake backup:truncate_all
 
-bc. rake backup:ssh:assets
+Automatically sets up Backup for Capistrano on deployment and maintains symlinks!
+This is used in production environment when using Capistrano.
+Refer to "http://wiki.github.com/meskyanichi/backup/capistrano-recipes":http://wiki.github.com/meskyanichi/backup/capistrano-recipes
 
-When running the rake task above, Backup will look at your *config/ssh.yml* file for the *assets* settings.
-If configured correctly, it will create a backup of your assets and transfer them to the specified server.
+bc. rake backup:setup:capistrano
 
-bc. rake backup:s3:custom
-
-When running the rake task above, Backup will look at your *config/s3.yml* file for the *custom* settings.
-If configured correctly, it will create a backup of whatever you customized and transfer it to S3.
-
-bc. rake backup:ssh:custom
-
-When running the rake task above, Backup will look at your *config/ssh.yml* file for the *custom* settings.
-If configured correctly, it will create a backup of whatever you customized and transfer it to the specified server.
-
-bc. rake backup:db:truncate:s3
-
-When running the rake task above, Backup will truncate your *"S3"* Backup Records from the *backup.sqlite3 database*.
-However! The physical files, stored on S3 will *NOT* be removed.
-
-bc. rake backup:db:truncate:ssh
-
-When running the rake task above, Backup will truncate your *"SSH"* Backup Records from the *backup.sqlite3 database*.
-However! The physical files, stored on the specified server(s) will *NOT* be removed.
-
-bc. rake backup:db:destroy:s3 
-
-When running the rake task above, Backup will truncate your *"S3"* Backup Records from the *backup.sqlite3 database*.
-The physical files, stored on S3 *WILL also be removed*.
-
-bc. rake backup:db:destroy:ssh 
-
-When running the rake task above, Backup will truncate your *"SSH"* Backup Records from the *backup.sqlite3 database*.
-The physical files, stored on the specified server *WILL also be removed*.
-
-
-For more information on this so called "Backup" database, check this out:
+*For more information on this so called "Backup" database, check this out:*
 "http://wiki.github.com/meskyanichi/backup/the-backup-database":http://wiki.github.com/meskyanichi/backup/the-backup-database
