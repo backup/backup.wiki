@@ -1,55 +1,55 @@
-h2.  Getting started
+h3.  Getting started
 
 "wiki.github.com/meskyanichi/backup/getting-started":http://wiki.github.com/meskyanichi/backup/getting-started
 
-h2. Backup Configuration File (All Adapters, Storage Methods and Options)
+h3. Backup Configuration File (All Adapters, Storage Methods and Options)
 
 "http://wiki.github.com/meskyanichi/backup/configuration-file":http://wiki.github.com/meskyanichi/backup/configuration-file
 
-h2.  Rake Tasks
+h3.  Rake Tasks
 
 "wiki.github.com/meskyanichi/backup/rake-tasks":http://wiki.github.com/meskyanichi/backup/rake-tasks
 
-h2.  Automatic Backups
+h3.  Automatic Backups
 
 "wiki.github.com/meskyanichi/backup/automatic-backups":http://wiki.github.com/meskyanichi/backup/automatic-backups
 
-h2.  Capistrano Recipes
+h3.  Capistrano Recipes
 
 "wiki.github.com/meskyanichi/backup/capistrano-recipes":http://wiki.github.com/meskyanichi/backup/capistrano-recipes
 
-h2.  Capistrano, Whenever!
+h3.  Capistrano, Whenever!
 
 "wiki.github.com/meskyanichi/backup/capistrano-whenever":http://wiki.github.com/meskyanichi/backup/capistrano-whenever
 
-h2. Understanding "The Backup Database"
+h3. Understanding "The Backup Database"
 
 "http://wiki.github.com/meskyanichi/backup/the-backup-database":http://wiki.github.com/meskyanichi/backup/the-backup-database
 
-h2.  Trouble Shooting
+h3.  Trouble Shooting
 
 "wiki.github.com/meskyanichi/backup/troubleshooting":http://wiki.github.com/meskyanichi/backup/troubleshooting
 
-h2.  Requirements
+h3.  Requirements
 
 "wiki.github.com/meskyanichi/backup/requirements":http://wiki.github.com/meskyanichi/backup/requirements
 
-h2.  Resources
+h3.  Resources
 
 "wiki.github.com/meskyanichi/backup/resources":http://wiki.github.com/meskyanichi/backup/resources
 
-h2.  Requests
+h3.  Requests
 
 If anyone has any requests, please send me a message!
 
-h2.  Suggestions?
+h3.  Suggestions?
 
 Send me a message! Fork the project!
 
-h2.  Found a Bug?
+h3.  Found a Bug?
 
 "github.com/meskyanichi/backup/issues":http://github.com/meskyanichi/backup/issues
 
-h2.  Copyright
+h3.  Copyright
 
 Copyright © 2009 Michael van Rooijen | Final Creation. See LICENSE for details.
