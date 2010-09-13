@@ -24,17 +24,7 @@ The two commands above will generate a few files. The ones you want to make use 
 * config/deploy.rb
 * config/schedule.rb
 
-Now, setup your Capistrano deployment recipe (deploy.rb). If you want, you can check out my template.
-
-bc. sudo gem install simple_generators --source http://gemcutter.org
-
-And then run:
-
-bc. ./script/generate simple_capistrano_recipe
-
-This will generate a *deploy.rb* in the config/ directory. Modify it to your liking.
-
-Make sure that, inside of this deploy.rb file, you add the following *task* inside the *deploy* namespace:
+Make sure that, inside of the deploy.rb file, you add the following *task* inside the *deploy* namespace:
 
 bc.   after "deploy:symlink", "deploy:update_crontab"
   namespace :deploy do
@@ -56,8 +46,6 @@ bc. every 12.hours do
 end
 
 Done. Now every 12 hours a backup will be run.
-(What happens depends on what you configured for the "backup setting" with the "my-backup-trigger" trigger)
 
-So this is basically as easy as it can get!
-
-Now you are running the "Backup" backups periodically, using Javan's Whenever Gem in Combination with Capistrano.
+Now you are running the *Backup* backups periodically, using Javan's Whenever Gem.
+Capistrano will ensure that the crontab gets updated every time you re-deploy your application.
