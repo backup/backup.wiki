@@ -1,3 +1,7 @@
+h3. Ruby on Rails
+
+Backup requires Ruby on Rails version 2.3.x or later.
+
 h3. Note
 
 When installing the Backup gem, all the "gem" dependencies are installed.
