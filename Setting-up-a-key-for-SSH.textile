@@ -1,0 +1,26 @@
+Setting up SSH Keychains is quite simple.
+
+SSH to the "production" server and run the following command:
+<pre>ssh-keygen -t rsa</pre>
+
+It will prompt you 3 times, first it will ask what you wish to call the filename.
+
+Just hit enter every time, do "not" fill in a password. 
+
+This will generate two files in the ~/.ssh/ directory, namely:
+* id_rsa
+* id_rsa.pub
+
+So, now that the files are generated, holding the authorization keys, you can use these on any server you wish to login to without using a password.
+The procedure accomplishing this is easy.
+
+First, we will ensure there is a .ssh directory on the "backup" server by running the following command:
+<pre>ssh root@your_ip mkdir -p .ssh</pre>
+
+Once that's in place, we will append our newly (or already existing) key to the backup servers' .ssh/authorized_keys file.
+<pre>cat ~/.ssh/id_rsa.pub | ssh root@server.com 'cat >> .ssh/authorized_keys'</pre>
+
+Done. Now the key, generated on your "production" server, has been inserted inside the ".ssh/authorized_keys" file on the Backup server.
+You should now be set to run all SSH rake tasks that have been configured to work with that particular Backup server.
+
+<b>Note: If the "authorized_keys" file does not yet exist, it will be automatically be created.</b>
