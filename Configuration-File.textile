@@ -1,0 +1,111 @@
+Here's a list of available adapters, storage methods and options!
+
+h2. Example Backup Setting Block
+
+*This is an empty backup setting block.*
+
+bc. backup "my-trigger" do
+  # Configuration Here
+end
+
+Each backup setting block takes a single *adapter*, *storage method* and multiple *optional global methods*.
+
+
+h2. Global Option Methods
+
+h3. Adding Encryption to the backup setting
+
+The *encrypt_with_password* method takes either a *string* or a *false (boolean)*
+
+bc. backup "my-trigger" do
+  encrypt_with_password "my-secret-password"
+  # OR
+  encrypt_with_password false
+end
+
+h3. Adding Backup Cleaning to the backup setting
+
+The *keep_backups* method takes either an *integer* or an *:all* 
+
+bc. backup "my-trigger" do
+  keep_backups 25
+  # OR
+  keep_backups :all
+end
+
+
+h2. Adapters
+
+h3. MySQL
+
+bc. backup "my-trigger" do
+  adapter :mysql do
+    user      "user"
+    password  "password"
+    database  "database"
+  end
+end
+
+h3. Archive
+
+The *files* method inside the *archive* adapter takes either a single *string*, or an *array* of strings
+
+bc. backup "my-trigger" do
+  adapter :archive do
+    files "#{RAILS_ROOT}/log"
+    # OR
+    files ["#{RAILS_ROOT}/log", "#{RAILS_ROOT}/public/assets"]
+  end
+end
+
+h2. Storage Methods
+
+h3. S3
+
+bc. backup "my-trigger" do
+  storage :s3 do
+    access_key_id     'access_key_id'
+    secret_access_key 'secret_access_key'
+    bucket            '/bucket/backups/'
+  end
+end
+
+h3. SCP
+
+bc. backup "my-trigger" do
+  storage :scp do
+    ip        'example.com'
+    user      'user'
+    password  'password'
+    path      '/var/backups/'
+  end
+end
+
+h2. Crafting it together
+
+*Ingredients*
+* 1 Adapter
+* 1 Storage Method
+* & Optional Methods
+
+bc. backup "my-trigger" do
+  # 1 Adapter
+  adapter :mysql do
+    user      "user"
+    password  "password"
+    database  "database"
+  end
+  # 1 Storage Method
+  storage :scp do
+    ip        'example.com'
+    user      'user'
+    password  'password'
+    path      '/var/backups/'
+  end
+  # Backup Encryption
+  encrypt_with_password "my-secret-password" # or false (boolean)
+  # Backup Cleaning
+  keep_backups 25 # or :all
+end
+
+*Just combine an single adapter with a single storage method and optional (multiple) methods.*
