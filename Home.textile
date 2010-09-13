@@ -1,7 +1,3 @@
-h2. Installation
-
-"wiki.github.com/meskyanichi/backup/installation":http://wiki.github.com/meskyanichi/backup/installation
-
 h2.  Getting started
 
 "wiki.github.com/meskyanichi/backup/getting-started":http://wiki.github.com/meskyanichi/backup/getting-started
