@@ -83,6 +83,8 @@ bc. backup "my-trigger" do
   end
 end
 
+You can also use *tables* instead of *skip_tables* in the code above to selectively backup certain tables.
+
 h3. PostgreSQL
 
 bc. backup "my-trigger" do
