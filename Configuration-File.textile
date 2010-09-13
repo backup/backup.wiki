@@ -108,4 +108,8 @@ bc. backup "my-trigger" do
   keep_backups 25 # or :all
 end
 
-*Just combine an single adapter with a single storage method and optional (multiple) methods.*
+*Just combine a single adapter with a single storage method and optional (multiple) methods.*
+
+*Now you have a "backup setting" ready to be triggered by the following rake task!*
+
+bc. rake backup:run trigger="my-trigger"
