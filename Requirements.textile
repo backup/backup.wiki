@@ -41,5 +41,6 @@ The gems required are installed when installing Backup:
 * aws-s3
 * net-ssh
 * net-scp
+* net-sftp
 
 *Again, these should already be installed if you have Backup installed, as they are dependencies and will be installed when you install Backup.*
