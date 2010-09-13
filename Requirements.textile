@@ -11,12 +11,12 @@ So no transfers = no cost. And aside of that, S3 is EXTREMELY cheap!
 
 You can get an account here: "http://aws.amazon.com/s3":http://aws.amazon.com/s3
 
-This storage method requires the sqlite-ruby/aws-s3 gems.
+This storage method requires the aws-s3 gems.
 These are automatically installed when installing the backup gem.
 
 h3. Using SCP/SSH
 
-This storage method require the sqlite3-ruby/net-ssh/net-scp gems. 
+This storage method require the net-ssh and net-scp gems. 
 These are automatically installed when installing the backup gem.
 
 h3. Setting Up A Key For SCP/SSH (optional)
@@ -34,7 +34,6 @@ h3. Gems
 
 The gems required are installed when installing Backup:
 
-* sqlite3-ruby
 * aws-s3
 * net-ssh
 * net-scp
