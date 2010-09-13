@@ -1,19 +1,13 @@
-When generating the Backup files, it will also generate a "backup.sqlite3" database in the RAILS_ROOT/db folder.
-This database is being used to store database record information, using the all-mighty ActiveRecord! It is important that you don't
-randomly truncate or destroy it using the "truncate" and "destroy" rake tasks above. You will probably only want to do this when you
-make drastic changes to either the *s3.yml* or *ssh.yml* files, or before you go and deploy your application.
+Backup makes use of a sqlite3 file, called "backup.sqlite3". You basically don't have to do anything with it, really. When running the Backup Generator, this file will also be generated. It will be generated inside the RAILS_ROOT/db folder.
 
-One thing I recommend you to do is to (if using Capistrano), place the backup.sqlite3 in the "shared" folder in the production server.
-And from there, symlink to the RAILS_ROOT/db/backup.sqlite3 so that you don't overwrite the file after every deployment. Otherwise the backup database records will "reset" every time you deploy.
+I decided to make use of sqlite3 since I did not want to mess with the production database of the actual application. The "backup" logic does not belong there. So instead, I decided to create a pre-installed sqlite3 database for handling/recording backup status.
 
-The reason for this database is because I wanted a good interface to manage records. At first I thought of just creating migration files for this task, to migrate the application's database. But this is (in my opinion) not where such data belongs. Since Rails supports SQLite3, I decided to use that instead, since it doesn't require any configuration and it makes it all a lot easier. Just works, right out of the box!
+Since this database records all backup status, you'd think you would have to deploy it with your application. Wrong! The one generated in your RAILS_ROOT/db folder is purely for 'development mode'. I do not want to bother you (if you're using Capistrano that is!) with first truncating it, then putting it in the "shared/db" on the production server after deployment, and then put symlinks there, and create a .gitignore to make sure it doesn't overwrite the one on the production server.
 
-So just make sure, in any way you want, to just put it in the "shared/db" folder created by Capistrano and then symlink to your RAILS_ROOT/db".
-
-*I have a Wiki page on working with Capistrano for Backup:*
+*The truth is.. I have written a Rake Task to handle this for people using Capistrano!*
 "http://wiki.github.com/meskyanichi/backup/capistrano-recipes":http://wiki.github.com/meskyanichi/backup/capistrano-recipes
 
-h2. What has been recorded to it? How can I see?
+h2. But what has been recorded to it? How can I see?
 
 Simple. Start up the console:
 
