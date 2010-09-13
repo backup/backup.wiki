@@ -51,7 +51,7 @@ Now this command is handy for when you are initially deploying your application 
 
 bc. rake backup:db:truncate:all
 
-This will ensure that there are no records stored inside the local backup.sqlite3 file. *Physical files stored on for example Amazon S3 will NOT be removed. You must do this manually if you have any files stored there. This simply just "truncates" the records.* After the database has been truncated, can can issue the following command to copy it to the right location (in the shared path) on the production server:
+This will ensure that there are no records stored inside the local backup.sqlite3 file. *Physical files stored on for example Amazon S3 will NOT be removed. You must do this manually if you have any files stored there. This simply just "truncates" the database records.* After the database has been truncated, can can issue the following command to copy it to the right location (in the shared path) on the production server:
 
 bc. cap deploy:sync_backup_database
 
