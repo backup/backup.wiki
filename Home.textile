@@ -1,26 +1,26 @@
 h2. Installation
 
-"wiki.github.com/meskyanichi/backup/installation":wiki.github.com/meskyanichi/backup/installation
+"wiki.github.com/meskyanichi/backup/installation":http://wiki.github.com/meskyanichi/backup/installation
 
 h2.  Getting started
 
-"wiki.github.com/meskyanichi/backup/getting-started":wiki.github.com/meskyanichi/backup/getting-started
+"wiki.github.com/meskyanichi/backup/getting-started":http://wiki.github.com/meskyanichi/backup/getting-started
 
 h2.  Rake Tasks
 
-"wiki.github.com/meskyanichi/backup/rake-tasks":wiki.github.com/meskyanichi/backup/rake-tasks
+"wiki.github.com/meskyanichi/backup/rake-tasks":http://wiki.github.com/meskyanichi/backup/rake-tasks
 
 h2.  Automatic Backups
 
-"wiki.github.com/meskyanichi/backup/automatic-backups":wiki.github.com/meskyanichi/backup/automatic-backups
+"wiki.github.com/meskyanichi/backup/automatic-backups":http://wiki.github.com/meskyanichi/backup/automatic-backups
 
 h2.  Capistrano Recipes
 
-"wiki.github.com/meskyanichi/backup/capistrano-recipes":wiki.github.com/meskyanichi/backup/capistrano-recipes
+"wiki.github.com/meskyanichi/backup/capistrano-recipes":http://wiki.github.com/meskyanichi/backup/capistrano-recipes
 
 h2.  Capistrano, Whenever!
 
-"wiki.github.com/meskyanichi/backup/capistrano-whenever":wiki.github.com/meskyanichi/backup/capistrano-whenever
+"wiki.github.com/meskyanichi/backup/capistrano-whenever":http://wiki.github.com/meskyanichi/backup/capistrano-whenever
 
 h2.  Understanding "The Backup Database"
 
@@ -28,15 +28,15 @@ h2.  Understanding "The Backup Database"
 
 h2.  Trouble Shooting
 
-"wiki.github.com/meskyanichi/backup/troubleshooting":wiki.github.com/meskyanichi/backup/troubleshooting
+"wiki.github.com/meskyanichi/backup/troubleshooting":http://wiki.github.com/meskyanichi/backup/troubleshooting
 
 h2.  Requirements
 
-"wiki.github.com/meskyanichi/backup/requirements":wiki.github.com/meskyanichi/backup/requirements
+"wiki.github.com/meskyanichi/backup/requirements":http://wiki.github.com/meskyanichi/backup/requirements
 
 h2.  Resources
 
-"wiki.github.com/meskyanichi/backup/resources":wiki.github.com/meskyanichi/backup/resources
+"wiki.github.com/meskyanichi/backup/resources":http://wiki.github.com/meskyanichi/backup/resources
 
 h2.  Requests
 
@@ -48,7 +48,7 @@ Send me a message! Fork the project!
 
 h2.  Found a Bug?
 
-"github.com/meskyanichi/backup/issues":github.com/meskyanichi/backup/issues
+"github.com/meskyanichi/backup/issues":http://github.com/meskyanichi/backup/issues
 
 h2.  Copyright
 
