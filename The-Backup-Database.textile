@@ -1,11 +1,5 @@
-Backup makes use of a sqlite3 file, called "backup.sqlite3". You basically don't have to do anything with it, really. When running the Backup Generator, this file will also be generated. It will be generated inside the RAILS_ROOT/db folder.
-
-I decided to make use of sqlite3 since I did not want to mess with the production database of the actual application. The "backup" logic does not belong there. So instead, I decided to create a pre-installed sqlite3 database for handling/recording backup status.
-
-Since this database records all backup status, you'd think you would have to deploy it with your application. Wrong! The one generated in your RAILS_ROOT/db folder is purely for 'development mode'. I do not want to bother you (if you're using Capistrano that is!) with first truncating it, then putting it in the "shared/db" on the production server after deployment, and then put symlinks there, and create a .gitignore to make sure it doesn't overwrite the one on the production server.
-
-*The truth is.. I have written a Rake Task to handle this for people using Capistrano!*
-"http://wiki.github.com/meskyanichi/backup/capistrano-recipes":http://wiki.github.com/meskyanichi/backup/capistrano-recipes
+Backup makes use of your application's database.
+When running the "backup_files" generator, a migration file will be generated. Migrate this file and you will have two new tables at your disposal. These will be utilized by Backup.
 
 h2. But what has been recorded to it? How can I see?
 
@@ -20,9 +14,6 @@ bc. Backup::Record::S3.all
 Or the following command for SSH:
 
 bc. Backup::Record::SCP.all
-
-This will read from the "RAILS_ROOT/db/backup.sqlite3" file. It acts like an ActiveRecord object.
-You can add conditions to the *.all* scope.
 
 Example:
 
