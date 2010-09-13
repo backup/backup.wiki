@@ -1,48 +1,24 @@
-Backup makes use of your application's database.
-When running the "backup_files" generator, a migration file will be generated. Migrate this file and you will have two new tables at your disposal. These will be utilized by Backup.
+You can find records using the built-in rake task or the unix command line utility, depending on what environment you're using.
 
-h2. But what has been recorded to it? How can I see?
+*Unix Environment*
 
-Simple. Start up the console:
+Finds Records for "my-trigger"
 
-bc. ./script/console
+bc. sudo backup --find my-trigger
 
-Issue the following command for *S3*:
+Finds Records for "my-trigger" and displays them in a table-like structure
 
-bc. Backup::Record::S3.all
+bc. sudo backup --table --find my-trigger
 
-Issue the following command for *SCP*:
 
-bc. Backup::Record::SCP.all
+*Rails Environment*
 
-Issue the following command for *SFTP*:
+Finds Records for "my-trigger"
 
-bc. Backup::Record::SFTP.all
+bc. rake backup:find trigger=my-trigger
 
-Issue the following command for *FTP*:
+Finds Records for "my-trigger" and displays them in a table-like structure
 
-bc. Backup::Record::FTP.all
+bc. rake backup:find trigger=my-trigger table=true
 
-*Example:*
-
-bc. Backup::Record::S3.all(:conditions => {:trigger => "my-mysql-backup"})
-
-h3. Showing the result more elegantly!
-
-*Hirb*
-I love this gem, check it out: "http://github.com/cldwalker/hirb/":http://github.com/cldwalker/hirb/
-
-This will make displaying your records a LOT nicer! It works as follows, (after installing the gem)
-
-bc. sudo gem install cldwalker-hirb --source http://gems.github.com
-
-Once again, open the console and execute the following:
-
-bc. require 'hirb'
-Hirb.enable
-Backup::Record::S3.all
-Backup::Record::SCP.all
-Backup::Record::SFTP.all
-Backup::Record::FTP.all
-
-Now it's nicely formatted in a table-like structure! 
+_Note: For the Rails Environment, it is important that you specify RAILS_ENV=production when in production mode._
