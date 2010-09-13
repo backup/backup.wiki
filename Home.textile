@@ -2,6 +2,10 @@ h2.  Getting started
 
 "wiki.github.com/meskyanichi/backup/getting-started":http://wiki.github.com/meskyanichi/backup/getting-started
 
+h2. Backup Configuration File (All Adapters, Storage Methods and Options)
+
+"http://wiki.github.com/meskyanichi/backup/configuration-file":http://wiki.github.com/meskyanichi/backup/configuration-file
+
 h2.  Rake Tasks
 
 "wiki.github.com/meskyanichi/backup/rake-tasks":http://wiki.github.com/meskyanichi/backup/rake-tasks
