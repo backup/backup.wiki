@@ -1,6 +1,4 @@
-== Requirements
-
-=== Using Amazon S3
+h3. Using Amazon S3
 
 This obviously requires you to have access to an Amazon S3 account.
 These accounts are free and you only get charged for what you actually "use".
@@ -10,18 +8,20 @@ You can get an account here: http://aws.amazon.com/s3
 
 Once you have an account you must install the AWS S3 gem, like so:
 
-  sudo gem install aws-s3
+<pre>
+sudo gem install aws-s3
+</pre>
 
 Backup makes use of the "aws-s3" gem to connect to Amazon S3. This is a dependency and will be installed when installing the Backup gem.
 If you are using the plugin, you will need to manually install it.
 
-=== Using SSH
+h3. Using SSH
 
 If you're using SSH then there is one thing you must do. You must provide the machine that's going to "receive" your backups
 your machine's (the senders) ssh-key. This is basically what you did with GitHub so you could push data to your GitHub repository
 without getting prompted for a password.
 
-=== Setting Up A Key For SSH
+h3. Setting Up A Key For SSH
 
 Please refer to my Wiki page to learn how to set up a key for SSH:
 
