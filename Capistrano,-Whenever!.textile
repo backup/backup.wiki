@@ -1,0 +1,74 @@
+So now we have a easy to use, fast to set up, database and asset backup gem.
+Backup does what I should, back up a database or assets. Now, someone has to tell it to do it periodically!
+
+What I use to accomplish this, is the "Whenever" gem. It's extremely easy to use! And if you're using Capistrano to deploy your applications, this goes hand in hand!
+
+h2. Setting it up
+
+Note, that I'm not going to explain every detail. If you want more info on the Whenever Gem and/or Capistrano, visit the following pages:
+* Capistrano: "http://www.capify.org/":http://www.capify.org/
+* Javan's Whenever Gem: "http://github.com/javan/whenever":http://github.com/javan/whenever
+
+h3. Installation
+
+bc. sudo gem install capistrano
+sudo gem install javan-whenever
+
+Once these are installed, move to the root of your Rails application using the terminal and issue the following commands:
+
+bc. capify .
+wheneverize .
+
+The two commands above will generate a few files. The ones you want to make use of are the following:
+* config/deploy.rb
+* config/schedule.rb
+
+Now, setup your Capistrano deployment recipe (deploy.rb). If you want, you can check out my template.
+
+bc. sudo gem install simple_generators --source http://gemcutter.org
+
+And then run:
+
+bc. ./script/generate simple_capistrano_recipe
+
+This will generate a *deploy.rb* in the config/ directory. Modify it to your liking.
+
+Make sure that, inside of this deploy.rb file, you add the following *task* inside the *deploy* namespace:
+
+bc.   after "deploy:symlink", "deploy:update_crontab"
+  namespace :deploy do
+    desc "Update the crontab file"
+    task :update_crontab, :roles => :db do
+      run "cd #{release_path} && whenever --update-crontab #{application}"
+    end
+  end
+
+This will update the crontab everytime you deploy your application.
+What gets updated in the crontab is based on what you put inside your config/schedule.rb file.
+
+Let's go add a simple cronjob that interacts with Backup inside this file
+
+*config/schedule.rb*
+
+bc. every 12.hours do
+  rake "backup:ssh:sqlite3"
+end
+
+Done. Now every 12 hours after you deploy your application, your SQLite3 database will be backed up and sent to a remote server using SSH.
+
+So this is basically as easy as it can get!
+Here's a few more examples:
+
+*Backup an Assets folder to Amazon S3 every day*
+
+bc. every 1.day do
+  rake "backup:s3:assets"
+end
+
+*Backup your MySQL database to Amazon S3 every 6 hours*
+
+bc. every 6.hours do
+  rake "backup:s3:mysql"
+end
+
+Done. Now you are running the "Backup" backups periodically, using Javan's Whenever Gem in Combination with Capistrano.
