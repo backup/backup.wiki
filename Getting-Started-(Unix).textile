@@ -1,4 +1,3 @@
-
 *Even though you are using Ruby on Rails, and Backup provides a Ruby on Rails Environment Adapter, check this out as it might suit your needs even more!*
 
 As of version 2.3.0, *Backup* comes with an executable bin that you can call by issuing the following command:
@@ -46,3 +45,33 @@ bc. backup --help
 or
 
 bc. backup -h
+
+
+h2. Adding simple cronjob management for periodic backups
+
+*Install the Whenever Gem* 
+
+bc. sudo gem install whenever
+
+*Change directory to the backup directory in /opt/backup*
+
+bc. sudo cd /opt/backup
+
+*Setup Whenever*
+
+bc. sudo wheneverize .
+
+*Configure Whenever's Configuration File*
+
+bc. sudo nano /opt/backup/config/schedule.rb
+
+*Once done, save and close the file and run the following command from /opt/backup*
+
+bc. sudo cd /opt/backup
+sudo whenever -w
+
+Done. Now your backups will run depending on what you configured in the *schedule.rb*. The nice part is that for each backup you specify a trigger so you can run any backup individually and you don't need to run them all at the same time!
+
+For more information on this Whenever Gem and how to configure it:
+
+"http://github.com/javan/whenever/":http://github.com/javan/whenever/
