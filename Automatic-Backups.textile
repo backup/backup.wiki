@@ -1,0 +1,43 @@
+h3. You will most likely want to frequently run backups of either your database(s) and/or your assets.
+
+What should you use to frequently make backups of your database(s) and/or assets? 
+Well, what I use to do this, and I love it, is the *"Whenever"* RubyGem, by Javan.
+
+h3. Why should you?
+* The Whenever RubyGem is simply put, a way to write cronjobs in "pretty" Ruby Syntax
+* It's *"extremely"* easy to learn, set up and maintain!
+* You can add it to a Capistrano Deployment Recipe to initialize the cronjob on the production server
+* It has a nice feature for Rake, that let's you easily execute rake tasks
+* Since Backup is triggered by only "Rake Tasks", the Whenever RubyGem makes it stupidly simple
+
+*Let me show you what I mean!*
+
+h3. Javan's Whenever Gem Example
+
+With this gem you can basically get periodic backup execution as easy as this:
+
+bc. every 2.hours do
+  rake "backup:s3:sqlite3"
+end
+
+Obviously this will update the crontab to make SQLite3 backups and store them on Amazon S3 every 2 hours.
+If you want to do multiple backups, like perhaps backup your MySQL database, along with your assets:
+
+bc. every 2.hours do
+  rake "backup:s3:mysql"
+  rake "backup:s3:assets"
+end
+
+So yes, I highly recommend using the javan-whenever gem for this. It's very easy to write and maintain the crontab this way.
+
+
+For more information on this gem and on how to use it:
+
+"http://github.com/javan/whenever":http://github.com/javan/whenever
+
+
+Also, Ryan Bates has created a screencast for the *Whenever* RubyGem, watch it here, it's all you need to get it up and running:
+
+"http://railscasts.com/episodes/164-cron-in-ruby":http://railscasts.com/episodes/164-cron-in-ruby
+
+*It's awesome!*
