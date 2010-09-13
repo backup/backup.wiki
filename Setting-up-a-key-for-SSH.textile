@@ -1,3 +1,11 @@
+h2. This is OPTIONAL
+
+*Before I start, I would like to point out that this is totally optional.*
+Backup's configuration file will also just accept passwords when using a SCP/SSH storage.
+Using an SSH key will enable you to leave the password field blank, and thus, improving security.
+
+*If you would like to use an SSH Keychain however, continue reading!*
+
 Setting up SSH Keychains is quite simple.
 
 SSH to the "production" server and run the following command:
