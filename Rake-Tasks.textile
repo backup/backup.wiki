@@ -11,6 +11,10 @@ You must pass in the "trigger" argument.
 
 bc. rake backup:run trigger="my-trigger"
 
+Finds all backups stored in the database for the specified "trigger".
+
+bc. rake backup:find trigger="my-trigger" # optional: table=true
+
 Destroys all records for the specified "trigger", including the physical files on s3 or the remote server.
 
 bc. rake backup:destroy
