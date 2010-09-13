@@ -10,7 +10,7 @@ The reason for this database is because I wanted a good interface to manage reco
 
 So just make sure, in any way you want, to just put it in the "shared/db" folder created by Capistrano and then symlink to your RAILS_ROOT/db".
 
-I have a Wiki page on working with Capistrano for Backup:
+*I have a Wiki page on working with Capistrano for Backup:*
 "http://wiki.github.com/meskyanichi/backup/capistrano-recipes":http://wiki.github.com/meskyanichi/backup/capistrano-recipes
 
 h2. What has been recorded to it? How can I see?
