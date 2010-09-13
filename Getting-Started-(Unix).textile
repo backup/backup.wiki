@@ -1,22 +1,8 @@
-*Even though you are using Ruby on Rails, and Backup provides a Ruby on Rails Environment Adapter, check this out as it might suit your needs even more!*
-
-As of version 2.3.0, *Backup* comes with an executable bin that you can call by issuing the following command:
+*For a list of available commands:*
 
 bc. backup --help
 
-This will obviously display a list of available commands/options.
-
-*Here's a Wiki page containing all of them as well:*
-
-"wiki.github.com/meskyanichi/backup/utility-commands":http://wiki.github.com/meskyanichi/backup/utility-commands
-
-
-h2. Setting up and using Backup!
-
-This is just as easy, if not easier than the Ruby on Rails Adapter!
-
-
-*Install Backup Gem version 2.3.0 or later!*
+h2. Setting up and using Backup
 
 bc. sudo gem install backup
 
@@ -28,8 +14,7 @@ bc. sudo backup --setup
 
 bc. sudo nano /opt/backup/config/backup.rb
 
-Here you will see a Backup Configuration File template. It contains all the possible Adapter/Storage Method combinations and it's very straightforward.
-Aside of that there are of comments that explain more.
+Here you will see a Backup Configuration File template. It contains all the possible Adapter/Storage Method combinations and it's very straightforward. Aside of that there are of comments that explain more.
 
 *For a full list of Adapters, Storage Methods and Global Options, check out this page:*
 
@@ -39,17 +24,7 @@ Once you've set up your Backup configuration, you can run that specific configur
 
 bc. sudo backup --run mytrigger
 
-That's basically it. It's as simple as that. I believe there isn't really a need to explain more about the configuration file as it's very straightforward as to how to set it up.
-All you need to know is that each *backup setting* should have it's own unique "trigger". The "trigger" is the first argument you pass into the "backup" block. The example already shows this very clearly.
-
-*For a full list of commands:*
-
-bc. backup --help
-
-or
-
-bc. backup -h
-
+That's basically it. It's as simple as that. I believe there isn't really a need to explain more about the configuration file as it's very straightforward as to how to set it up. All you need to know is that each *backup setting* should have it's own unique "trigger". The "trigger" is the first argument you pass into the "backup" block. The example already shows this very clearly.
 
 h2. Adding simple cronjob management for periodic backups
 
