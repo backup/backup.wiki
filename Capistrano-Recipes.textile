@@ -49,7 +49,8 @@ After deployment, this will create the symlinks for the specific files. One of t
 *:sync_backup_database*
 Now this command is handy for when you are initially deploying your application and want to sync/copy the (already locally set up) backup.sqlite3 database to the production server's shared path. Note, that if you do this, you will most likely want to truncate the database before copying it to the shared/db path on the server. You can do so by running the following command:
 
-bc. rake backup:db:truncate:all
+bc. rake backup:db:truncate:s3
+rake backup:db:truncate:ssh
 
 This will ensure that there are no records stored inside the local backup.sqlite3 file. *Physical files stored on for example Amazon S3 will NOT be removed. You must do this manually if you have any files stored there. This simply just "truncates" the database records.* After the database has been truncated, can can issue the following command to copy it to the right location (in the shared path) on the production server:
 
