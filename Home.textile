@@ -1,3 +1,5 @@
 Backup is a gem/plugin that enables you to very easily create backups and transfer these to Amazon S3 or another server using SSH.
+
 It currently supports MySQL, SQLite3 and basic Assets (documents, images, etc) inside a folder. The files will get tar'd / gzip'd and get a timestamp-prefix.
+
 After the backup file has been created, it can be transferred to either Amazon S3 or any remote server through SSH.
