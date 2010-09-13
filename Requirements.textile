@@ -18,6 +18,12 @@ You can get an account here: "http://aws.amazon.com/s3":http://aws.amazon.com/s3
 This storage method requires the aws-s3 gems.
 These are automatically installed when installing the backup gem.
 
+h3. Using Rackspace Cloud Files
+
+You'll need an account on Rackspace Cloud. You can sign up here: "https://www.rackspacecloud.com/signup":https://www.rackspacecloud.com/signup.
+
+You'll also need the cloudfiles gem, which will be installed when the backup gem is installed.
+
 h3. Using SCP/SSH/SFTP/FTP
 
 This storage method require the net-ssh, net-scp and net-sftp gems. 
