@@ -1,6 +1,8 @@
 Backup makes use of OpenSSL to encrypt all database files and asset.
 If you wish to decrypt an encrypted file that was encrypted by Backup, you can issue the following command on it:
 
+*Decrypt command*
+
 bc. openssl enc -des-cbc -d -in encrypted_file -out decrypted_file
 
 You will then be prompted for your password. If you fail to supply the correct password, it will simply fail to decrypt and generated a corrupted file. If you pass in the correct password, it will successfully decrypt the file and you can open it.
