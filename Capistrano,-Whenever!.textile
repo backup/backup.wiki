@@ -1,7 +1,8 @@
 So now we have a easy to use, fast to set up, database and asset backup gem.
-Backup does what I should, back up a database or assets. Now, someone has to tell it to do it periodically!
+Backup does what it should, back up a database or files and folders. Now, someone or something has to tell it to do it periodically!
 
-What I use to accomplish this, is the "Whenever" gem. It's extremely easy to use! And if you're using Capistrano to deploy your applications, this goes hand in hand!
+What I use to accomplish this, is the "Whenever" gem. It's extremely easy to use and it utilizes the crontab!
+And if you're using Capistrano to deploy your applications, this goes hand in hand!
 
 h2. Setting it up
 
@@ -51,24 +52,12 @@ Let's go add a simple cronjob that interacts with Backup inside this file
 *config/schedule.rb*
 
 bc. every 12.hours do
-  rake "backup:ssh:sqlite3"
+  rake "backup:run trigger='my-backup-trigger' "
 end
 
-Done. Now every 12 hours after you deploy your application, your SQLite3 database will be backed up and sent to a remote server using SSH.
+Done. Now every 12 hours a backup will be run.
+(What happens depends on what you configured for the "backup setting" with the "my-backup-trigger" trigger)
 
 So this is basically as easy as it can get!
-Here's a few more examples:
 
-*Backup an Assets folder to Amazon S3 every day*
-
-bc. every 1.day do
-  rake "backup:s3:assets"
-end
-
-*Backup your MySQL database to Amazon S3 every 6 hours*
-
-bc. every 6.hours do
-  rake "backup:s3:mysql"
-end
-
-Done. Now you are running the "Backup" backups periodically, using Javan's Whenever Gem in Combination with Capistrano.
+Now you are running the "Backup" backups periodically, using Javan's Whenever Gem in Combination with Capistrano.
