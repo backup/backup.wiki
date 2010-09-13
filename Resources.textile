@@ -1,4 +1,4 @@
-h3. My Backup Gem
+*My Backup Gem*
 
 <pre>
 # GemCutter Version
