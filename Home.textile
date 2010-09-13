@@ -11,7 +11,7 @@ h3. Currently it supports:
 
 * SQLite3
 * MySQL
-* Folder (and Sub Folders) of Assets (Think of: Documents, Images, Etc.)
+* Assets/Folders (and Sub Folders) of Assets (Think of: Documents, Images, Etc.)
 
 h3. Your database type not on the list?
 
