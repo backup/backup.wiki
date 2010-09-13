@@ -1,6 +1,6 @@
 After installing Backup, and running the generator, like so:
 
-bc. ./script/generate backup_files
+bc. ./script/generate backup
 
 It will generate a bunch of rake tasks. Here I want to show you what you have at your disposal and what they do!
 
