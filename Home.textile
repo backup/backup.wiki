@@ -1,5 +1,22 @@
-Backup is a gem/plugin that enables you to very easily create backups and transfer these to Amazon S3 or another server using SSH.
+h2. What is "Backup"?
 
-It currently supports MySQL, SQLite3 and basic Assets (documents, images, etc) inside a folder. The files will get tar'd / gzip'd and get a timestamp-prefix.
+Backup is a RubyGem written for Rails to (easily) handle backing up your database files and assets.
 
-After the backup file has been created, it can be transferred to either Amazon S3 or any remote server through SSH.
+h3. Backup makes use of two storage methods:
+
+* Amazon S3
+* Any Remote Server You Can Access Through "SSH"
+
+h3. Currently it supports:
+
+* SQLite3
+* MySQL
+* Folder (and Sub Folders) of Assets (Think of: Documents, Images, Etc.)
+
+h3. Your database type not on the list?
+
+* Custom
+
+I built in a simple class (called: Custom) that will allow you to manually create a SQL dump using a shell command.This looks basically the same as the other options, except that you will have to write (probably) only a "single line'd shell command" to generate a sql dump file. Once you generate the file, Backup will take care of the rest of the (optional)archiving, compressing and pushing to S3 or any remote server that supports SSH.
+
+*Setting up Backup takes me about 1-2 minutes and it's really easy!*
