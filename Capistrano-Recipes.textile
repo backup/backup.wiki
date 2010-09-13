@@ -1,44 +1,28 @@
-Here's what I use in my Capistrano Deployment Recipes to handle Backup.
-
-Let me start by showing you the tasks I include inside my *deploy.rb*
-
-*config/deploy.rb*
+Copy/Paste the following snippets into your *config/deploy.rb*
 
 bc. namespace :deploy do
-  desc "Sets up symbolic links."
-  task :setup_backup_symlink do
-    run "mkdir #{shared_path}/db"
-    run "ln -nfs #{shared_path}/db/backup.sqlite3 #{release_path}/db/backup.sqlite3"
-  end
-  desc "Syncs the backup.sqlite3 to the server"
-  task :sync_backup_database do
-    system "rsync -vr --exclude='.DS_Store' db/backup.sqlite3 #{user}@#{ssh_address}:#{shared_path}/db/"
+  task :setup_backup do
+    run "cd #{release_path} && rake backup:setup:capistrano"
   end
 end
 
-*And the Callbacks:*
-
-bc. after 'deploy:update_code', 'deploy:setup_backup_symlink'
+bc. after 'deploy:update_code', 'deploy:setup_backup'
 
 h3. The Explanation
 
-So these are the 2 basic tasks which you can use to handle Backup.
+(I initially had a LOT of explanation on this, since what YOU had to do, was a little more complex).
+Remember how I said I didn't want this gem to force the user (me, you, etc) to do a lot of work and take a lot of time to set up? Right. So I was actually not satisfied with how I had to set up more than I wanted to. So now I present you with a Rake Task that will handle the following:
 
-*:setup_backup_symlink*
-This will make sure there is a shared/db directory present to store the backup.sqlite3 in.
-After deployment, this will create the symlinks for the specific files. One of them being *backup.sqlite3*. It is important that you place de *backup.sqlite3* file in the shared folder so it doesn't get overwritten after every deployment. This database is used by Backup to register what gets backed up and where. If this file were to be erased after every deployment (or overwritten or whatever), it would mean it does not know what resides on either S3 or your remote backup servers. Backup uses this database to determine how many files are stored, what category they belong to, the age of a file, and such. If this file is overwritten or erase after every deployment, chances are it will no longer (in the future) remove old file that were 'already' stored on for example, S3. (Of course you can manually remove them if this happens by accident). Just keep in mind you want, like if you were using your *production.sqlite3* database, to not overwrite it after every deployment, so keep it stashed in the *shared/db* path. This recipe will handle it though!
+* Ensures the presence of the shared/db folder
+* Makes sure the backup.sqlite3 is present, if not, it will make it present
+* Creates a symbolic link from the shared/db/backup.sqlite3 to the current/db/backup.sqlite3
+* Every deployment, it will ensure that the symbolic link will be re-created
 
-*:sync_backup_database*
-Now this command is handy for when you are initially deploying your application and want to sync/copy the (already locally set up) backup.sqlite3 database to the production server's shared path. Note, that if you do this, you will most likely want to truncate the database before copying it to the shared/db path on the server. You can do so by running the following commands:
+*This is basically everything that needs to be done. Now you won't have to go out of your way to manually put that backup.sqlite3 on the server in the shared path and create more "deployment" tasks to create symlinks, neither will you have to make sure your "development" environment's backup.sqlite3 does not overwrite that of the production server, no need to add the sqlite3 file to the .gitignore, and what not. The Rake Task handles it all!*
 
-bc. rake backup:db:truncate:s3
-rake backup:db:truncate:ssh
-
-This will ensure that there are no records stored inside the local backup.sqlite3 file. *Physical files stored on for example Amazon S3 will NOT be removed. You must do this manually if you have any files stored there. This simply just "truncates" the database records.* After the database has been truncated, can can issue the following command to copy it to the right location (in the shared path) on the production server:
-
-bc. cap deploy:sync_backup_database
-
-
+*Bottom Line*
+Just copy/paste the two snippets above into your config/deploy.rb file and you're done.
+(As of Backup version 1.3.1)
 
 h2. Whenever Crontab Update Recipe
 
