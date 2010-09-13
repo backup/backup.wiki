@@ -4,7 +4,7 @@ This obviously requires you to have access to an Amazon S3 account.
 These accounts are free and you only get charged for what you actually "use".
 So no transfers = no cost. And aside of that, S3 is EXTREMELY cheap!
 
-You can get an account here: http://aws.amazon.com/s3
+You can get an account here: "http://aws.amazon.com/s3"http://aws.amazon.com/s3
 
 Once you have an account you must install the AWS S3 gem, like so:
 
@@ -25,4 +25,4 @@ h3. Setting Up A Key For SSH
 
 Please refer to my Wiki page to learn how to set up a key for SSH:
 
-[http://wiki.github.com/meskyanichi/backup/setting-up-a-key-for-ssh]http://wiki.github.com/meskyanichi/backup/setting-up-a-key-for-ssh
+"http://wiki.github.com/meskyanichi/backup/setting-up-a-key-for-ssh":http://wiki.github.com/meskyanichi/backup/setting-up-a-key-for-ssh
