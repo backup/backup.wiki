@@ -130,6 +130,16 @@ end
 
 h2. Storage Methods
 
+h3. Rackspace Cloud Files
+
+bc. backup "my-trigger" do
+  storage :cloudfiles do
+    username  'username'
+    api_key   'api_key'
+    container 'backups'
+  end
+end
+
 h3. S3
 
 bc. backup "my-trigger" do
