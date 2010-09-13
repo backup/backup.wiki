@@ -1,70 +1,55 @@
-h2. What is "Backup"?
+h2. Installation
 
-"Backup" is a RubyGem written for Rails to (easily) handle backing up your database files and assets to either Amazon S3, or any other server using SSH. You barely have to get your hands dirty! Backup provides you with 2 (easily) configurable .yml files. These two files are the only ones you will need to use to configure all your backups.
+"wiki.github.com/meskyanichi/backup/installation":wiki.github.com/meskyanichi/backup/installation
 
-h3. Backup makes use of two storage methods:
+h2.  Getting started
 
-* Amazon S3
-* Any Remote Server You Can Access Through "SSH"
+"wiki.github.com/meskyanichi/backup/getting-started":wiki.github.com/meskyanichi/backup/getting-started
 
-h3. Currently it supports:
+h2.  Rake Tasks
 
-* SQLite3
-* MySQL
-* Assets/Folders (and Sub Folders) of Assets (Think of: Documents, Images, Etc.)
+"wiki.github.com/meskyanichi/backup/rake-tasks":wiki.github.com/meskyanichi/backup/rake-tasks
 
-h3. Your database type not on the list?
+h2.  Automatic Backups
 
-* Custom
+"wiki.github.com/meskyanichi/backup/automatic-backups":wiki.github.com/meskyanichi/backup/automatic-backups
 
-Custom enables you to, regardless whether "Backup" supports your database type or not, to still enable you to make backups and benefit from the other features! There is just one thing you must do yourself inside one of the configuration files that Backup provides, and that is (assuming you know how to create a SQL dump through the command line for your database type), to actually create that command. If you don't how, you can probably find out how when searching through "google". Usually, it takes just "one line" to make a SQL dump, regardless of what database type we're talking about. So now, if you know that particular command to generate that SQL dump for your database, you're practically set to benefit from "Backup"!
+h2.  Capistrano Recipes
 
-*Again, whether "Backup" has an adapter that supports your database or not,
-if you are able to generate the SQL dump through command line, you will still benefit from the following:*
+"wiki.github.com/meskyanichi/backup/capistrano-recipes":wiki.github.com/meskyanichi/backup/capistrano-recipes
 
-* Backup Archiving
-* Backup Compression
-* Backup Encryption (see below)
-* Backup Cleaning (see below)
-* Backup Transfer to S3
-* Backup Transfer through SSH(SCP) to any remote server
+h2.  Capistrano, Whenever!
 
-The only difference is that you now have to know how to produce a SQL dump yourself. Here's an example of the PostgreSQL command:
+"wiki.github.com/meskyanichi/backup/capistrano-whenever":wiki.github.com/meskyanichi/backup/capistrano-whenever
 
-bc. pg_dump -U {user-name} {source_db} -f {dumpfilename.sql}
+h2.  Understanding "The Backup Database"
 
-So, after you experimented using the command you found, and see it works, you just copy that 'working command' inside the configuration files in a special section, and you're set to use it with "Backup" and benefit from the other features!
+"wiki.github.com/meskyanichi/backup/the-backup-database":wiki.github.com/meskyanichi/backup/the-backup-database
 
-h3. Encryption
+h2.  Trouble Shooting
 
-Backup also provides encryption. Adding a single line to one of the configuration files will enable encryption for your backups!
-This is what that line looks like:
+"wiki.github.com/meskyanichi/backup/troubleshooting":wiki.github.com/meskyanichi/backup/troubleshooting
 
-bc. encrypt: my_secret_password
+h2.  Requirements
 
-Now all backups will be encrypted with the specified password.
+"wiki.github.com/meskyanichi/backup/requirements":wiki.github.com/meskyanichi/backup/requirements
 
+h2.  Resources
 
-h3. Backup Cleaning
+"wiki.github.com/meskyanichi/backup/resources":wiki.github.com/meskyanichi/backup/resources
 
-Backup has the ability to clean up old backup files. If you don't feel the need to have more than 120 backups on your S3 account then you can easily specify so! It's as simple as adding this line to your configuration file. (or rather, uncommenting it)
+h2.  Requests
 
-bc. keep_backups: 120 
+If anyone has any requests, please send me a message!
 
-It will now automagically remove the oldest backup from for example, S3, when the 121st backup gets uploaded.
+h2.  Suggestions?
 
+Send me a message! Fork the project!
 
-h2. Why?
+h2.  Found a Bug?
 
-* I wanted a simple Backup Gem for Rails
-* I wanted minimum and easy configuration
-* I wanted it to take less than 2 minutes to set up 
-* I wanted it to support (AT LEAST) both SQLite3 as well as MySQL
-* I wanted it to support an additional (custom) adapter incase the database type isn't SQLite3 or MySQL
-* I wanted it to support compression
-* I wanted it to support archiving
-* I wanted it to support encryption
-* I wanted to be able to store my files on my private backup server and on Amazon S3
-* I wanted it to be able to automatically (and optionally) remove old backups to keep S3/backup server costs low
+"github.com/meskyanichi/backup/issues":github.com/meskyanichi/backup/issues
 
-*Setting up Backup takes me about 1-2 minutes and it's really easy!*
+h2.  Copyright
+
+Copyright © 2009 Michael van Rooijen | Final Creation. See LICENSE for details.
