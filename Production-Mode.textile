@@ -1,12 +1,8 @@
-When deployed to the server, do NOT forget you are running in production mode, and thus, using the production database.
-
-*You need to tell Backup about this!*
-
-h3. Always execute Backup rake tasks with RAILS_ENV=production when deployed in a Rails Environment!
+*Always execute Backup rake tasks with RAILS_ENV=production when deployed in a Rails Production Environment!*
 
 bc. rake backup:run             trigger='my-backup-trigger'   RAILS_ENV=production
 
-bc. rake backup:find             trigger='my-backup-trigger'   RAILS_ENV=production
+bc. rake backup:find            trigger='my-backup-trigger'   RAILS_ENV=production
 
 bc. rake backup:truncate        trigger='my-backup-trigger'   RAILS_ENV=production
 
