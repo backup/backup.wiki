@@ -15,8 +15,8 @@ So no transfers = no cost. And aside of that, S3 is EXTREMELY cheap!
 
 You can get an account here: "http://aws.amazon.com/s3":http://aws.amazon.com/s3
 
-This storage method requires the aws-s3 gems.
-These are automatically installed when installing the backup gem.
+This storage method requires the s3 gem.
+This is automatically installed when installing the backup gem.
 
 h3. Using Rackspace Cloud Files
 
@@ -54,7 +54,7 @@ h3. Gems
 
 The gems required are installed when installing Backup:
 
-* aws-s3
+* s3
 * net-ssh
 * net-scp
 * net-sftp
