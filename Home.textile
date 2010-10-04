@@ -5,7 +5,7 @@ h3. Getting started with Backup for the *Unix Environment*
 
 h3. Getting started with Backup for the *Rails Environment*
 
-"http://wiki.github.com/meskyanichi/backup/getting-started-ruby-on-rails":http://wiki.github.com/meskyanichi/backup/getting-started-ruby-on-rails
+"http://wiki.github.com/meskyanichi/backup/getting-started-ruby-on-rails":http://github.com/meskyanichi/backup/wiki/Getting-Started-%28Ruby-on-Rails%29
 
 
 h3. Production Mode *RAILS_ENV*
