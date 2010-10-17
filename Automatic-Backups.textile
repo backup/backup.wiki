@@ -1,7 +1,7 @@
 h3. Running periodic backups with a Cronjob
 
 *I recommend reading my quick and easy guide on accomplishing this with Capistrano and Whenever!*
-"http://wiki.github.com/meskyanichi/backup/capistrano-whenever":http://wiki.github.com/meskyanichi/backup/capistrano-whenever
+"http://wiki.github.com/meskyanichi/backup/capistrano-whenever":http://github.com/meskyanichi/backup/wiki/Capistrano,-Whenever!
 
 I use the *Whenever* Gem by Javan to maintain my crontab.
 
