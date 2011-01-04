@@ -54,7 +54,7 @@ bc. backup 'my-log-example' do
   notify true
 end
 
-*This is a Backup Setting for backing up my MySQL database to a Remove Server*
+*This is a Backup Setting for backing up my MySQL database to a Remote Server*
 
 bc. backup 'my-mysql-example' do
   adapter :mysql do
