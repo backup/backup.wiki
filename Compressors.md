@@ -1,0 +1,40 @@
+Compressors
+===========
+
+**Currently supported compressors:**
+
+- Gzip
+
+
+Examples
+--------
+
+Below are examples you can copy/paste in to your "Backup" configuration file.
+These blocks should be placed between `Backup::Model.new(:my_backup, 'My Backup') do` and `end`.
+
+Gzip
+-------
+
+    compress_with Gzip do |compression|
+      compression.best = true
+      compression.fast = false
+    end
+
+This will compress your backup files using Gzip (`best` compression, rather than `fast`).
+This requires you to have the Gzip utility installed on your machine.
+
+
+Default Configuration for each compressor
+=========================================
+
+If you are planning to compress multiple backups and usually want to use the same options (`best` compression, rather than `fast`). Then you can set the default Gzip compression to `best` like so:
+
+    Backup::Configuration::Compressor::Gzip.defaults do |compression|
+      compression.best = true
+    end
+
+So now, every time you wish to compress a backup with Gzip in `best` compression mode, all you have to add to your configuration file is the following:
+
+    compress_with Gzip
+
+and you won't have to specify `compression.best = true` since it is now the default option, unless overwritten within the `compress_with` block.
