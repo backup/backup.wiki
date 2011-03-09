@@ -26,7 +26,7 @@ This will encrypt your backup file using OpenSSL. Ensure OpenSSL is installed on
 
 To **decrypt** an OpenSSL encrypted backup file, "Backup" provides a CLI command for doing so.
 
-    backup decrypt -e openssl --base64 --in <encrypted_file> --out <decrypted_file>
+    backup decrypt --encryptor openssl --base64 --in <encrypted_file> --out <decrypted_file>
 
 If you set the `encryption.base64` to `false`, then don't use the `--base64` flag when decrypting. Once you run this command you will be prompted for the password you specified in the Backup configuration file. When you fill in the correct password, the backup file will be decrypted to the location you specified with the `--out` option.
 
@@ -66,7 +66,7 @@ Now copy/paste the key in to the Backup configuration file and you should be goo
 
 Assuming you still have your GPG keys on your machine and want to decrypt a backup file, you can do so by issuing the following command:
 
-    backup decrypt -e gpg --in <encrypted_file> --out <decrypted_file>
+    backup decrypt --encryptor gpg --in <encrypted_file> --out <decrypted_file>
 
 You will then be prompted for your password (the password you specified when generating your gpg keys). If you fill in the password correctly, the target backup will be decrypted to the path specified with the `--out` option.
 
