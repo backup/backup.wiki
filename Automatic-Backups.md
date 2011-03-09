@@ -2,7 +2,7 @@ Automatic Backups
 =================
 
 Simple. Just use a cron task to invoke the Backup CLI.
-I recommend you use the [Whenever Gem](https://github.com/javan/whenever), a Ruby gem that enables elegant syntax for managing the crontab.
+I recommend you use [Whenever](https://github.com/javan/whenever), a Ruby Gem that allows you to write elegant syntax for managing the crontab.
 
 A quick example of what you could do using the Whenever Gem.
 Generate a `schedule.rb` file with the Whenever gem by issuing the following command:
