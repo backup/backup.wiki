@@ -10,7 +10,7 @@ Databases
 
 
 Examples
-========
+--------
 
 Below are examples you can copy/paste in to your "Backup" configuration file.
 These blocks should be placed between `Backup::Model.new(:my_backup, 'My Backup') do` and `end`.
