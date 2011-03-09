@@ -1,0 +1,62 @@
+Notifiers
+=========
+
+**Currently supported notifiers:**
+
+- Mail
+
+
+Examples
+--------
+
+Below are examples you can copy/paste in to your "Backup" configuration file.
+These blocks should be placed between `Backup::Model.new(:my_backup, 'My Backup') do` and `end`.
+
+Mail
+-------
+
+    notify_by Mail do |mail|
+      mail.on_success           = true
+      mail.on_failure           = true
+
+      mail.from                 = 'sender@email.com'
+      mail.to                   = 'receiver@email.com'
+      mail.address              = 'smtp.gmail.com'
+      mail.port                 = 587
+      mail.domain               = 'your.host.name'
+      mail.user_name            = 'sender@email.com'
+      mail.password             = 'my_password'
+      mail.authentication       = 'plain'
+      mail.enable_starttls_auto = true
+    end
+
+This will make `sender@email.com` send an email to `receiver@email.com` every time a Backup process ends with, or without any errors.
+
+In case a Backup process succeeds without any errors, it'll notify `receiver@email.com` with a plain email.
+In case a Backup process raises an error, it'll (try to) notify `receiver@email.com` with a more detailed email that includes the raised exception name, the backtrace, the Ruby version, the Backup Gem version, etc. for debugging purposes.
+
+Default Configuration for each compressor
+=========================================
+
+If you are planning to set up a Mail notifier for multiple Backup processes, it'll become quite verbose and redundant, very quickly. Consider setting up some default configuration. For example, if in most cases you want to use the same "sender" to send email notifications, you could set up a default Mail configuration, like so:
+
+    Backup::Configuration::Notifier::Mail.defaults do |mail|
+      mail.from                 = 'sender@email.com'
+      mail.to                   = 'receiver@email.com'
+      mail.address              = 'smtp.gmail.com'
+      mail.port                 = 587
+      mail.domain               = 'your.host.name'
+      mail.user_name            = 'sender@email.com'
+      mail.password             = 'my_password'
+      mail.authentication       = 'plain'
+      mail.enable_starttls_auto = true
+    end
+
+So now, every time you wish to setup Mail notifications for a Backup process, you only have to define the following inside the Backup::Model block
+
+    notify_by Mail do |mail|
+      mail.on_success = true
+      mail.on_failure = true
+    end
+
+and you won't have to specify all the SMTP configuration, sender, receiver, credentials, etc. It'll always use these as default unless you explicitly overwrite them within the `notify_by` block.
