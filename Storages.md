@@ -31,6 +31,8 @@ You will need an Amazon AWS (S3) account. You can get one [here](http://aws.amaz
 
 The `s3.keep` option allows you to "cycle" backups. If the `s3.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the S3 bucket.
 
+**TIP** It's usually a good idea to store to Amazon S3, especially for small backups. Though, they have a file size limit of around 2GB. At this point, it also might be a better idea to spawn your own little backup server (a cheap server with lots of storage capacity), and use the RSync protocol to do incremental backups to reduce your server load, bandwidth usage and increase the backup invocation frequency.
+
 Rackspace Cloud Files (Mosso)
 -----------------------------
 
@@ -46,6 +48,7 @@ You will need a Rackspace Cloud Files account. You can get one [here](http://www
 
 The `cf.keep` option allows you to "cycle" backups. If the `cf.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the Cloud Files container.
 
+**TIP** Storing to Rackspace Cloud Files is another option, I would only recommend using this if you really need to and your backups are relatively small. It seems (at this point) there is no way to _stream_ data from your server to Rackspace Cloud Files. This means that if your backup is 300MB in size, it'll have to allocate 300MB of your server's memory in order to transfer the file. If you are looking for Cloud Based storage and your backup file size is less than 2GB, I'd recommend taking a look at Amazon S3. If your backup file size is more than 2GB, I'd recommend taking a look at the RSync protocol and spawn your own little backup server (a cheap server with a lot of storage capacity) and do incremental backups to reduce server load, bandwidth usage and increase the backup invocation frequency.
 
 Dropbox Web Service
 -------------------
@@ -63,6 +66,7 @@ If you have a Dropbox account, which you can get for free over at the [Dropbox w
 
 The `db.keep` option allows you to "cycle" backups. If the `db.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the Dropbox account.
 
+**TIP** this is a nice pick for small databases. Say you have a bunch of small web apps with small databases, then this is a good (and free!) pick. Create a Dropbox account, get your API key, and let Backup transfer your backups to Dropbox. You get a 2GB Dropbox account for free, there are no bandwidth charges either. It does seem however that there is a file size limit of around 200MB. For assets/files this isn't ideal, but for database dumps, which are compressed and encrypted, this'll be ideal for most website backups, assuming a compressed database dump is less than 200MB in size. (And as you know, 200mb **compressed** is actually **a lot** of data for almost any regular website.)
 
 Remote Server (FTP)
 -------------------
@@ -77,6 +81,8 @@ Remote Server (FTP)
     end
 
 The `server.keep` option allows you to "cycle" backups. If the `server.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the remote server.
+
+**TIP** use SFTP if possible.
 
 Remote Server (SFTP)
 -------------------
@@ -126,6 +132,36 @@ Say you just transferred a backup of about 2000MB in size. 12 hours later the Ba
 
 Note that you should **NOT** use any *compressor* (like Gzip) or *encryptor* (like OpenSSL or GPG) when using RSync. RSync has a hard time determining the difference between the source and destination files when compressed or encrypted, which'll resort in high bandwidth usage again.
 
+**TIP** use this if your backups are quite large (1.5-2GB+) and/or you want to do incremental backups as frequent as you want. Using the RSync protocol will greatly reduce your bandwidth usage, server load and will allow you to invoke backups more frequently to keep the most recent data backed up at a very low cost. An idea is also to create multiple `Backup::Model`'s.
+
+    # Backup configuration file
+    1.upto(4) do |n|
+      Backup::Model.new("my_backup_#{n}", "My Backup") do
+        store_with RSync do |rsync|
+          rsync.path = "/backups/rsync_#{n}/"
+          ...
+        end
+      end
+    end
+
+    # Whenever Gem for managing the crontab
+    every 1.day, :at => ('06'..'11').to_a.map {|x| "#{x}:00" } do
+      command "backup --trigger my_backup_1"
+    end
+
+    every 1.day, :at => ('12'..'17').to_a.map {|x| "#{x}:00" } do
+      command "backup --trigger my_backup_2"
+    end
+
+    every 1.day, :at => ('18'..'23').to_a.map {|x| "#{x}:00" } do
+      command "backup --trigger my_backup_3"
+    end
+
+    every 1.day, :at => ('0'..'05').to_a.map {|x| "#{x}:00" } do
+      command "backup --trigger my_backup_4"
+    end
+
+This will ensure you have 4 copies of your backup on the remote server that sync once each hour. The nice thing is that in case your production server crashes, or has a power outage, you'll only lose an hour worth of data (max) if anything gets corrupted. The other nice thing is that in case your database becomes corrupt for some reason and it still manages to dump and RSync the corrupt data, you'll still have 3 copies unharmed, given you don't take more than 6-24 hours (or more) to act after your applications doesn't work anymore.
 
 Default Configuration for each storage
 ======================================
