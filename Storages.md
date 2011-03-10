@@ -83,7 +83,7 @@ Remote Server (FTP)
 
 The `server.keep` option allows you to "cycle" backups. If the `server.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the remote server.
 
-**TIP** use SFTP if possible.
+**TIP** use SFTP if possible, it's a more secure protocol.
 
 Remote Server (SFTP)
 -------------------
@@ -133,7 +133,11 @@ Say you just transferred a backup of about 2000MB in size. 12 hours later the Ba
 
 Note that you should **NOT** use any *compressor* (like Gzip) or *encryptor* (like OpenSSL or GPG) when using RSync. RSync has a hard time determining the difference between the source and destination files when compressed or encrypted, which'll resort in high bandwidth usage again.
 
-**TIP** use this if your backups are quite large (1.5-2GB+) and/or you want to do incremental backups as frequent as you want. Using the RSync protocol will greatly reduce your bandwidth usage, server load and will allow you to invoke backups more frequently to keep the most recent data backed up at a very low cost. An idea is also to create multiple `Backup::Model`'s.
+**TIP** use this if you find that your bandwidth usage/server load is too high, if you want to backup more frequently, if you prefer incremental backups over cycling, if you've outgrown Amazon S3 or Rackspace Cloud Files etc. etc.
+
+Note that Backup::Storage::RSync does not support cycling. This means only ONE copy of your backup will be stored at the remote location. If you want to store multiple, here's an idea.
+
+Create multiple `Backup::Model`'s.
 
     # Backup configuration file
     1.upto(4) do |n|
@@ -163,6 +167,8 @@ Note that you should **NOT** use any *compressor* (like Gzip) or *encryptor* (li
     end
 
 This will ensure you have 4 copies of your backup on the remote server that sync once each hour. The nice thing is that in case your production server crashes, or has a power outage, you'll only lose an hour worth of data (max) if anything gets corrupted. The other nice thing is that in case your database becomes corrupt for some reason and it still manages to dump and RSync the corrupt data, you'll still have 3 copies unharmed, given you don't take more than 6-24 hours (or more) to act after your applications doesn't work anymore.
+
+Or of course, think of your own use cases (and let me know if you figure out any good ones!).
 
 Default Configuration for each storage
 ======================================
