@@ -116,3 +116,13 @@ This will create a new file: `~/Backup/config.rb` (this is the default location)
 So now all the available options are defined. Just omit what you don't need, and change what you do need and you're done.
 
 *Note: If you want to change the path where the configuration file will be generated, use the `--path` option `backup generate --path='/some/other/path/' ...`*
+
+Available options
+-----------------
+
+    --databases='mysql, postgresql, mongodb, redis'
+    --archives # no arguments, it's a boolean
+    --storages='s3, cloudfiles, dropbox, ftp, sftp, scp, rsync'
+    --encryptors='openssl, gpg'
+    --compressors='gzip'
+    --notifiers='mail'
