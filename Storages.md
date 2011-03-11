@@ -63,11 +63,16 @@ Dropbox Web Service
       db.keep       = 25
     end
 
-If you have a Dropbox account, which you can get for free over at the [Dropbox website](http://dropbox.com/), you can also get your `api key` and `api secret` from [here](https://www.dropbox.com/developers) by creating an "app".
+To use the Dropbox service as a backup storage, you need two things:
+
+* A Dropbox Account (Get one for free here: [dropbox.com](http://db.tt/o86KsPX))
+* A Dropbox App (Create one for free here: [developer.dropbox.com](https://www.dropbox.com/developers/apps))
+
+**NOTE** The first link I provided is a referral link. If you create your account through that link, then you should receive an additional 250MB storage (2.25GB total, instead of 2GB) for your newly created account.
 
 The `db.keep` option allows you to "cycle" backups. If the `db.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the Dropbox account.
 
-**TIP** this is a nice pick for small databases. Say you have a bunch of small web apps with small databases, then this is a good **(and free!)** pick. Create a Dropbox account, get your API key, and let Backup transfer your backups to Dropbox. You get a 2GB Dropbox account for free, there are no bandwidth charges either. The reason I say "small" databases is because unlike Amazon S3 and Rackspace Cloud Files, which have a 5GB file size limit, Dropbox has a **300MB** file size limit. For assets/files this isn't ideal, but for database dumps, which are textual, and thus can be compressed extremely well, this'll be ideal for most website backups, assuming your compressed database dumps are less than 300MB in size. (And as you know, 300MB **compressed** is actually **a lot** of data for almost any regular website). When you near the 2GB storage limit, you can always upgrade your Dropbox account, or create new ones for free.
+**TIP** this is a nice pick for small databases. Say you have a bunch of small web apps with small databases, then this is a good **(and free!)** pick. Create a Dropbox account, get your API key, and let Backup transfer your backups to Dropbox. You get a 2GB Dropbox account for free, there are no bandwidth charges either. The reason I say "small" databases is because unlike Amazon S3 and Rackspace Cloud Files, which have a 5GB file size limit, Dropbox has a **300MB** file size limit. For assets/files this isn't ideal, but for database dumps, which are textual, and thus can be compressed extremely well, this'll be ideal for most website backups, assuming your compressed database dumps are less than 300MB in size. (And as you know, **300MB compressed** is actually **a lot** of data for almost any regular website). When you near the 2GB storage limit, you can always upgrade your Dropbox account, or create new ones for free or move to Amazon S3, Rackspace Cloud Files or host your own little backup server.
 
 Remote Server (FTP)
 -------------------
