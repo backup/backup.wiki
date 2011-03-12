@@ -133,6 +133,8 @@ Remote Server (RSync)
 
 You cannot specify the `server.keep = amount` here. The reason you use RSync is probably because you want to benefit from the incremental backup feature it provides to reduce bandwidth costs, heavy transfer load, etc. the RSync protocol allows you to transfer only the *changes* of each backup, rather than the whole backup.
 
+**NOTE** If you only want to sync particular folders on your filesystem to a backup server then be sure to take a look at **[Syncers](https://github.com/meskyanichi/backup/wiki/Syncers)**. They are, in most cases, more suitable for this purpose. Especially if you're planning to transfer large (gigabytes) of data in folders such as images, music, videos, and other heavy formats.
+
 Example:
 Say you just transferred a backup of about 2000MB in size. 12 hours later the Backup gem packages a new backup file for you and it appears to be 2050MB in size. Rather than transferring the whole 2050MB to the remote server, it'll lookup the difference between the source and destination backups and only transfer the bytes that changed. In this case it'll transfer only around 50MB rather than the full 2050MB.
 
