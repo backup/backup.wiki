@@ -4,6 +4,7 @@ Notifiers
 **Currently supported notifiers:**
 
 - Mail
+- Twitter
 
 
 Examples
@@ -34,6 +35,30 @@ This will make `sender@email.com` send an email to `receiver@email.com` every ti
 
 In case a Backup process succeeds without any errors, it'll notify `receiver@email.com` with a plain email.
 In case a Backup process raises an error, it'll (try to) notify `receiver@email.com` with a more detailed email that includes the raised exception name, the backtrace, the Ruby version, the Backup Gem version, etc. for debugging purposes.
+
+
+Twitter
+-------
+
+    notify_by Twitter do |tweet|
+      tweet.on_success = true
+      tweet.on_failure = true
+
+      tweet.consumer_key       = 'my_consumer_key'
+      tweet.consumer_secret    = 'my_consumer_secret'
+      tweet.oauth_token        = 'my_oauth_token'
+      tweet.oauth_token_secret = 'my_oauth_token_secret'
+    end
+
+In order to use [Twitter](http://twitter.com/) as a notifier you will need a Twitter account. Once you create a Twitter account for the notifier, you need to [register a new application](http://dev.twitter.com/apps) for your Twitter account.
+After registering an application you will acquire the following credentials:
+
+* consumer_key
+* my_consumer_secret
+* my_oauth_token
+* my_oauth_token_secret
+
+You can find these credentials on your application's pages.
 
 Default Configuration for each compressor
 =========================================
