@@ -60,8 +60,8 @@ After registering an application you will acquire the following credentials:
 
 You can find these credentials on your application's pages.
 
-Default Configuration for each compressor
-=========================================
+Default Configuration for each notifier
+=======================================
 
 If you are planning to set up a Mail notifier for multiple Backup processes, it'll become quite verbose and redundant, very quickly. Consider setting up some default configuration. For example, if in most cases you want to use the same "sender" to send email notifications, you could set up a default Mail configuration, like so:
 
