@@ -7,10 +7,6 @@ First install the gem:
 
     $ gem install backup
 
-If you want the latest build of the current version (edge) gem:
-
-    $ gem install backup --pre
-
 Next, let's generate a simple Backup configuration file:
 
     $ backup generate --databases='mysql' --storages='s3' --compressors='gzip'
