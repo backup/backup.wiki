@@ -4,7 +4,7 @@ Archives
 **Archives support:**
 
 - Files
-- Folders
+- Directories
 
 
 Examples
