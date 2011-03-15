@@ -61,6 +61,7 @@ Dropbox Web Service
       db.api_secret = 'my_api_secret'
       db.path       = '/path/to/my/backups'
       db.keep       = 25
+      db.timeout    = 300
     end
 
 To use the Dropbox service as a backup storage, you need two things:
@@ -71,6 +72,8 @@ To use the Dropbox service as a backup storage, you need two things:
 **NOTE** The first link I provided is a referral link. If you create your account through that link, then you should receive an additional 250MB storage (2.25GB total, instead of 2GB) for your newly created account.
 
 The `db.keep` option allows you to "cycle" backups. If the `db.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the Dropbox account.
+
+The `db.timeout` (default 300) indicates the time you want a Dropbox connection to time out (in seconds). If you get too many errors due to timeouts you may want to increase the timeout time to give Backup more time to transfer the backups.
 
 **TIP** this is a nice pick for small databases. Say you have a bunch of small web apps with small databases, then this is a good **(and free!)** pick. Create a Dropbox account, get your API key, and let Backup transfer your backups to Dropbox. You get a 2GB Dropbox account for free, there are no bandwidth charges either. The reason I say "small" databases is because unlike Amazon S3 and Rackspace Cloud Files, which have a 5GB file size limit, Dropbox has a **300MB** file size limit. For assets/files this isn't ideal, but for database dumps, which are textual, and thus can be compressed extremely well, this'll be ideal for most website backups, assuming your compressed database dumps are less than 300MB in size. (And as you know, **300MB compressed** is actually **a lot** of data for almost any regular website, usually MySQL dumps compress to a 10 times smaller size. **A 3GB backup could become 300MB when compressed**). When you near the 2GB storage limit, you can always upgrade your Dropbox account, or create new ones for free or move to Amazon S3, Rackspace Cloud Files or host your own little backup server.
 
