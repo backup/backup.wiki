@@ -3,9 +3,8 @@ Syncers
 
 **Currently supported syncers:**
 
-* Amazon S3
 * RSync
-
+* Amazon S3
 
 The difference between Storages and Syncers
 -------------------------------------------
