@@ -123,6 +123,7 @@ Available options
     --databases='mysql, postgresql, mongodb, redis'
     --archives # no arguments, it's a boolean
     --storages='s3, cloudfiles, dropbox, ftp, sftp, scp, rsync'
+    --syncers='rsync, s3'
     --encryptors='openssl, gpg'
     --compressors='gzip'
-    --notifiers='mail'
+    --notifiers='mail, twitter'
