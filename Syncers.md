@@ -4,7 +4,7 @@ Syncers
 **Currently supported syncers:**
 
 * RSync
-* Amazon S3
+* Amazon Simple Storage Service (S3)
 
 The difference between Storages and Syncers
 -------------------------------------------
