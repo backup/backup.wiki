@@ -13,24 +13,26 @@ It'll display something like this:
       backup generate
 
     Options:
-      [--path=PATH]
-      [--databases=DATABASES]
-      [--storages=STORAGES]
       [--encryptors=ENCRYPTORS]
       [--compressors=COMPRESSORS]
       [--notifiers=NOTIFIERS]
+      [--databases=DATABASES]
+      [--path=PATH]
       [--archives]
+      [--storages=STORAGES]
+      [--syncers=SYNCERS]
 
     Generates configuration blocks based on the arguments you pass in
 
 The options is what makes setting up a Backup configuration file a breeze. Let me give you an example.
-Say we have two databases, a MongoDB and a PostgreSQL database. We want to backup these two databases. We also want to encrypt them with GPG, compress them with Gzip, store the backup to Amazon S3 and would like to be notified by mail when a backup fails.
+Say we have two databases, a MongoDB and a PostgreSQL database. We want to backup these two databases. We also want to package them up, encrypt them with GPG, compress them with Gzip, store the backup to Amazon S3 and would like to be notified by mail when a backup fails. Additionally we have around 50GB of "user-uploaded-content" in `/var/apps/my_app/public/uploads` and we would like to keep a mirror of this on Amazon S3 as well.
 
 To get up and running quickly, issue the following command:
 
-    backup generate --databases="mongodb, postgresql" --storages="s3" --encryptors="gpg" --compressors="gzip" --notifiers="mail"
+    backup generate --databases="mongodb, postgresql" --storages="s3" --syncers="s3" --encryptors="gpg" --compressors="gzip" --notifiers="mail"
 
 This will create a new file: `~/Backup/config.rb` (this is the default location), and the file will look like this:
+
 
     ##
     # Backup
@@ -81,8 +83,21 @@ This will create a new file: `~/Backup/config.rb` (this is the default location)
         s3.keep               = 10
       end
 
+      sync_with S3 do |s3|
+        s3.access_key_id     = "my_access_key_id"
+        s3.secret_access_key = "my_secret_access_key"
+        s3.bucket            = "my-bucket"
+        s3.path              = "/backups"
+        s3.mirror            = true
+
+        s3.directories do |directory|
+          directory.add "/path/to/directory/to/sync"
+          directory.add "/path/to/other/directory/to/sync"
+        end
+      end
+
       encrypt_with GPG do |encryption|
-        encryption.key <<-KEY
+        encryption.key = <<-KEY
           -----BEGIN PGP PUBLIC KEY BLOCK-----
           Version: GnuPG v1.4.11 (Darwin)
 
