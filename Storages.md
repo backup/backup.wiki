@@ -48,8 +48,7 @@ You will need a Rackspace Cloud Files account. You can get one [here](http://www
 
 The `cf.keep` option allows you to "cycle" backups. If the `cf.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the Cloud Files container.
 
-**TIP** Storing to Rackspace Cloud Files is also a nice option. It's similar to Amazon S3, just a different provider. The file size limit on Rackspace Cloud Files is 5GB, just like Amazon S3. Choosing between Amazon S3 and Rackspace Cloud Files is for the majority just about preference. They might slightly vary from a technical perspective, and maybe by cost. But you'll have to look at the expenses yourself since they tend to change it from time to time. (Note: Read the Amazon S3 **TIP**, it pretty much applies to Rackspace Cloud Files as well in terms of *outgrowing the service*)
-
+**TIP** Storing to Rackspace Cloud Files is another option, I would only recommend using this if you really need to and your backups are relatively small. It seems (at this point) there is no way to _stream_ data from your server to Rackspace Cloud Files. This means that if your backup is 300MB in size, it'll have to allocate 300MB of your server's memory in order to transfer the file. If you are looking for Cloud Based storage and your backup file size is less than 2GB, I'd recommend taking a look at Amazon S3. If your backup file size is more than 2GB, I'd recommend taking a look at the RSync protocol and spawn your own little backup server (a cheap server with a lot of storage capacity) and do incremental backups to reduce server load, bandwidth usage and increase the backup invocation frequency.
 
 Dropbox Web Service
 -------------------
