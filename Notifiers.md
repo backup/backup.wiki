@@ -69,7 +69,7 @@ Campfire
       campfire.on_success = true
       campfire.on_failure = true
 
-      campfire.token     = 'my_token'
+      campfire.api_token = 'my_token'
       campfire.subdomain = 'my_subdomain'
       campfire.room_id   = 'the_room_id'
     end
