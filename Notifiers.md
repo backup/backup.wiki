@@ -5,6 +5,7 @@ Notifiers
 
 - Mail
 - Twitter
+- Campfire
 
 
 Examples
@@ -59,6 +60,26 @@ After registering an application you will acquire the following credentials:
 * my_oauth_token_secret
 
 You can find these credentials on your application's pages.
+
+
+Campfire
+--------
+
+    notify_by Campfire do |campfire|
+      campfire.on_success = true
+      campfire.on_failure = true
+
+      campfire.token     = 'my_token'
+      campfire.subdomain = 'my_subdomain'
+      campfire.room_id   = 'the_room_id'
+    end
+
+In order to use [Campfire](http://campfirenow.com/) as a notifier you will need a Campfire account. Once you create a Campfire account for the notifier, you need to create a room and take note of it's id (*room_id*) (https://<your-subdomain>.campfirenow.com/room/<room_id>), get your *api authentication token* from the "My info" page, and take not of your *subdomain* (https://<your-subdomain>.campfirenow.com/). Long story short, this is the information you will need:
+
+* api authentication token
+* subdomain
+* room id
+
 
 Default Configuration for each notifier
 =======================================
