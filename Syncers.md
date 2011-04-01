@@ -31,13 +31,14 @@ RSync
 -----
 
     sync_with RSync do |rsync|
-      rsync.ip       = "123.45.678.90"
-      rsync.port     = 22
-      rsync.username = "my_username"
-      rsync.password = "my_password"
-      rsync.path     = "~/backups/"
-      rsync.mirror   = true
-      rsync.compress = true
+      rsync.ip                 = "123.45.678.90"
+      rsync.port               = 22
+      rsync.username           = "my_username"
+      rsync.password           = "my_password"
+      rsync.path               = "~/backups/"
+      rsync.mirror             = true
+      rsync.compress           = true
+      rsync.additional_options = ['--some-option']
 
       rsync.directories do |directory|
         directory.add "/var/apps/my_app/public/uploads"
@@ -60,11 +61,12 @@ Amazon S3
 ---------
 
     sync_with S3 do |s3|
-      s3.access_key_id     = "my_access_key_id"
-      s3.secret_access_key = "my_secret_access_key"
-      s3.bucket            = "my-bucket"
-      s3.path              = "/backups"
-      s3.mirror            = true
+      s3.access_key_id      = "my_access_key_id"
+      s3.secret_access_key  = "my_secret_access_key"
+      s3.bucket             = "my-bucket"
+      s3.path               = "/backups"
+      s3.mirror             = true
+      s3.additional_options = ['--some-option']
 
       s3.directories do |directory|
         directory.add "/var/apps/my_app/public/uploads"
