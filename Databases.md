@@ -83,6 +83,23 @@ The `db.name` represents the database dump file on the filesystem in `/usr/local
 The `db.invoke_save`, when set to `true`, it'll perform a `SAVE` command on the Redis process before backing up the dump file, so that the dump file is at it's most recent state.
 
 
+Utility Path
+============
+
+If for some reason Backup cannot detect the path to your utility (e.g. `mysqldump`, `pgdump`, `mongodump` etc) then you can specify the `utility_path` manually and force Backup to use that path.
+
+    database MySQL do |db|
+      db.utility_path = '/usr/bin/mysqldump'
+    end
+
+If you're dealing with multiple databases, and you find yourself re-defining the `utility_path` multiple times, consider DRY-ing this up by adding the `utility_path` to the default MySQL database configuration like so:
+
+    Backup::Configuration::Database::MySQL.defaults do |db|
+      db.utility_path = '/usr/bin/mysqldump'
+    end
+
+With this in place, you'll no longer have to specify the `utility_path` for each `database` block.
+
 Default Configuration for each database
 =======================================
 
