@@ -59,7 +59,12 @@ MongoDB
       db.ipv6               = false
       db.only_collections   = ['only', 'these' 'collections']
       db.additional_options = []
+      db.lock               = false
     end
+
+**Additional Notes**
+
+The `db.lock` is set to `false` by default. This is a new feature (introduced in version 3.0.15) which will first lock and fsync your database before it performs the actual dump. This removes the chance of having "out of sync" data. Dumping data without locking the database won't lead to corruption, but imagine that you have some kind of association between two collections with a foreign key. It could be that one of the associated objects are not dumped, while the other is, meaning a "broken" association. If you restore this, the data that was actually dumped will be restored, but the association doesn't exist anymore. So, setting the `db.lock = true` would first `lock` the database, preventing all write operations, then it'll `fsync` (flush) the data to the database physical database files to ensure everything is 100% in-sync, then it'll perform the dump as usual, and finally it'll unlock the database so data can be written to it again.
 
 
 Redis
