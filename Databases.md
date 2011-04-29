@@ -103,7 +103,7 @@ If you're dealing with multiple databases, and you find yourself re-defining the
       db.utility_path = '/usr/bin/mysqldump'
     end
 
-With this in place, you'll no longer have to specify the `utility_path` for each `database` block.
+With this in place, you'll no longer have to specify the `utility_path` for each `database` block. If you're not sure where the utility is located, try running `which <utility_name>`, for example: `which pgdump` or `which mongodump`. It may return the path to the utility. If it does, you can most likely use that path as the `db.utility_path`.
 
 Default Configuration for each database
 =======================================
