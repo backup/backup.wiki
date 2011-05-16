@@ -12,7 +12,7 @@ Generate a `schedule.rb` file with the Whenever gem by issuing the following com
 Next, open the `config/schedule.rb` file and add the following:
 
     every 3.hours do
-      command "backup -t my_backup"
+      command "backup perform -t my_backup"
     end
 
 Save the file and run:
