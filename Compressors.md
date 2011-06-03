@@ -4,6 +4,7 @@ Compressors
 **Currently supported compressors:**
 
 - Gzip
+- Bzip2
 
 
 Examples
@@ -11,6 +12,7 @@ Examples
 
 Below are examples you can copy/paste in to your "Backup" configuration file.
 These blocks should be placed between `Backup::Model.new(:my_backup, 'My Backup') do` and `end`.
+
 
 Gzip
 -------
@@ -22,6 +24,18 @@ Gzip
 
 This will compress your backup files using Gzip (`best` compression, rather than `fast`).
 This requires you to have the Gzip utility installed on your machine.
+
+
+Bzip2
+-------
+
+    compress_with Bzip2 do |compression|
+      compression.best = true
+      compression.fast = false
+    end
+
+This will compress your backup files using Bzip2 (`best` compression, rather than `fast`).
+This requires you to have the Bzip2 utility installed on your machine.
 
 
 Default Configuration for each compressor
