@@ -31,6 +31,14 @@ You will need an Amazon AWS (S3) account. You can get one [here](http://aws.amaz
 
 The `s3.keep` option allows you to "cycle" backups. If the `s3.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the S3 bucket.
 
+**Available regions:**
+
+* ap-northeast-1
+* ap-southeast-1
+* eu-west-1
+* us-east-1
+* us-west-1
+
 **TIP** It's often a good choice to store to Amazon S3. Though, they have a file size limit of 5GB, this means that if your backup file exceeds 5GB, Amazon S3 will not accept it. Backups tend to get large really quick when you're dealing with non-textual files, such as images, video and other formats. It's often a good idea (if you plan to back them up anyway) to store these assets to Amazon S3 directly when users upload these files, and avoid high backup costs and server load. If you're only backing up your database(s), then by the time your **database(s)** hit the (in **compressed** state) 5GB mark, then you're *probably* earning enough to justify paying for your own little dedicated backup server. Then you could set up Backup to roll out backups to that server instead of Amazon S3 using for example the RSync or SCP protocols Backup provides.
 
 Rackspace Cloud Files (Mosso)
