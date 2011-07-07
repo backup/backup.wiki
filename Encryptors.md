@@ -35,7 +35,7 @@ GPG
 ---
 
     encrypt_with GPG do |encryption|
-      encryption.key <<-KEY
+      encryption.key = <<-KEY
         -----BEGIN PGP PUBLIC KEY BLOCK-----
         Version: GnuPG v1.4.11 (Darwin)
 
@@ -77,7 +77,7 @@ Default Configuration for each encryptor
 If you are planning to encrypt multiple backups, especially with GPG, your configuration file may become extremely verbose and long. If you are using the same GPG key to encrypt multiple backups, it is a good idea to set it as a default, using Backup's default configuration.
 
     Backup::Configuration::Encryptor::GPG.defaults do |encryption|
-      encryption.key <<-KEY
+      encryption.key = <<-KEY
         -----BEGIN PGP PUBLIC KEY BLOCK-----
         Version: GnuPG v1.4.11 (Darwin)
 
