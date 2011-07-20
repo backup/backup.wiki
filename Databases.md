@@ -43,7 +43,7 @@ PostgreSQL
       db.socket             = "/tmp/pg.sock"
       db.skip_tables        = ['skip', 'these', 'tables']
       db.only_tables        = ['only', 'these' 'tables']
-      db.additional_options = ['--quick', '--single-transaction']
+      db.additional_options = []
     end
 
 
