@@ -5,6 +5,7 @@ Compressors
 
 - Gzip
 - Bzip2
+- Lzma
 
 
 Examples
@@ -36,6 +37,18 @@ Bzip2
 
 This will compress your backup files using Bzip2 (`best` compression, rather than `fast`).
 This requires you to have the Bzip2 utility installed on your machine.
+
+
+Lzma
+-------
+
+    compress_with Lzma do |compression|
+      compression.best = true
+      compression.fast = false
+    end
+
+This will compress your backup files using Lzma (`best` compression, rather than `fast`).
+This requires you to have the Lzma utility installed on your machine.
 
 
 Default Configuration for each compressor
