@@ -5,6 +5,7 @@ Storages
 
 - Amazon Simple Storage Service (S3)
 - Rackspace Cloud Files (Mosso)
+- Ninefold Cloud Storage
 - Dropbox Web Service
 - Remote Server (Protocols: FTP, SFTP, SCP, RSync)
 
