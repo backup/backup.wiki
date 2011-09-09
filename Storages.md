@@ -128,7 +128,7 @@ Remote Server (SCP)
 
 The `server.keep` option allows you to "cycle" backups. If the `server.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the remote server.
 
-Remote Server (RSync)
+Remote/Local Server (RSync)
 -------------------
 
     store_with RSync do |server|
@@ -137,6 +137,7 @@ Remote Server (RSync)
       server.ip       = '123.45.678.90'
       server.port     = 22
       server.path     = '~/backups/'
+      server.local    = false # true if you want to store locally
     end
 
 **Additional Notes**
