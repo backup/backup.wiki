@@ -15,50 +15,52 @@ Next, let's generate a simple Backup configuration file:
 
 The above generator will provide us with a configuration file (located in `~/Backup/config.rb`) that looks like this:
 
-    ##
-    # Backup
-    # Generated Template
-    #
-    # For more information:
-    #
-    # View the Git repository at https://github.com/meskyanichi/backup
-    # View the Wiki/Documentation at https://github.com/meskyanichi/backup/wiki
-    # View the issue log at https://github.com/meskyanichi/backup/issues
-    #
-    # When you're finished configuring this configuration file,
-    # you can run it from the command line by issuing the following command:
-    #
-    # $ backup -t my_backup [-c <path_to_configuration_file>]
+``` rb
+##
+# Backup
+# Generated Template
+#
+# For more information:
+#
+# View the Git repository at https://github.com/meskyanichi/backup
+# View the Wiki/Documentation at https://github.com/meskyanichi/backup/wiki
+# View the issue log at https://github.com/meskyanichi/backup/issues
+#
+# When you're finished configuring this configuration file,
+# you can run it from the command line by issuing the following command:
+#
+# $ backup -t my_backup [-c <path_to_configuration_file>]
 
-    Backup::Model.new(:my_backup, 'My Backup') do
+Backup::Model.new(:my_backup, 'My Backup') do
 
-      database MySQL do |db|
-        db.name               = "my_database_name"
-        db.username           = "my_username"
-        db.password           = "my_password"
-        db.host               = "localhost"
-        db.port               = 3306
-        db.socket             = "/tmp/mysql.sock"
-        db.skip_tables        = ['skip', 'these', 'tables']
-        db.only_tables        = ['only', 'these' 'tables']
-        db.additional_options = ['--quick', '--single-transaction']
-      end
+  database MySQL do |db|
+    db.name               = "my_database_name"
+    db.username           = "my_username"
+    db.password           = "my_password"
+    db.host               = "localhost"
+    db.port               = 3306
+    db.socket             = "/tmp/mysql.sock"
+    db.skip_tables        = ['skip', 'these', 'tables']
+    db.only_tables        = ['only', 'these' 'tables']
+    db.additional_options = ['--quick', '--single-transaction']
+  end
 
-      store_with S3 do |s3|
-        s3.access_key_id      = 'my_access_key_id'
-        s3.secret_access_key  = 'my_secret_access_key'
-        s3.region             = 'us-east-1'
-        s3.bucket             = 'bucket-name'
-        s3.path               = '/path/to/my/backups'
-        s3.keep               = 10
-      end
+  store_with S3 do |s3|
+    s3.access_key_id      = 'my_access_key_id'
+    s3.secret_access_key  = 'my_secret_access_key'
+    s3.region             = 'us-east-1'
+    s3.bucket             = 'bucket-name'
+    s3.path               = '/path/to/my/backups'
+    s3.keep               = 10
+  end
 
-      compress_with Gzip do |compression|
-        compression.best = true
-        compression.fast = false
-      end
+  compress_with Gzip do |compression|
+    compression.best = true
+    compression.fast = false
+  end
 
-    end
+end
+```
 
 Now just omit the options you do not care about in this configuration file, and fill in the options of the remaining values. Once you're done, you can run this backup process by issuing the following command:
 
