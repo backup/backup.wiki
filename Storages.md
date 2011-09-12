@@ -81,8 +81,6 @@ Dropbox Web Service
 -------------------
 
     store_with Dropbox do |db|
-      db.email      = 'my@email.com'
-      db.password   = 'my_password'
       db.api_key    = 'my_api_key'
       db.api_secret = 'my_api_secret'
       db.path       = '/path/to/my/backups'
@@ -96,6 +94,8 @@ To use the Dropbox service as a backup storage, you need two things:
 * A Dropbox App (Create one for free here: [developer.dropbox.com](https://www.dropbox.com/developers/apps))
 
 **NOTE** The first link I provided is a referral link. If you create your account through that link, then you should receive an additional 250MB storage (2.25GB total, instead of 2GB) for your newly created account.
+
+**FOR YOUR INFORMATION** you must run your backup to Dropbox manually the first time to authorize your machine with your Dropbox account. When you manually run your backup, backup will provide you with a URL which you must visit with your browser. Once you've authorized your machine, Backup will write out the session to a cache file and from there on Backup will use the cache file and won't prompt you to manually authorize, meaning you can run it in the background as normal using for example a Cron task.
 
 The `db.keep` option allows you to "cycle" backups. If the `db.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the Dropbox account.
 
