@@ -24,6 +24,8 @@ OpenSSL
 
 This will encrypt your backup file using OpenSSL. Ensure OpenSSL is installed on your machine. It usually is by default. Additional options you can set are the `encryption.base64` and `encryption.salt`, both are booleans. `encryption.base64` makes encrypted backups readable in text editors, emails, etc. `encryption.salt` improves the security. OpenSSL encrypts the backups using the 256bit AES encryption cipher.
 
+### Decrypting OpenSSL
+
 To **decrypt** an OpenSSL encrypted backup file, "Backup" provides a CLI command for doing so.
 
     backup decrypt --encryptor openssl --base64 --in <encrypted_file> --out <decrypted_file>
@@ -63,6 +65,8 @@ If you see your keys in the list, it means it successfully generated the keys. N
 `EMAIL` being the email you specified when generating the keys.
 
 Now copy/paste the key in to the Backup configuration file and you should be good to go. Be sure to store your keys in a safe place, otherwise you will not be able to decrypt your backups.
+
+### Decrypting GPG
 
 Assuming you still have your GPG keys on your machine and want to decrypt a backup file, you can do so by issuing the following command:
 
