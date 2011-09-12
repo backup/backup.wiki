@@ -7,17 +7,23 @@ I recommend you use [Whenever](https://github.com/javan/whenever), a Ruby Gem th
 A quick example of what you could do using the Whenever Gem.
 Generate a `schedule.rb` file with the Whenever gem by issuing the following command:
 
-    wheneverize .
+``` sh
+wheneverize .
+```
 
 Next, open the `config/schedule.rb` file and add the following:
 
-    every 3.hours do
-      command "backup perform -t my_backup"
-    end
+``` rb
+every 3.hours do
+  command "backup perform -t my_backup"
+end
+```
 
 Save the file and run:
 
-    whenever --update-crontab my_backup
+``` sh
+whenever --update-crontab my_backup
+```
 
 This'll write to the crontab, telling the crontab to invoke the `backup -t my_backup` command every 3 hours.
 
