@@ -19,14 +19,16 @@ These blocks should be placed between `Backup::Model.new(:my_backup, 'My Backup'
 Amazon Simple Storage Service (S3)
 ----------------------------------
 
-    store_with S3 do |s3|
-      s3.access_key_id      = 'my_access_key_id'
-      s3.secret_access_key  = 'my_secret_access_key'
-      s3.region             = 'us-east-1'
-      s3.bucket             = 'bucket-name'
-      s3.path               = '/path/to/my/backups'
-      s3.keep               = 10
-    end
+``` rb
+store_with S3 do |s3|
+  s3.access_key_id      = 'my_access_key_id'
+  s3.secret_access_key  = 'my_secret_access_key'
+  s3.region             = 'us-east-1'
+  s3.bucket             = 'bucket-name'
+  s3.path               = '/path/to/my/backups'
+  s3.keep               = 10
+end
+```
 
 You will need an Amazon AWS (S3) account. You can get one [here](http://aws.amazon.com/s3/).
 
@@ -45,13 +47,15 @@ The `s3.keep` option allows you to "cycle" backups. If the `s3.keep` limit you s
 Rackspace Cloud Files (Mosso)
 -----------------------------
 
-    store_with CloudFiles do |cf|
-      cf.api_key   = 'my_api_key'
-      cf.username  = 'my_username'
-      cf.container = 'my_container'
-      cf.path      = '/path/to/my/backups'
-      cf.keep      = 5
-    end
+``` rb
+store_with CloudFiles do |cf|
+  cf.api_key   = 'my_api_key'
+  cf.username  = 'my_username'
+  cf.container = 'my_container'
+  cf.path      = '/path/to/my/backups'
+  cf.keep      = 5
+end
+```
 
 You will need a Rackspace Cloud Files account. You can get one [here](http://www.rackspace.com/cloud/).
 
@@ -79,13 +83,15 @@ The `nf.keep` option allows you to "cycle" backups. If the `nf.keep` limit you s
 Dropbox Web Service
 -------------------
 
-    store_with Dropbox do |db|
-      db.api_key    = 'my_api_key'
-      db.api_secret = 'my_api_secret'
-      db.path       = '/path/to/my/backups'
-      db.keep       = 25
-      db.timeout    = 300
-    end
+``` rb
+store_with Dropbox do |db|
+  db.api_key    = 'my_api_key'
+  db.api_secret = 'my_api_secret'
+  db.path       = '/path/to/my/backups'
+  db.keep       = 25
+  db.timeout    = 300
+end
+```
 
 To use the Dropbox service as a backup storage, you need two things:
 
@@ -105,14 +111,16 @@ The `db.timeout` (default 300) indicates the time you want a Dropbox connection 
 Remote Server (FTP)
 -------------------
 
-    store_with FTP do |server|
-      server.username = 'my_username'
-      server.password = 'my_password'
-      server.ip       = '123.45.678.90'
-      server.port     = 21
-      server.path     = '~/backups/'
-      server.keep     = 5
-    end
+``` rb
+store_with FTP do |server|
+  server.username = 'my_username'
+  server.password = 'my_password'
+  server.ip       = '123.45.678.90'
+  server.port     = 21
+  server.path     = '~/backups/'
+  server.keep     = 5
+end
+```
 
 The `server.keep` option allows you to "cycle" backups. If the `server.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the remote server.
 
@@ -121,42 +129,48 @@ The `server.keep` option allows you to "cycle" backups. If the `server.keep` lim
 Remote Server (SFTP)
 -------------------
 
-    store_with SFTP do |server|
-      server.username = 'my_username'
-      server.password = 'my_password'
-      server.ip       = '123.45.678.90'
-      server.port     = 22
-      server.path     = '~/backups/'
-      server.keep     = 5
-    end
+``` rb
+store_with SFTP do |server|
+  server.username = 'my_username'
+  server.password = 'my_password'
+  server.ip       = '123.45.678.90'
+  server.port     = 22
+  server.path     = '~/backups/'
+  server.keep     = 5
+end
+```
 
 The `server.keep` option allows you to "cycle" backups. If the `server.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the remote server.
 
 Remote Server (SCP)
 -------------------
 
-    store_with SCP do |server|
-      server.username = 'my_username'
-      server.password = 'my_password'
-      server.ip       = '123.45.678.90'
-      server.port     = 22
-      server.path     = '~/backups/'
-      server.keep     = 5
-    end
+``` rb
+store_with SCP do |server|
+  server.username = 'my_username'
+  server.password = 'my_password'
+  server.ip       = '123.45.678.90'
+  server.port     = 22
+  server.path     = '~/backups/'
+  server.keep     = 5
+end
+```
 
 The `server.keep` option allows you to "cycle" backups. If the `server.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the remote server.
 
 Remote/Local Server (RSync)
 -------------------
 
-    store_with RSync do |server|
-      server.username = 'my_username'
-      server.password = 'my_password'
-      server.ip       = '123.45.678.90'
-      server.port     = 22
-      server.path     = '~/backups/'
-      server.local    = false # true if you want to store locally
-    end
+``` rb
+store_with RSync do |server|
+  server.username = 'my_username'
+  server.password = 'my_password'
+  server.ip       = '123.45.678.90'
+  server.port     = 22
+  server.path     = '~/backups/'
+  server.local    = false # true if you want to store locally
+end
+```
 
 **Additional Notes**
 
@@ -175,32 +189,34 @@ Note that Backup::Storage::RSync does not support cycling. This means only ONE c
 
 Create multiple `Backup::Model`'s.
 
-    # Backup configuration file
-    1.upto(4) do |n|
-      Backup::Model.new("my_backup_#{n}", "My Backup") do
-        store_with RSync do |rsync|
-          rsync.path = "/backups/rsync_#{n}/"
-          ...
-        end
-      end
+``` rb
+# Backup configuration file
+1.upto(4) do |n|
+  Backup::Model.new("my_backup_#{n}", "My Backup") do
+    store_with RSync do |rsync|
+      rsync.path = "/backups/rsync_#{n}/"
+      ...
     end
+  end
+end
 
-    # Whenever Gem for managing the crontab
-    every 1.day, :at => ('06'..'11').to_a.map {|x| "#{x}:00" } do
-      command "backup --trigger my_backup_1"
-    end
+# Whenever Gem for managing the crontab
+every 1.day, :at => ('06'..'11').to_a.map {|x| "#{x}:00" } do
+  command "backup --trigger my_backup_1"
+end
 
-    every 1.day, :at => ('12'..'17').to_a.map {|x| "#{x}:00" } do
-      command "backup --trigger my_backup_2"
-    end
+every 1.day, :at => ('12'..'17').to_a.map {|x| "#{x}:00" } do
+  command "backup --trigger my_backup_2"
+end
 
-    every 1.day, :at => ('18'..'23').to_a.map {|x| "#{x}:00" } do
-      command "backup --trigger my_backup_3"
-    end
+every 1.day, :at => ('18'..'23').to_a.map {|x| "#{x}:00" } do
+  command "backup --trigger my_backup_3"
+end
 
-    every 1.day, :at => ('0'..'05').to_a.map {|x| "#{x}:00" } do
-      command "backup --trigger my_backup_4"
-    end
+every 1.day, :at => ('0'..'05').to_a.map {|x| "#{x}:00" } do
+  command "backup --trigger my_backup_4"
+end
+```
 
 This will ensure you have 4 copies of your backup on the remote server that sync once each hour. The nice thing is that in case your production server crashes, or has a power outage, you'll only lose an hour worth of data (max) if anything gets corrupted. The other nice thing is that in case your database becomes corrupt for some reason and it still manages to dump and RSync the corrupt data, you'll still have 3 copies unharmed, given you don't take more than 6-24 hours (or more) to act after your applications doesn't work anymore.
 
@@ -211,17 +227,21 @@ Default Configuration for each storage
 
 If you are backing up to multiple storage locations, you may want to specify default configuration so that you don't have to rewrite the same lines of code for each of the same storage types. For example, say that the Amazon S3 storage always has the same `access_key_id` and `secret_access_key`. You could write this **above** the Model configurations.
 
-    Backup::Configuration::Storage::S3.defaults do |s3|
-      s3.access_key_id     = "my_access_key_id"
-      s3.secret_access_key = "my_secret_access_key"
-    end
+``` rb
+Backup::Configuration::Storage::S3.defaults do |s3|
+  s3.access_key_id     = "my_access_key_id"
+  s3.secret_access_key = "my_secret_access_key"
+end
+```
 
 So now for every S3 database you wish to back up that requires the `access_key_id` and `secret_access_key` to be filled in with the defaults we just specified above, you may omit them in the actual `store_with` block, like so:
 
-    store_with S3 do |s3|
-      s3.bucket = "some-bucket"
-      # no need to specify access_key_id
-      # no need to specify my_secret_access_key
-    end
+``` rb
+store_with S3 do |s3|
+  s3.bucket = "some-bucket"
+  # no need to specify access_key_id
+  # no need to specify my_secret_access_key
+end
+```
 
 You can set defaults for CloudFiles by changing the `Backup::Configuration::Storage::S3.defaults` to `Backup::Configuration::Storage::CloudFiles.defaults`, and so forth for every supported storage location.
