@@ -30,21 +30,23 @@ These blocks should be placed between `Backup::Model.new(:my_backup, 'My Backup'
 RSync
 -----
 
-    sync_with RSync do |rsync|
-      rsync.ip                 = "123.45.678.90"
-      rsync.port               = 22
-      rsync.username           = "my_username"
-      rsync.password           = "my_password"
-      rsync.path               = "~/backups/"
-      rsync.mirror             = true
-      rsync.compress           = true
-      rsync.additional_options = ['--some-option']
+``` rb
+sync_with RSync do |rsync|
+  rsync.ip                 = "123.45.678.90"
+  rsync.port               = 22
+  rsync.username           = "my_username"
+  rsync.password           = "my_password"
+  rsync.path               = "~/backups/"
+  rsync.mirror             = true
+  rsync.compress           = true
+  rsync.additional_options = ['--some-option']
 
-      rsync.directories do |directory|
-        directory.add "/var/apps/my_app/public/uploads"
-        directory.add "/var/apps/my_app/logs"
-      end
-    end
+  rsync.directories do |directory|
+    directory.add "/var/apps/my_app/public/uploads"
+    directory.add "/var/apps/my_app/logs"
+  end
+end
+```
 
 **Additional Notes**
 
@@ -60,19 +62,21 @@ The `directory.add` method allows you to add the directories you want to sync fr
 Amazon S3
 ---------
 
-    sync_with S3 do |s3|
-      s3.access_key_id      = "my_access_key_id"
-      s3.secret_access_key  = "my_secret_access_key"
-      s3.bucket             = "my-bucket"
-      s3.path               = "/backups"
-      s3.mirror             = true
-      s3.additional_options = ['--some-option']
+``` rb
+sync_with S3 do |s3|
+  s3.access_key_id      = "my_access_key_id"
+  s3.secret_access_key  = "my_secret_access_key"
+  s3.bucket             = "my-bucket"
+  s3.path               = "/backups"
+  s3.mirror             = true
+  s3.additional_options = ['--some-option']
 
-      s3.directories do |directory|
-        directory.add "/var/apps/my_app/public/uploads"
-        directory.add "/var/apps/my_app/logs"
-      end
-    end
+  s3.directories do |directory|
+    directory.add "/var/apps/my_app/public/uploads"
+    directory.add "/var/apps/my_app/logs"
+  end
+end
+```
 
 **Additional Notes**
 
@@ -99,25 +103,29 @@ Default Configuration for the RSync Syncer
 
 If you want to create multiple RSync syncer objects then you might want to configure some default settings to reduce redundancy. For example, if you always want to enable mirroring and compression for RSync syncers, and you always want to use the same server ip, port, username and password, then you can do the following:
 
-    Backup::Configuration::Syncer::RSync.defaults do |rsync|
-      rsync.ip       = "123.45.678.90"
-      rsync.port     = 22
-      rsync.username = "my_username"
-      rsync.password = "my_password"
-      rsync.mirror   = true
-      rsync.compress = true
-    end
+``` rb
+Backup::Configuration::Syncer::RSync.defaults do |rsync|
+  rsync.ip       = "123.45.678.90"
+  rsync.port     = 22
+  rsync.username = "my_username"
+  rsync.password = "my_password"
+  rsync.mirror   = true
+  rsync.compress = true
+end
+```
 
 With this in place, whenever you want to use the above default configuration you can just omit it from your backup models, like so:
 
-    sync_with RSync do |rsync|
-      rsync.path     = "~/backups/for_my_other_app"
+``` rb
+sync_with RSync do |rsync|
+  rsync.path     = "~/backups/for_my_other_app"
 
-      rsync.directories do |directory|
-        directory.add "/var/apps/my_other_app/public/uploads"
-        directory.add "/var/apps/my_other_app/logs"
-      end
-    end
+  rsync.directories do |directory|
+    directory.add "/var/apps/my_other_app/public/uploads"
+    directory.add "/var/apps/my_other_app/logs"
+  end
+end
+```
 
 Since we didn't specify the `ip`, `port`, `username`, `password`, `mirror` and `compress` options, it'll default to the values we specified in the configuration block.
 
