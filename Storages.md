@@ -62,15 +62,14 @@ The `cf.keep` option allows you to "cycle" backups. If the `cf.keep` limit you s
 Ninefold Cloud Storage
 ----------------------
 
-    ##
-    # Ninefold Cloud Storage [Storage]
-    #
-    store_with Ninefold do |nf|
-      nf.storage_token   = 'my_storage_token'
-      nf.storage_secret  = 'my_storage_secret'
-      nf.path            = '/path/to/my/backups'
-      nf.keep            = 10
-    end
+``` rb
+store_with Ninefold do |nf|
+  nf.storage_token   = 'my_storage_token'
+  nf.storage_secret  = 'my_storage_secret'
+  nf.path            = '/path/to/my/backups'
+  nf.keep            = 10
+end
+```
 
 You will need a Ninefold account. You can get one [here](http://ninefold.com/cloud-storage/).
 
