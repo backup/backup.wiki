@@ -5,11 +5,13 @@ To get started with Backup, all you need to do is have a Backup configuration fi
 
 First install the gem:
 
-    $ gem install backup
+    gem install backup
 
-Next, let's generate a simple Backup configuration file:
+This will install the latest version of Backup, along with the Thor and POpen4 gems. These gems are required to operate the command line interface and inspect all unix commands/processes. There are [a lot of other dependencies](https://github.com/meskyanichi/backup/blob/develop/lib/backup/dependency.rb#L17-73) that are NOT installed when you install the Backup gem. This is because it may conflict with gems in your environment and will literally put you in "dependency hell". When you manually try to run your backup later, Backup will check what dependencies are required to perform your backup and guide you through the installation process by providing all the commands you need to run to get your backups going. It's easy and self-explanatory once you try to run a backup for the first time, so don't worry.
 
-    $ backup generate --databases='mysql' --storages='s3' --compressors='gzip'
+Anyway, let's generate a simple Backup configuration file:
+
+    backup generate --databases='mysql' --storages='s3' --compressors='gzip'
 
 (For a full list of options, view the [Generator Page](https://github.com/meskyanichi/backup/wiki/Generator))
 
@@ -64,12 +66,12 @@ end
 
 Now just omit the options you do not care about in this configuration file, and fill in the options of the remaining values. Once you're done, you can run this backup process by issuing the following command:
 
-    $ backup perform --trigger my_backup
+    backup perform --trigger my_backup
 
 The `my_backup` refers to the `:my_backup` symbol in `Backup::Model.new(:my_backup, 'My Backup') do`. You may change this to whatever you like.
 
 That's it. By default it'll look for the Backup configuration file in `~/Backup/config.rb`. If you want to place the configuration file in a different location and invoke it from there, issue the following command:
 
-    $ backup perform --trigger my_backup --config_file '/path/to/config.rb'
+    backup perform --trigger my_backup --config_file '/path/to/config.rb'
 
 I highly encourage you to just briefly look through the [Wiki pages](https://github.com/meskyanichi/backup/wiki) to see what Backup is capable of doing and how it works. It's very simple, but worth a read to see how to set it up and configure it to your needs.
