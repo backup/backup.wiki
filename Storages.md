@@ -195,7 +195,7 @@ Create multiple `Backup::Model`'s.
 ``` rb
 # Backup configuration file
 1.upto(4) do |n|
-  Backup::Model.new("my_backup_#{n}", "My Backup") do
+  Backup::Model.new("my_backup_#{n}".to_sym, "My Backup") do
     store_with RSync do |rsync|
       rsync.path = "/backups/rsync_#{n}/"
       ...
