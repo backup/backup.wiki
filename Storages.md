@@ -226,8 +226,8 @@ This will ensure you have 4 copies of your backup on the remote server that sync
 Or of course, think of your own use cases (and let me know if you figure out any good ones!).
 
 
-Local Server (Copy)
--------------------
+Local Storage (Copy)
+--------------------
 
 ``` rb
 store_with Local do |local|
