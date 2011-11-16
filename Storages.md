@@ -8,7 +8,7 @@ Storages
 - Ninefold Cloud Storage
 - Dropbox Web Service
 - Remote Server (Protocols: FTP, SFTP, SCP, RSync)
-
+- Local
 
 Examples
 --------
@@ -162,7 +162,7 @@ end
 The `server.keep` option allows you to "cycle" backups. If the `server.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the remote server.
 
 Remote/Local Server (RSync)
--------------------
+---------------------------
 
 ``` rb
 store_with RSync do |server|
@@ -224,6 +224,20 @@ end
 This will ensure you have 4 copies of your backup on the remote server that sync once each hour. The nice thing is that in case your production server crashes, or has a power outage, you'll only lose an hour worth of data (max) if anything gets corrupted. The other nice thing is that in case your database becomes corrupt for some reason and it still manages to dump and RSync the corrupt data, you'll still have 3 copies unharmed, given you don't take more than 6-24 hours (or more) to act after your applications doesn't work anymore.
 
 Or of course, think of your own use cases (and let me know if you figure out any good ones!).
+
+
+Local Server (Copy)
+-------------------
+
+``` rb
+store_with Local do |local|
+  local.path = '~/backups/'
+  local.keep = 5
+end
+```
+
+The `local.keep` option allows you to "cycle" backups. If the `local.keep` limit you specified gets exceeded, the oldest backed up file will be removed from the local storage.
+
 
 Default Configuration for each storage
 ======================================
