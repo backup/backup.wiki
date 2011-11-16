@@ -8,7 +8,7 @@ Storages
 - Ninefold Cloud Storage
 - Dropbox Web Service
 - Remote Server (Protocols: FTP, SFTP, SCP, RSync)
-- Local
+- Local Storage
 
 Examples
 --------
