@@ -8,6 +8,8 @@ Notifiers
 - Campfire
 - Presently
 - Prowl
+- Hipchat
+
 
 Examples
 --------
@@ -120,6 +122,29 @@ end
 
 Prowl is an iOS push notification gateway. Backup can connect to Prowl and deliver success and/or failure notifications directly to your iOS device.
 All you need is a [Prowl](http://www.prowlapp.com/) account. Go to the _API keys_ tab after registration, generate a key and copy/paste it into your notifier configuration.
+
+
+Hipchat
+-------
+``` rb
+notify_by Hipchat do |hipchat|
+  hipchat.token = 'hipchat api token' # required
+  hipchat.from = 'DB Backup' # required
+  hipchat.rooms_notified = ['activity'] # required and should be an array
+  hipchat.on_success = true
+  hipchat.on_failure = true
+  hipchat.success_color = 'green'
+  hipchat.failure_color = 'red'
+end
+```
+
+Hipchat is a hosted private chat service. Backup can connect to Hipchat to post notices in room via the API. To get an API token, you must be
+logged in as an admin. Click the _Group Admin_ tab at the top, then click _API_ and then create a new token for backup. A "notification" key
+type is sufficient.
+
+The Hipchat notifier can notify on multiple rooms that you specify by name.
+
+Please see the [Hipchat API documents](https://www.hipchat.com/docs/api/method/rooms/message) for a list of available colors.
 
 
 Default Configuration for each notifier
