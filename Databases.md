@@ -88,6 +88,12 @@ database Redis do |db|
 end
 ```
 
+**Additional Notes**
+
+The `db.name` represents the database dump file on the filesystem in `/usr/local/var/db/redis/`. It'll be concatenated and it'll append the .rdb (Redis dump extension). So the above example will try to look for the database dump file in `/usr/local/var/db/redis/my_database_name.rdb`. The default name for the Redis dump file is just `dump.rdb` unless you change it in the configuration file youself.
+
+The `db.invoke_save`, when set to `true`, it'll perform a `SAVE` command on the Redis process before backing up the dump file, so that the dump file is at it's most recent state.
+
 Riak
 -----
 
@@ -98,13 +104,6 @@ database Riak do |db|
   db.cookie             = "riak_cookie"
 end
 ```
-
-**Additional Notes**
-
-The `db.name` represents the database dump file on the filesystem in `/usr/local/var/db/redis/`. It'll be concatenated and it'll append the .rdb (Redis dump extension). So the above example will try to look for the database dump file in `/usr/local/var/db/redis/my_database_name.rdb`. The default name for the Redis dump file is just `dump.rdb` unless you change it in the configuration file youself.
-
-The `db.invoke_save`, when set to `true`, it'll perform a `SAVE` command on the Redis process before backing up the dump file, so that the dump file is at it's most recent state.
-
 
 Utility Path
 ============
