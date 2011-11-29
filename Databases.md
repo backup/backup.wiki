@@ -7,6 +7,7 @@ Databases
 - PostgreSQL
 - MongoDB
 - Redis
+- Riak
 
 
 Examples
@@ -84,6 +85,17 @@ database Redis do |db|
   db.socket             = "/tmp/redis.sock"
   db.additional_options = []
   db.invoke_save        = true
+end
+```
+
+Riak
+-----
+
+``` rb
+database Riak do |db|
+  db.name               = "riak"
+  db.node               = "riak@hostname"
+  db.cookie             = "riak_cookie"
 end
 ```
 
