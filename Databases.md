@@ -99,9 +99,9 @@ Riak
 
 ``` rb
 database Riak do |db|
-  db.name               = "riak"
-  db.node               = "riak@hostname"
-  db.cookie             = "riak_cookie"
+  db.name   = "riak"
+  db.node   = "riak@hostname"
+  db.cookie = "riak_cookie"
 end
 ```
 
