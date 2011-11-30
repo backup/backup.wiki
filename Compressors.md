@@ -67,7 +67,7 @@ compress_with Pbzip2 do |compression|
 end
 ```
 
-This will compress your backup files using Pbzip2 (`best` compression, rather than `fast`). Pbzip2 will auto detect cpu count and use all for compression.
+This will compress your backup files using Pbzip2 (`best` compression, rather than `fast`). Pbzip2 by default will auto detect cpu count and use all for compression. It can be changed with processors option.
 This requires you to have the Pbzip2 utility installed on your machine.
 
 
