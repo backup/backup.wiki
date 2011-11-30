@@ -57,7 +57,7 @@ This will compress your backup files using Lzma (`best` compression, rather than
 This requires you to have the Lzma utility installed on your machine.
 
 
-Bzip2
+Pbzip2
 -------
 
 ``` rb
