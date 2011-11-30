@@ -24,6 +24,16 @@ encrypt_with OpenSSL do |encryption|
 end
 ```
 
+or
+
+``` rb
+encrypt_with OpenSSL do |encryption|
+  encryption.password_file = '/path/to/password/file'
+  encryption.base64        = true
+  encryption.salt          = true
+end
+```
+
 This will encrypt your backup file using OpenSSL. Ensure OpenSSL is installed on your machine. It usually is by default. Additional options you can set are the `encryption.base64` and `encryption.salt`, both are booleans. `encryption.base64` makes encrypted backups readable in text editors, emails, etc. `encryption.salt` improves the security. OpenSSL encrypts the backups using the 256bit AES encryption cipher.
 
 ### Decrypting OpenSSL
@@ -31,7 +41,7 @@ This will encrypt your backup file using OpenSSL. Ensure OpenSSL is installed on
 To **decrypt** an OpenSSL encrypted backup file, "Backup" provides a CLI command for doing so.
 
 ``` sh
-backup decrypt --encryptor openssl --base64 --in <encrypted_file> --out <decrypted_file>
+backup decrypt --encryptor openssl --base64 --pass_file <path/to/password/file> --salt --in <encrypted_file> --out <decrypted_file>
 ```
 
 If you set the `encryption.base64` to `false`, then don't use the `--base64` flag when decrypting. Once you run this command you will be prompted for the password you specified in the Backup configuration file. When you fill in the correct password, the backup file will be decrypted to the location you specified with the `--out` option.
