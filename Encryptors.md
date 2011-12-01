@@ -17,6 +17,9 @@ OpenSSL
 -------
 
 ``` rb
+
+Create a password-protected backup file with `my_password` as the password.
+
 encrypt_with OpenSSL do |encryption|
   encryption.password = 'my_password'
   encryption.base64   = true
@@ -24,7 +27,7 @@ encrypt_with OpenSSL do |encryption|
 end
 ```
 
-or
+Or if you prefer to read the password from a file on the filesystem:
 
 ``` rb
 encrypt_with OpenSSL do |encryption|
@@ -41,10 +44,10 @@ This will encrypt your backup file using OpenSSL. Ensure OpenSSL is installed on
 To **decrypt** an OpenSSL encrypted backup file, "Backup" provides a CLI command for doing so.
 
 ``` sh
-backup decrypt --encryptor openssl --base64 --pass_file <path/to/password/file> --salt --in <encrypted_file> --out <decrypted_file>
+backup decrypt --encryptor openssl --base64 --salt --password-file <path/to/password/file> --in <encrypted_file> --out <decrypted_file>
 ```
 
-If you set the `encryption.base64` to `false`, then don't use the `--base64` flag when decrypting. Once you run this command you will be prompted for the password you specified in the Backup configuration file. When you fill in the correct password, the backup file will be decrypted to the location you specified with the `--out` option.
+If you set the `encryption.base64` to `false`, then don't use the `--base64` flag when decrypting. Once you run this command you will be prompted for the password you specified in the Backup configuration file. When you fill in the correct password, the backup file will be decrypted to the location you specified with the `--out` option. You can also use `--password-file` to provide the password.
 
 
 GPG
