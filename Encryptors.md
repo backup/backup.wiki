@@ -16,10 +16,9 @@ These blocks should be placed between `Backup::Model.new(:my_backup, 'My Backup'
 OpenSSL
 -------
 
-``` rb
-
 Create a password-protected backup file with `my_password` as the password.
 
+``` rb
 encrypt_with OpenSSL do |encryption|
   encryption.password = 'my_password'
   encryption.base64   = true
