@@ -62,7 +62,7 @@ This is a VERY handy tool you should definitely leverage. It essentially allows 
 More detailed information here: https://github.com/meskyanichi/backup/wiki/Generator
 
 
-Decrypt - Decryping backups that were encrypted with Backup (OpenSSL/GPG)
+Decrypt - Decrypting backups that were encrypted with Backup (OpenSSL/GPG)
 -------------------------------------------------------------------------
 
 When you encrypt a backup file, you will want to decrypt it later in case you need to open one of your backed up files. Consult the Encryptors wiki page for more information on both encrypts and how to decrypt them: https://github.com/meskyanichi/backup/wiki/Encryptors
