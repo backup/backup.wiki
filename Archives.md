@@ -10,19 +10,52 @@ Archives
 Examples
 --------
 
-Below are examples you can copy/paste in to your "Backup" configuration file.
-These blocks should be placed between `Backup::Model.new(:my_backup, 'My Backup') do` and `end`.
+The following examples should be placed in your Backup configuration file.
+
+``` rb
+Backup::Model.new(:my_backup, 'My Backup') do
+  # examples go here...
+end
+```
 
 Files and Folders
 -----------------
 
+The following creates a single `.tar` file called `my_archive.tar`
+
 ``` rb
 archive :my_archive do |archive|
+  # add a file
   archive.add '/path/to/a/file.rb'
-  archive.add '/path/to/a/directory/'
-  archive.exclude '/path/to/a/directory/exclude.rb'
-  archive.exclude '/path/to/a/directory/exclude-this/'
+  # add a folder (including sub-folders)
+  archive.add '/path/to/a/folder/'
+  # exclude a file
+  archive.exclude '/path/to/a/excluded_file.rb'
+  # exclude a folder (including sub-folders)
+  archive.exclude '/path/to/a/excluded_folder/'
 end
 ```
 
-What this does is it creates a single `.tar` file, called `my_archive.tar`, that contains the `file.rb` and everything inside `/path/to/a/directory/` (including all sub-directories, except for the `exclude-this` directory and the `exclude.rb` Ruby file) and adds it to the backup file. You can archive as many files and folders as you like per `archive` block. You can have as many archive blocks as you want as well.
+- You can archive as many files and folders as you like within the `archive` block
+- You can have as many `archive` blocks as you like within your configuration file
+
+Additional Tar Options
+----------------------
+
+Archives also have a `tar_options` method, which can be used to add additional options to the `tar` command used to
+create the archive.
+
+For example, to have `tar` follow symlinks and store extended attributes, you could use:
+
+``` rb
+archive :my_archive do |archive|
+  archive.add '/path/to/a/file.rb'
+  archive.tar_options '-h --xattrs'
+end
+```
+
+The options available for `tar` will depend on your system. See `tar --help` or `man tar` for details.
+
+**Note:** It is not recommended that you add compression flags using `tar_options`. The next version of backup will
+automatically pipe the output of the archive's `tar` command through the [Compressor](Compressors)
+configured using the `compress_with` block.
