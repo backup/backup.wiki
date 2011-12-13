@@ -11,8 +11,13 @@ Compressors
 Examples
 --------
 
-Below are examples you can copy/paste in to your "Backup" configuration file.
-These blocks should be placed between `Backup::Model.new(:my_backup, 'My Backup') do` and `end`.
+The following examples should be placed in your Backup configuration file.
+
+``` rb
+Backup::Model.new(:my_backup, 'My Backup') do
+  # examples go here...
+end
+```
 
 
 Gzip
@@ -67,14 +72,17 @@ compress_with Pbzip2 do |compression|
 end
 ```
 
-This will compress your backup files using Pbzip2 (`best` compression, rather than `fast`). Pbzip2 by default will auto detect cpu count and use all for compression. It can be changed with processors option.
+This will compress your backup files using Pbzip2 (`best` compression, rather than `fast`).
+Pbzip2 by default will auto detect cpu count and use all for compression.
+It can be changed with processors option.
 This requires you to have the Pbzip2 utility installed on your machine.
 
 
 Default Configuration for each compressor
 =========================================
 
-If you are planning to compress multiple backups and usually want to use the same options (`best` compression, rather than `fast`). Then you can set the default Gzip compression to `best` like so:
+If you are planning to compress multiple backups and usually want to use the same options
+(`best` compression, rather than `fast`). Then you can set the default Gzip compression to `best` like so:
 
 ``` rb
 Backup::Configuration::Compressor::Gzip.defaults do |compression|
@@ -82,10 +90,12 @@ Backup::Configuration::Compressor::Gzip.defaults do |compression|
 end
 ```
 
-So now, every time you wish to compress a backup with Gzip in `best` compression mode, all you have to add to your configuration file is the following:
+So now, every time you wish to compress a backup with Gzip in `best` compression mode,
+all you have to add to your configuration file is the following:
 
 ``` rb
 compress_with Gzip
 ```
 
-and you won't have to specify `compression.best = true` since it is now the default option, unless overwritten within the `compress_with` block.
+and you won't have to specify `compression.best = true` since it is now the default option,
+unless overwritten within the `compress_with` block.
