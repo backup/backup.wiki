@@ -2,29 +2,81 @@ Automatic Backups
 =================
 
 Simple. Just use a cron task to invoke the Backup CLI.
-I recommend you use [Whenever](https://github.com/javan/whenever), a Ruby Gem that allows you to write elegant syntax for managing the crontab.
 
-A quick example of what you could do using the Whenever Gem.
-Generate a `schedule.rb` file with the Whenever gem by issuing the following command:
+I recommend you use [Whenever][1], a Ruby Gem that allows you to write elegant syntax for managing the crontab.
 
-``` sh
-wheneverize .
-```
+Example
+-------
 
-Next, open the `config/schedule.rb` file and add the following:
+- Generate a `schedule.rb` file with the Whenever gem
+
+    $ mkdir config # Whenever assumes a `config` directory exists
+    $ wheneverize
+    ~ [add] writing './config/schedule.rb'
+    ~ [done] wheneverized!
+
+- Open the `config/schedule.rb` file and add the following:
 
 ``` rb
-every 3.hours do
+every 1.day, :at => '4:30 am' do
   command "backup perform -t my_backup"
 end
 ```
 
-Save the file and run:
+- Run `whenever` with no arguments see the `crontab` entry this will create
 
-``` sh
-whenever --update-crontab my_backup
+    $ whenever
+    ~ 30 4 * * * /bin/bash -l -c 'backup perform -t my_backup'
+    ~
+    ~ ## [message] Above is your schedule file converted to cron syntax; your crontab file was not updated.
+    ~ ## [message] Run 'whenever --help' for more options.
+
+- To write (or update) this job in your `crontab`, use:
+
+    $ whenever --update-crontab
+    ~ [write] crontab file written
+
+    $ crontab -l # to view the crontab entry
+    ~ # Begin Whenever generated tasks for: /absolute/path/to/config/schedule.rb
+    ~ 30 4 * * * /bin/bash -l -c 'backup perform -t my_backup'
+    ~ 
+    ~ 
+    ~ # End Whenever generated tasks for: /absolute/path/to/config/schedule.rb
+
+Note that Whenever uses the absolute path to the `schedule.rb` file as an _identifier_ for this file's entries in your
+`crontab`. If you wish to specify an _identifier_, use the `-f` option to specify the `schedule.rb` file, then use the
+`-w` (write/update) or `-c` (clear) options and specify the _identifier_.
+
+So, to continue with this example...
+
+- Remove the `crontab` entry which you just added and replace it with one specifying the _identifier_
+
+    $ whenever --clear-crontab
+    ~ [write] crontab file
+
+    $ whenever -f config/schedule.rb -w 'my backup'
+    ~ [write] crontab file
+
+    $ crontab -l
+    ~ # Begin Whenever generated tasks for: my backup
+    ~ 30 4 * * * /bin/bash -l -c 'backup perform -t my_backup'
+    ~ 
+    ~ 
+    ~ # End Whenever generated tasks for: my backup
+
+This simply provides for a more readable crontab. And, if you're managing multiple backup jobs, you can use
+the `-f` option and keep all your Whenever files in one place, each named after the backup it schedules.
+
+Also, if you've got Backup setup using [Bundler][3] somewhere like `~/backups`, you may need something like:
+
+``` rb
+every 1.day, :at => '4:30 am' do
+  command "cd /home/user/backups; bundle exec backup perform -t my_backup"
+end
 ```
 
-This'll write to the crontab, telling the crontab to invoke the `backup -t my_backup` command every 3 hours.
+Check out the Whenever gem's [README][1] and [Wiki][2] for more information.
 
-Check out the Whenever gem's README and Wiki for more information.
+[1]: https://github.com/javan/whenever
+[2]: https://github.com/javan/whenever/wiki
+[3]: http://gembundler.com
