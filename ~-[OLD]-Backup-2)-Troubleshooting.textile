@@ -1,3 +1,0 @@
-h2. Backup messing up in Production Mode
-
-"http://wiki.github.com/meskyanichi/backup/production-mode":http://wiki.github.com/meskyanichi/backup/production-mode
