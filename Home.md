@@ -1,27 +1,27 @@
 Backup Wiki
 ===========
 
-**Current Version: 3.0.20**
+**Current Backup Version: 3.0.20**
 
-- [Getting Started](Getting-Started)
-- [Performing Backups](Performing-Backups)
-- [The Command Line Utility](The-Command-Line-Utility)
-</ul><ul>
-- [Generator](Generator)
-</ul><ul>
-- [Archives](Archives)
-- [Databases](Databases)
-</ul><ul>
-- [Compressors](Compressors)
-- [Encryptors](Encryptors)
-</ul><ul>
-- [Storages](Storages)
-- [Splitter](Splitter)
-- [Cycling](Cycling)
-</ul><ul>
-- [Syncers](Syncers)
-</ul><ul>
-- [Notifiers](Notifiers)
-</ul><ul>
-- [Troubleshooting](Troubleshooting)
-
+- Introduction
+  - [Getting Started](Getting-Started)
+  - [Performing Backups](Performing-Backups)
+  - [The Command Line Utility](The-Command-Line-Utility)
+- Configuration Templates
+  - [Generator](Generator)
+- Data Sources and Filesystem
+  - [Databases](Databases)
+  - [Archives](Archives)
+- Compressing and Encrypting
+  - [Compressors](Compressors)
+  - [Encryptors](Encryptors)
+- Splitting, Storing and Cycling
+  - [Splitter](Splitter)
+  - [Storages](Storages)
+  - [Cycling](Cycling)
+- Syncing / Mirroring
+  - [Syncers](Syncers)
+- Process Notifications
+  - [Notifiers](Notifiers)
+- Frequently Asked Questions
+  - [Troubleshooting](Troubleshooting)
