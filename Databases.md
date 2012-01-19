@@ -35,8 +35,15 @@ database MySQL do |db|
   db.skip_tables        = ['skip', 'these', 'tables']
   db.only_tables        = ['only', 'these' 'tables']
   db.additional_options = ['--quick', '--single-transaction']
+  # Optional: Use to set the location of this utility
+  #   if it cannot be found by name in your $PATH
+  # db.mysqldump_utility = '/opt/local/bin/mysqldump'
 end
 ```
+
+MySQL databases are dumped as `databases/MySQL/<db.name>.sql`. If a [Compressor](Compressors) has been added
+to the backup, the database dump will be piped through the selected compressor. So, if Gzip is the 
+selected compressor, the output would be `databases/<db.name>.sql.gz`.
 
 PostgreSQL
 ----------
@@ -52,8 +59,15 @@ database PostgreSQL do |db|
   db.skip_tables        = ['skip', 'these', 'tables']
   db.only_tables        = ['only', 'these' 'tables']
   db.additional_options = []
+  # Optional: Use to set the location of this utility
+  #   if it cannot be found by name in your $PATH
+  # db.pg_dump_utility = '/opt/local/bin/pg_dump'
 end
 ```
+
+PostgreSQL databases are dumped as `databases/PostgreSQL/<db.name>.sql`. If a [Compressor](Compressors) has been added
+to the backup, the database dump will be piped through the selected compressor. So, if Gzip is the 
+selected compressor, the output would be `databases/<db.name>.sql.gz`.
 
 MongoDB
 -------
@@ -69,8 +83,19 @@ database MongoDB do |db|
   db.only_collections   = ['only', 'these' 'collections']
   db.additional_options = []
   db.lock               = false
+  # Optional: Use to set the location of these utilities
+  #   if they cannot be found by their name in your $PATH
+  # db.mongodump_utility = '/opt/local/bin/mongodump'
+  # db.mongo_utility     = '/opt/local/bin/mongo'
 end
 ```
+
+MongoDB databases are dumped into the `databases/MongoDB` folder, which will create a structure of
+`databases/MongoDB/<databases>/<collections>`. If a [Compressor](Compressors) has been added to the backup,
+the `databases/MongoDB` folder will be _tar_ archived once the dump is completed, with the output being piped through
+the selected compressor. So, if Gzip is the selected compressor, the final output file would be
+`databases/MongoDB-#####.tar.gz`. The `#####` in the file name here is a time-based identifier, in case multiple MongoDB
+Databases are configured for the backup.
 
 **Additional Notes**
 
@@ -97,17 +122,25 @@ database Redis do |db|
   db.socket             = "/tmp/redis.sock"
   db.additional_options = []
   db.invoke_save        = true
+  # Optional: Use to set the location of this utility
+  #   if it cannot be found by name in your $PATH
+  # db.redis_cli_utility = '/opt/local/bin/redis-cli'
 end
 ```
 
+The Redis database dump file for the above configuration would be copied from
+`/usr/local/var/db/redis/my_database_name.rdb` to `databases/Redis/my_database_name.rdb`. If a [Compressor](Compressors)
+has been added to the backup, then the database dump file would be copied using the selected compressor. So, if Gzip is
+the selected compressor, the result would be `databases/Redis/my_database_name.rdb.gz`.
+
 **Additional Notes**
 
-The `db.name` represents the database dump file on the filesystem in `/usr/local/var/db/redis/`. It'll be concatenated
-and it'll append the .rdb (Redis dump extension). So the above example will try to look for the database dump file in
+The `db.name` represents the database dump file on the filesystem in `/usr/local/var/db/redis/`. The .rdb (Redis dump
+extension) will be automatically added. So the above example will try to look for the database dump file in
 `/usr/local/var/db/redis/my_database_name.rdb`. The default name for the Redis dump file is just `dump.rdb` unless you
 change it in the configuration file youself.
 
-The `db.invoke_save`, when set to `true`, it'll perform a `SAVE` command on the Redis process before backing up the dump
+If `db.invoke_save` is set to `true`, it'll perform a `SAVE` command on the Redis process before backing up the dump
 file, so that the dump file is at it's most recent state.
 
 Riak
@@ -118,36 +151,18 @@ database Riak do |db|
   db.name   = "riak"
   db.node   = "riak@hostname"
   db.cookie = "riak_cookie"
+  # Optional: Use to set the location of this utility
+  #   if it cannot be found by name in your $PATH
+  # db.riak_admin_utility = '/opt/local/bin/riak-admin'
 end
 ```
 
-Utility Path
-============
+The Riak database dump file for the above configuration would be dumped to `databases/Riak/<db.name>`. (note: no extension
+added). If a [Compressor](Compressors) has been added, then the resulting dump file will be compressed using the
+selected compressor. So, if Gzip is the selected compressor, the result would be `databases/Riak/<db.name>.gz`.
 
-If for some reason Backup cannot detect the path to your utility (e.g. `mysqldump`, `pgdump`, `mongodump` etc) then you
-can specify the `utility_path` manually and force Backup to use that path.
-
-``` rb
-database MySQL do |db|
-  db.utility_path = '/usr/bin/mysqldump'
-end
-```
-
-If you're dealing with multiple databases, and you find yourself re-defining the `utility_path` multiple times, consider
-DRY-ing this up by adding the `utility_path` to the default MySQL database configuration like so:
-
-``` rb
-Backup::Configuration::Database::MySQL.defaults do |db|
-  db.utility_path = '/usr/bin/mysqldump'
-end
-```
-
-With this in place, you'll no longer have to specify the `utility_path` for each `database` block. If you're not sure
-where the utility is located, try running `which <utility_name>`, for example: `which pgdump` or `which mongodump`. It
-may return the path to the utility. If it does, you can most likely use that path as the `db.utility_path`.
-
-Default Configuration for each database
-=======================================
+Default Configuration
+=====================
 
 If you are backing up multiple databases, you may want to specify default configuration so that you don't have to
 rewrite the same lines of code for each of the same database types. For example, say that the MySQL database always has
