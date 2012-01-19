@@ -227,8 +227,8 @@ The Hipchat notifier can notify on multiple rooms that you specify by name.
 Please see the [Hipchat API documents](https://www.hipchat.com/docs/api/method/rooms/message) for a list of available colors.
 
 
-Default Configuration for each notifier
-=======================================
+Default Configuration
+=====================
 
 If you are planning to set up a Mail notifier for multiple Backup processes, it'll become quite verbose and redundant,
 very quickly. Consider setting up some default configuration. For example, if in most cases you want to use the same
