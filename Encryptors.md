@@ -43,8 +43,8 @@ end
 
 This will encrypt your backup file using OpenSSL. Ensure OpenSSL is installed on your machine. It usually is by default.
 Additional options you can set are the `encryption.base64` and `encryption.salt`, both are booleans. `encryption.base64`
-makes encrypted backups readable in text editors, emails, etc. `encryption.salt` improves the security. OpenSSL encrypts
-the backups using the 256bit AES encryption cipher.
+makes encrypted backups readable in text editors, emails, etc. `encryption.salt` (enabled by default) improves the security.
+OpenSSL encrypts the backups using the 256bit AES encryption cipher.
 
 ### Decrypting OpenSSL
 
@@ -95,7 +95,7 @@ issue the following command:
 `EMAIL` being the email you specified when generating the keys.
 
 Now copy/paste the key in to the Backup configuration file and you should be good to go.
-Be sure to store your keys in a safe place, otherwise you will not be able to decrypt your backups.
+Be sure to store your private key in a safe place, otherwise you will not be able to decrypt your backups.
 
 ### Decrypting GPG
 
@@ -107,9 +107,13 @@ you can do so by issuing the following command:
 You will then be prompted for your password (the password you specified when generating your gpg keys).
 If you fill in the password correctly, the target backup will be decrypted to the path specified with the `--out` option.
 
+Note
+----
+Only one Encryptor may be configured for each Backup::Model. Adding an Encryptor will result in the final backup archive
+being encrypted _before_ it is split (if split). See the [Technical Overview](Technical-Overview) for details.
 
-Default Configuration for each encryptor
-========================================
+Default Configuration
+=====================
 
 If you are planning to encrypt multiple backups, especially with GPG, your configuration file may become extremely
 verbose and long. If you are using the same GPG key to encrypt multiple backups, it is a good idea to set it as a
