@@ -39,6 +39,31 @@ end
 - You can archive as many files and folders as you like within the `archive` block
 - You can have as many `archive` blocks as you like within your configuration file
 
+The archive above would be saved as `archives/my_archive.tar`. If a [Compressor](Compressors) has been added to the
+backup, then the output of the _tar_ command will be piped through the selected compressor. So, if Gzip is the
+compressor, the output would be `archives/my_archive.tar.gz`.
+
+When using `archive.add` to add files or folders, if the given path does not exist,
+a warning will be logged and the path will be omitted from the generated `tar` command.
+This is to prevent a backup from failing should a file or folder not exist.
+
+If you need to backup files or folder that may not exist at the time the backup is run, you should check for their
+existance before adding them to avoid the warnings, like so:
+
+``` rb
+archive :my_archive do |archive|
+  # add files
+  ['path/to/file.rb',
+   'path/to/file.txt'
+  ].each {|file| archive.add(file) if File.exist?(file) }
+
+  # add folders (including sub-folders)
+  ['/path/to/folder_a', 'path/to/folder_b'].each do |folder|
+    archive.add(folder) if File.exist?(folder)
+  end
+end
+```
+
 Additional Tar Options
 ----------------------
 
@@ -56,6 +81,4 @@ end
 
 The options available for `tar` will depend on your system. See `tar --help` or `man tar` for details.
 
-**Note:** It is not recommended that you add compression flags using `tar_options`. The next version of backup will
-automatically pipe the output of the archive's `tar` command through the [Compressor](Compressors)
-configured using the `compress_with` block.
+**Note:** Do not add compression flags using `tar_options`. To compress your archives, add a [Compressor](Compressors).
