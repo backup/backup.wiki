@@ -77,9 +77,13 @@ Pbzip2 by default will auto detect cpu count and use all for compression.
 It can be changed with processors option.
 This requires you to have the Pbzip2 utility installed on your machine.
 
+Note
+----
+Only one Compressor may be configured for each Backup::Model. Adding a Compressor will cause all Database dumps and
+Archives for the model to be compressed. See the [Technical Overview](Technical-Overview) for details.
 
-Default Configuration for each compressor
-=========================================
+Default Configuration
+=====================
 
 If you are planning to compress multiple backups and usually want to use the same options
 (`best` compression, rather than `fast`). Then you can set the default Gzip compression to `best` like so:
