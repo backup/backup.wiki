@@ -57,6 +57,8 @@ specify an alternate `--log-path` on the command line:
 
     $ backup perform --trigger my_backup --log-path /path/to/log/dir/
 
+**Note:** The backup.log file will be kept truncated to ~500KB, with older entries being removed.
+
 **--tmp-path**
 
 During the backup process, all of the [Archives][] and [Databases][] being processed are stored in `~/Backup/.tmp`,
