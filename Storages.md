@@ -86,19 +86,23 @@ Dropbox Web Service
 store_with Dropbox do |db|
   db.api_key    = 'my_api_key'
   db.api_secret = 'my_api_secret'
+  # Dropbox Access Type
+  # The default value is :app_folder
+  # Change this to :dropbox if needed
+  # db.access_type = :dropbox
   db.path       = '/path/to/my/backups'
   db.keep       = 25
-  db.timeout    = 300
 end
 ```
-
-The `db.timeout` sets the Net::HTTP `read_timeout` (in seconds) for the transfer.
-By default, Backup sets this value at 300. You can increase this if you experience too many timeout errors.
 
 To use the Dropbox service as a backup storage, you need two things:
 
 * A Dropbox Account (Get one for free here: [dropbox.com](http://db.tt/o86KsPX))
 * A Dropbox App (Create one for free here: [developer.dropbox.com](https://www.dropbox.com/developers/apps))
+
+The default `db.access_type` is `:app_folder`. This is the default for Dropbox accounts.
+If you have contacted Dropbox and upgraded your account to _Full Dropbox Access_, then you will need to set the
+`db.access_type` to `:dropbox`.
 
 **NOTE** The first link I provided is a referral link. If you create your account through that link, then you should
 receive an additional 250MB storage (2.25GB total, instead of 2GB) for your newly created account.
@@ -240,6 +244,12 @@ store_with Local do |local|
 end
 ```
 
+If multiple Storage options are configured for your backup, then the Local Storage option should be listed **last**.
+This is so the Local Storage option can transfer the final backup package file(s) using a _move_ operation.
+If you configure a Local Storage and it is _not_ the last Storage option listed in your backup model, then a warning
+will be issued and the final backup package file(s) will be transferred locally using a _copy_ operation. This is due to
+the fact that the each Storage configured is performed in the order in which you configure it in you model.
+
 Storage File Size Restrictions
 -----------------------------
 Most storage services place restrictions on the size of files being stored.
@@ -261,8 +271,8 @@ Note that if `keep` is set to 5, then the 6th backup will be transferred and sto
 
 For more information, see the [Cycling](https://github.com/meskyanichi/backup/wiki/Cycling) page.
 
-Default Configuration for each storage
-======================================
+Default Configuration
+=====================
 
 If you are backing up to multiple storage locations, you may want to specify default configuration so that you don't
 have to rewrite the same lines of code for each of the same storage types. For example, say that the Amazon S3 storage
