@@ -1,12 +1,13 @@
 Backup Wiki
 ===========
 
-**Current Backup Version: 3.0.20**
+**Current Backup Version: 3.0.21**
 
 - Introduction
   - [Getting Started][]
   - [Performing Backups][]
   - [The Command Line Utility][]
+  - [Technical Overview][]
 - Configuration Templates
   - [Generator][]
 - Data Sources and Filesystem
@@ -23,13 +24,13 @@ Backup Wiki
   - [Syncers][]
 - Process Notifications
   - [Notifiers][]
-- Frequently Asked Questions
+- Frequently Asked Questions 
   - [Troubleshooting][]
-
 
 [Getting Started]:          https://github.com/meskyanichi/backup/wiki/Getting-Started
 [Performing Backups]:       https://github.com/meskyanichi/backup/wiki/Performing-Backups
 [The Command Line Utility]: https://github.com/meskyanichi/backup/wiki/The-Command-Line-Utility
+[Technical Overview]:       https://github.com/meskyanichi/backup/wiki/Technical-Overview
 [Generator]:                https://github.com/meskyanichi/backup/wiki/Generator
 [Databases]:                https://github.com/meskyanichi/backup/wiki/Databases
 [Archives]:                 https://github.com/meskyanichi/backup/wiki/Archives
