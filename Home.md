@@ -1,7 +1,7 @@
 Backup Wiki
 ===========
 
-**Current Backup Version: 3.0.21**
+**Current Backup Version: 3.0.22**
 
 - Introduction
   - [Getting Started][]
@@ -24,7 +24,7 @@ Backup Wiki
   - [Syncers][]
 - Process Notifications
   - [Notifiers][]
-- Frequently Asked Questions 
+- Frequently Asked Questions
   - [Troubleshooting][]
 
 [Getting Started]:          https://github.com/meskyanichi/backup/wiki/Getting-Started
