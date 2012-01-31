@@ -4,7 +4,8 @@ Syncers
 **Currently supported syncers:**
 
 * RSync
-* Amazon Simple Storage Service (S3)
+* Amazon S3
+* Rackspace Cloud Files
 
 Storages vs Syncers
 -------------------
@@ -91,54 +92,118 @@ Amazon S3
 
 ``` rb
 sync_with S3 do |s3|
-  s3.access_key_id      = "my_access_key_id"
-  s3.secret_access_key  = "my_secret_access_key"
-  s3.bucket             = "my-bucket"
-  s3.path               = "/backups"
-  s3.mirror             = true
-  s3.additional_options = ['--some-option']
+  s3.access_key_id     = "my_access_key_id"
+  s3.secret_access_key = "my_secret_access_key"
+  s3.bucket            = "my-bucket"
+  s3.region            = "us-east-1"
+  s3.path              = "/backups"
+  s3.mirror            = true
+  s3.concurrency_type  = :threads
+  s3.concurrency_level = 50
 
   s3.directories do |directory|
-    directory.add "/var/apps/my_app/public/uploads"
-    directory.add "/var/apps/my_app/logs"
+    directory.add "/path/to/directory/to/sync"
+    directory.add "/path/to/other/directory/to/sync"
   end
 end
 ```
 
 **Additional Notes**
 
-**WHICH GEM TO USE** Backup uses the S3Sync library to sync files and directories to Amazon S3.
-There are in fact two libraries, one that supports **Ruby 1.8.x** and one that supports **Ruby 1.9.x**.
-The library itself is quite old (2007 or so), and someone thankfully forked it and made it compatible with **Ruby 1.9.x**,
-however, now it's not compatible with **Ruby 1.8.x**. So what it comes down to is that you have to install the correct
-gem depending on the Ruby version you are going to use.
+AS OF BACKUP 3.0.22 WE NO LONGER USE `s3sync` NOR `aproxacs-s3sync` CLI UTILITY GEMS.
+BACKUP NOW HAS IT'S OWN HAND-ROLLED, HIGH PERFORMANCE AND MORE STABLE SYNCING SOLUTION WHICH USES THE `fog` AND `parallel` GEMS.
+THESE GEMS ARE BUNDLED IN BACKUP'S DEPENDENCY MANAGER SO IT "JUST WORKS".
 
-If you are using Ruby 1.9.x, install and use this **S3Sync** gem:
+**Available regions:**
 
-    gem install aproxacs-s3sync
+- `ap-northeast-1`
+- `ap-southeast-1`
+- `eu-west-1`
+- `us-east-1`
+- `us-west-1`
 
-If you are using Ruby 1.8.x, install and use this **S3Sync** gem:
+**NOTE** Unlike RSync, which has the ability to transfer only parts of individual files, Amazon S3 does not support this
+and will have to transfer a whole file in order to update it. However, Amazon S3 does provide "checksums". This allows Backup to check
+if a file you synced up to Amazon S3 has or has not been updated locally since then. In the case that it has not changed, Backup will
+not re-upload it (and thus, save you bandwidth/system resources).
 
-    gem install s3sync
+When enabling mirroring (`s3.mirror = true`) Backup will keep an exact one-on-one mirror from your filesystem on Amazon S3. This means
+that if you add a file to one of the mirrored directories on your filesystem, it will sync it to Amazon S3. If you remove a file from
+one of these directories, it will also remove it from Amazon S3.
 
-**WARNING** If you have both of the above installed, it'll use **s3sync**, and not **aproxacs-s3sync**.
-If you have both installed and you are using **Ruby 1.9.x**, then make sure to run `gem uninstall s3sync`
-to remove the one that's only compatible with **Ruby 1.8.x**.
+The `directory.add` method allows you to add any directories you want to sync from your filesystem to your Amazon S3 account.
 
-**NOTE** Unlike RSync, S3Sync does not have the ability to send only "parts" of file data.
-This means that it'll **always** overwrite files on S3 when they changed locally.
-So if you have a file locally that was synced to S3 when it was **50MB**, and now it's **60MB** and you want to sync it,
-then it'll have to transfer the whole **60MB** over again, unlike RSync which only transfers the added **10MB**.
-This is due to Amazon S3's filesystem, it is not possible (to my understanding) to get around this.
+You can use the `concurrency_type` and `concurrency_level` to increase concurrency on file transfers. The recommended `concurrency_type` is `:threads`.
+Threads do not require additional memory to spin up, and for operations such as file transfers, they are absolutely excellent in parallel performance, so it is highly encouraged to
+use them. Processes on the other hand are discouraged, they consume a lot of ram and are likely to cause problems if your machine doesn't have a lot of memory
+and you spin up a bunch of processes to handle it. You may want to change the `concurrency_level` (higher or lower, feel free to experiment),
+but we recommend using `:threads` and not `:processes` when doing so.
 
-The `s3.mirror` option, when set to `true` will tell S3 to keep an exact mirror of the files, of your production box, on S3.
-This means that when files get removed from the `/var/apps/my_app/public/uploads` directory, it'll also remove these files
-from the S3 bucket during the next sync. When set to `false`, it'll ignore removed files and just keep them in your S3 bucket.
+For each `concurrency_level` you can handle one additional file concurrently. This means that if you set `concurrency_level = 50`, it means Backup will
+perform 50 operations at a time. Operations include:
 
-The `directory.add` method allows you to add the directories you want to sync from the production server to your Amazon S3 bucket.
-When a path ends with a '/' (forward slash) it'll only sync the contents (and sub-directories) of that directory.
-If the provided path does not end with a '/', it'll create that directory on the backup server
-(thus, syncing the whole directory, including it's contents and all sub-directories).
+- Transfering a single file
+- Removing a single file
+
+So when Backup is busy mirroring your specified directories, it will perform 50 transfer/remove operations at the same time. It's very fast!
+
+
+Rackspace Cloud Files
+---------------------
+
+``` rb
+sync_with CloudFiles do |cf|
+  cf.username          = "my_username"
+  cf.api_key           = "my_api_key"
+  cf.container         = "my_container"
+  cf.auth_url          = "https://auth.api.rackspacecloud.com"
+  cf.servicenet        = false
+  cf.path              = "/backups"
+  cf.mirror            = true
+  cf.concurrency_type  = :threads
+  cf.concurrency_level = 50
+
+  cf.directories do |directory|
+    directory.add "/path/to/directory/to/sync"
+    directory.add "/path/to/other/directory/to/sync"
+  end
+end
+```
+
+**Additional Notes**
+
+**Available Auth URLs**
+
+- https://auth.api.rackspacecloud.com     (US - Default)
+- https://lon.auth.api.rackspacecloud.com (UK)
+
+**NOTE** Unlike RSync, which has the ability to transfer only parts of individual files, Rackspace Cloud Files does not support this
+and will have to transfer a whole file in order to update it. However, Rackspace Cloud Files does provide "checksums". This allows Backup to check
+if a file you synced up to Rackspace Cloud Files has or has not been updated locally since then. In the case that it has not changed, Backup will
+not re-upload it (and thus, save you bandwidth/system resources).
+
+Set `servicenet = true` if Backup runs on a Rackspace server. It will avoid transfer charges and it's more performant.
+
+When enabling mirroring (`cf.mirror = true`) Backup will keep an exact one-on-one mirror from your filesystem on Rackspace Cloud Files. This means
+that if you add a file to one of the mirrored directories on your filesystem, it will sync it to Rackspace Cloud Files. If you remove a file from
+one of these directories, it will also remove it from Rackspace Cloud Files.
+
+The `directory.add` method allows you to add any directories you want to sync from your filesystem to your Rackspace Cloud Files account.
+
+You can use the `concurrency_type` and `concurrency_level` to increase concurrency on file transfers. The recommended `concurrency_type` is `:threads`.
+Threads do not require additional memory to spin up, and for operations such as file transfers, they are absolutely excellent in parallel performance, so it is highly encouraged to
+use them. Processes on the other hand are discouraged, they consume a lot of ram and are likely to cause problems if your machine doesn't have a lot of memory
+and you spin up a bunch of processes to handle it. You may want to change the `concurrency_level` (higher or lower, feel free to experiment),
+but we recommend using `:threads` and not `:processes` when doing so.
+
+For each `concurrency_level` you can handle one additional file concurrently. This means that if you set `concurrency_level = 50`, it means Backup will
+perform 50 operations at a time. Operations include:
+
+- Transfering a single file
+- Removing a single file
+
+So when Backup is busy mirroring your specified directories, it will perform 50 transfer/remove operations at the same time. It's very fast!
+
 
 Default Configuration for the RSync Syncer
 ==========================================
