@@ -26,6 +26,7 @@ MySQL
 
 ``` rb
 database MySQL do |db|
+  # To dump all databases, set db.name = :all (or leave blank)
   db.name               = "my_database_name"
   db.username           = "my_username"
   db.password           = "my_password"
@@ -41,9 +42,12 @@ database MySQL do |db|
 end
 ```
 
-MySQL databases are dumped as `databases/MySQL/<db.name>.sql`. If a [Compressor](Compressors) has been added
-to the backup, the database dump will be piped through the selected compressor. So, if Gzip is the 
-selected compressor, the output would be `databases/<db.name>.sql.gz`.
+MySQL databases are dumped as `databases/MySQL/<db.name>.sql`. If all databases are being dumped, 
+using the `db.name = :all` option, the resulting filename will be `databases/MySQL/all-databases.sql`.
+
+If a [Compressor](Compressors) has been added to the backup, the database dump will be piped through 
+the selected compressor. So, if Gzip is the selected compressor, the output would be `databases/<db.name>.sql.gz`.
+
 
 PostgreSQL
 ----------
