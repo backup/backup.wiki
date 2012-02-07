@@ -72,7 +72,7 @@ all messages/warnings/errors logged during the backup process. The backup log is
 
 
 The Mail Notifier uses the [Mail][] library. Mail notifications are sent using [Mail::SMTP][] by default,
-but the [Mail::Sendmail][] and [Mail::FileDelivery][] delivery methods are also supported.
+but the [Mail::Sendmail][], [Mail::Exim][] and [Mail::FileDelivery][] delivery methods are also supported.
 
 * To use [Mail::Sendmail][], use the following:
 
@@ -85,7 +85,7 @@ notify_by Mail do |mail|
   mail.delivery_method      = :sendmail
   mail.from                 = 'sender@email.com'
   mail.to                   = 'receiver@email.com'
-  
+ 
   # optional settings:
   mail.sendmail             # the full path to the `sendmail` program
   mail.sendmail_args        # string of arguments to to pass to `sendmail`
@@ -94,6 +94,28 @@ end
 
 **Note:** `sendmail_args` will _override_ the defaults set by [Mail::Sendmail][].
 See the source for [Mail::Sendmail:initialize][] for details.
+
+* To use [Mail::Exim][], use the following:
+
+``` rb
+notify_by Mail do |mail|
+  mail.on_success           = true
+  mail.on_warning           = true
+  mail.on_failure           = true
+
+  mail.delivery_method      = :exim
+  mail.from                 = 'sender@email.com'
+  mail.to                   = 'receiver@email.com'
+
+  # optional settings:
+  mail.exim                 # the full path to the `exim` program
+  mail.exim_args            # string of arguments to to pass to `exim`
+end
+```
+
+**Note:** `exim_args` will _override_ the defaults set by [Mail::Exim][].
+See the source for [Mail::Sendmail:initialize][] for details,
+as [Mail::Exim][] inherits it's constructor from [Mail::Sendmail][].
 
 * To use [Mail::FileDelivery][], use the following:
 
@@ -270,5 +292,6 @@ end
 [Mail]: http://rubydoc.info/gems/mail/frames
 [Mail::SMTP]: http://rubydoc.info/gems/mail/Mail/SMTP
 [Mail::Sendmail]: http://rubydoc.info/gems/mail/Mail/Sendmail
+[Mail::Exim]: http://rubydoc.info/gems/mail/Mail/Exim
 [Mail::FileDelivery]: http://rubydoc.info/gems/mail/Mail/FileDelivery
 [Mail::Sendmail:initialize]: http://rubydoc.info/gems/mail/Mail/Sendmail:initialize
