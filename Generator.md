@@ -13,15 +13,15 @@ It'll display something like this:
       backup generate:model --trigger=TRIGGER
 
     Options:
-      --trigger=TRIGGER            
+      --trigger=TRIGGER  
       [--config-path=CONFIG_PATH]  # Path to your Backup configuration directory
       [--databases=DATABASES]      # (mongodb, mysql, postgresql, redis, riak)
       [--storages=STORAGES]        # (cloudfiles, dropbox, ftp, local, ninefold, rsync, s3, scp, sftp)
-      [--syncers=SYNCERS]          # (rsync, s3)
+      [--syncers=SYNCERS]          # (cloud_files, rsync_local, rsync_pull, rsync_push, s3)
       [--encryptors=ENCRYPTORS]    # (gpg, openssl)
       [--compressors=COMPRESSORS]  # (bzip2, gzip, lzma, pbzip2)
       [--notifiers=NOTIFIERS]      # (campfire, hipchat, mail, presently, prowl, twitter)
-      [--archives]                 
+      [--archives]  
       [--splitter]                 # use `--no-splitter` to disable
                                   # Default: true
 
@@ -116,7 +116,7 @@ Backup::Model.new(:my_backup, 'Description for my_backup') do
   ##
   # Amazon Simple Storage Service [Syncer]
   #
-  sync_with S3 do |s3|
+  sync_with Cloud::S3 do |s3|
     s3.access_key_id     = "my_access_key_id"
     s3.secret_access_key = "my_secret_access_key"
     s3.bucket            = "my-bucket"
@@ -218,7 +218,7 @@ end
 
 ##
 # Load all models from the models directory (after the above global configuration blocks)
-Dir[File.join(File.dirname(Backup::CONFIG_FILE), "models", "*.rb")].each do |model|
+Dir[File.join(File.dirname(Config.config_file), "models", "*.rb")].each do |model|
   instance_eval(File.read(model))
 end
 ```
