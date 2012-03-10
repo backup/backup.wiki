@@ -7,6 +7,7 @@ Backup Wiki
   - [Getting Started][]
   - [Performing Backups][]
   - [The Command Line Utility][]
+  - [Automatic Backups][]
   - [Technical Overview][]
 - Configuration Templates
   - [Generator][]
@@ -29,6 +30,7 @@ Backup Wiki
 
 [Getting Started]:          https://github.com/meskyanichi/backup/wiki/Getting-Started
 [Performing Backups]:       https://github.com/meskyanichi/backup/wiki/Performing-Backups
+[Automatic Backups]:        https://github.com/meskyanichi/backup/wiki/Automatic-Backups
 [The Command Line Utility]: https://github.com/meskyanichi/backup/wiki/The-Command-Line-Utility
 [Technical Overview]:       https://github.com/meskyanichi/backup/wiki/Technical-Overview
 [Generator]:                https://github.com/meskyanichi/backup/wiki/Generator
