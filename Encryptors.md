@@ -120,7 +120,7 @@ verbose and long. If you are using the same GPG key to encrypt multiple backups,
 default, using Backup's default configuration.
 
 ``` rb
-Backup::Configuration::Encryptor::GPG.defaults do |encryption|
+Backup::Encryptor::GPG.defaults do |encryption|
   encryption.key = <<-KEY
     -----BEGIN PGP PUBLIC KEY BLOCK-----
     Version: GnuPG v1.4.11 (Darwin)
@@ -147,7 +147,7 @@ you just specify the above one-liner and it'll use the default GPG public key yo
 You can set defaults for OpenSSL by using:
 
 ``` rb
-Backup::Configuration::Encryptor::OpenSSL.defaults do |encryption|
+Backup::Encryptor::OpenSSL.defaults do |encryption|
   # same as above...
 end
 ```

@@ -279,7 +279,7 @@ have to rewrite the same lines of code for each of the same storage types. For e
 always has the same `access_key_id` and `secret_access_key`. You could add the following to your `~/Backup/config.rb`:
 
 ``` rb
-Backup::Configuration::Storage::S3.defaults do |s3|
+Backup::Storage::S3.defaults do |s3|
   s3.access_key_id     = "my_access_key_id"
   s3.secret_access_key = "my_secret_access_key"
 end
@@ -299,7 +299,7 @@ end
 You would set defaults for `CloudFiles` by using:
 
 ``` rb
-Backup::Configuration::Storage::CloudFiles.defaults do |storage|
+Backup::Storage::CloudFiles.defaults do |storage|
   # ...and so forth for every supported storage location.
 end
 ```

@@ -89,7 +89,7 @@ If you are planning to compress multiple backups and usually want to use the sam
 (`best` compression, rather than `fast`). Then you can set the default Gzip compression to `best` like so:
 
 ``` rb
-Backup::Configuration::Compressor::Gzip.defaults do |compression|
+Backup::Compressor::Gzip.defaults do |compression|
   compression.best = true
 end
 ```

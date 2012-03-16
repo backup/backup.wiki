@@ -284,7 +284,7 @@ For example, if you always want to enable mirroring and compression for RSync sy
 same server ip, port, username and password, then you can do the following:
 
 ``` rb
-Backup::Configuration::Syncer::RSync::Push.defaults do |rsync|
+Backup::Syncer::RSync::Push.defaults do |rsync|
   rsync.ip       = "123.45.678.90"
   rsync.port     = 22
   rsync.username = "my_username"
@@ -311,5 +311,5 @@ end
 Since we didn't specify the `ip`, `port`, `username`, `password`, `mirror` and `compress` options,
 it'll default to the values we specified in the configuration block.
 
-To set default configuration for S3 or CloudFiles, use `Backup::Configuration::Syncer::Cloud::S3.defaults` and
-`Backup::Configuration::Syncer::Cloud::CloudFiles.defaults`.
+To set default configuration for S3 or CloudFiles, use `Backup::Syncer::Cloud::S3.defaults` and
+`Backup::Syncer::Cloud::CloudFiles.defaults`.
