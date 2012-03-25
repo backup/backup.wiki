@@ -14,8 +14,8 @@ Step 2: Archives
 ----------------
 Archives are processed second, after Databases. The _tar_ archive file for each configured Archive is stored in the
 `Config.tmp_path/archives/` directory. If a [Compressor](Compressors) has been configured for the backup model, then
-the _tar_ output for each Archive is piped through the configured Compressor. Therefore, the _tar_ archival process
-and the compression of this file is a one-step process.
+the _tar_ output for each Archive is piped through the configured Compressor. Therefore, the creation of the _tar_
+archive and the compression of this file is performed concurrently.
 
 Step 3: Packaging
 -----------------
@@ -23,8 +23,8 @@ Once all Databases and Archives have been processed, the resulting Archives and 
 `Config.tmp_path/<trigger>` are _Packaged_ into a single, uncompressed _tar_ archive. This final archive may be
 optionally encrypted by adding an [Encryptor](Encryptors) to the backup model. It may also be optionally _split_ into
 multiple files by specifying the `split_into_chunks_of` option, along with the desired _chunk size_ specified in MB. If
-the final backup archve is to be encrypted and/or split into multiple files, this process is performed in a single
-command. The _tar_ output is first piped through the configured Encryptor, then the Encryptor's output is piped through
+the final backup archive is to be encrypted and/or split into multiple files, this process is performed concurrently.
+The _tar_ output is first piped through the configured Encryptor, then the Encryptor's output is piped through
 the _split_ utility. If the final archive is encrypted, then the resuting file will be suffixed with the Encryptor's
 suffix. For OpenSSL, this will be `.enc`. For GPG, this will be `.gpg`. If the final archive file (whether encrypted or
 not) is split into multiple files, then the resulting files will be suffixed with '-aa', '-ab', '-ac', and so forth.
@@ -71,7 +71,7 @@ the failure occurred while performing one of the Storage operations.
 **NOTE:** In either event, the files remaining at the time of the failure will be left in place so that you may retrieve them.
 These files will be removed, however, the next time this particular backup/trigger is performed. If the next
 scheduled backup occurs and there are temporary files remaining, they will be removed before that backup process begins
-and a warning will be issued that this has occurs.
+and a warning will be issued that this has occured.
 
 **NOTE:** If the failure which occurred was due to a `StandardError`, the Backup will attempt to run any additional backup
 'triggers' you requested be performed. However, if the failure was due to a `Exception` that would not be considered a
