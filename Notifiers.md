@@ -6,7 +6,6 @@ Notifiers
 - Mail
 - Twitter
 - Campfire
-- Presently
 - Prowl
 - Hipchat
 
@@ -186,23 +185,6 @@ Long story short, this is the information you will need:
 * `subdomain`
 * `room id`
 
-Presently
----------
-
-``` rb
-notify_by Presently do |presently|
-  presently.on_success = true
-  presently.on_warning = true
-  presently.on_failure = true
-
-  presently.subdomain = 'my_subdomain'
-  presently.user_name = 'my_user_name'
-  presently.password  = 'my_password'
-  presently.group_id  = 'my_group_id' # optional
-end
-```
-
-In order to use [Presently](http://www.presently.com/) as a notifier you will need a Presently account.
 
 Prowl
 ---------
