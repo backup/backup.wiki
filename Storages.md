@@ -105,7 +105,7 @@ If you have contacted Dropbox and upgraded your account to _Full Dropbox Access_
 `db.access_type` to `:dropbox`.
 
 **NOTE** The first link I provided is a referral link. If you create your account through that link, then you should
-receive an additional 250MB storage (2.25GB total, instead of 2GB) for your newly created account.
+receive an additional 500MB storage (2.5GB total, instead of 2GB) for your newly created account.
 
 **FOR YOUR INFORMATION** you must run your backup to Dropbox manually the first time to authorize your machine with your
 Dropbox account. When you manually run your backup, backup will provide you with a URL which you must visit with your
