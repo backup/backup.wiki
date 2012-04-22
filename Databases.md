@@ -176,7 +176,7 @@ rewrite the same lines of code for each of the same database types. For example,
 the same `username`, `password` and `additional_options`. You could write this **above** the Model configurations.
 
 ``` rb
-Backup::Configuration::Database::MySQL.defaults do |db|
+Backup::Database::MySQL.defaults do |db|
   db.username           = "my_username"
   db.password           = "my_password"
   db.additional_options = ["--single-transaction"]
@@ -198,7 +198,7 @@ end
 You can set defaults for MongoDB, by changing `Database::MySQL` to `Database::MongoDB`.
 
 ``` rb
-Backup::Configuration::Database::MongoDB.defaults do |db|
+Backup::Database::MongoDB.defaults do |db|
   # ...and so forth for every supported database.
 end
 ```

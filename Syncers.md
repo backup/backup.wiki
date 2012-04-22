@@ -44,17 +44,20 @@ end
 
 RSync
 -----
+The RSync Syncer supports 3 modes of operation. Push, Pull and Local.
 
-``` rb
-sync_with RSync do |rsync|
-  rsync.ip                 = "123.45.678.90"
-  rsync.port               = 22
-  rsync.username           = "my_username"
-  rsync.password           = "my_password"
-  rsync.path               = "~/backups/"
-  rsync.mirror             = true
-  rsync.compress           = true
-  rsync.additional_options = ['--some-option']
+### RSync::Push
+----------------------------------------------------------------------
+
+```rb
+sync_with RSync::Push do |rsync|
+  rsync.ip       = "123.45.678.90"
+  rsync.port     = 22
+  rsync.username = "my_username"
+  rsync.password = "my_password"
+  rsync.path     = "~/backups/"
+  rsync.mirror   = true
+  rsync.compress = true
 
   rsync.directories do |directory|
     directory.add "/var/apps/my_app/public/uploads"
@@ -63,7 +66,75 @@ sync_with RSync do |rsync|
 end
 ```
 
-**Additional Notes**
+`RSync::Push` synchronizes files from the local machine to a remote machine.  
+Therefore, the `directories` added represent paths on the machine where _backup_ is running,  
+and the `path` option represents a path on the remote machine.  
+
+If `path` is a relative path, or begins with `~/`, this will be relative to the remote directory which the `username` is  
+placed in when logging in via SSH. This is usually the user's home directory.  
+If `path` is an absolute path - beginning with `/` - then this path will be relative to to the system's root directory,  
+unless the SSH server is performing a `chroot` for the user upon login.
+
+The paths added to `directories` will be expanded locally. This means if the path is given as a relative path,  
+it will be relative to the working directory where _backup_ is running. Paths beginning with `~/` will be relative  
+to the home directory of the user running _backup_.
+
+### RSync::Pull
+----------------------------------------------------------------------
+
+``` rb
+sync_with RSync::Pull do |rsync|
+  rsync.ip       = "123.45.678.90"
+  rsync.port     = 22
+  rsync.username = "my_username"
+  rsync.password = "my_password"
+  rsync.path     = "~/backups/"
+  rsync.mirror   = true
+  rsync.compress = true
+
+  rsync.directories do |directory|
+    directory.add "/var/apps/my_app/public/uploads"
+    directory.add "/var/apps/my_app/logs"
+  end
+end
+```
+
+`RSync::Pull` synchronizes files from the remote machine to the local machine.  
+Therefore, the `directories` represent paths on the remote machine, and the `path` represents a path on the machine  
+where _backup_ is running.
+
+If a path added to `directories` is a relative path, or begins with `~/`, this will be relative to the remote directory  
+which the `username` is placed in when logging in via SSH. This is usually the user's home directory. If `path` is an  
+absolute path - beginning with `/` - then this path will be relative to to the system's root directory, unless the SSH  
+server is performing a `chroot` for the user upon login.
+
+The `path` given will be expanded locally. This means if the path is given as a relative path,  
+it will be relative to the working directory where _backup_ is running. Paths beginning with `~/` will be relative  
+to the home directory of the user running _backup_.
+
+### RSync::Local
+----------------------------------------------------------------------
+
+```rb
+sync_with RSync::Local do |rsync|
+  rsync.path     = "~/backups/"
+  rsync.mirror   = true
+
+  rsync.directories do |directory|
+    directory.add "/var/apps/my_app/public/uploads"
+    directory.add "/var/apps/my_app/logs"
+  end
+end
+```
+
+With `RSync::Local`, all operations are local to the machine, where `rsync` acts as a smart file copy mechanism.
+
+Both `path` and all paths added to `directories` will be expanded locally. If the path is given as a relative path,  
+it will be relative to the working directory where _backup_ is running. Paths beginning with `~/` will be relative  
+to the home directory of the user running _backup_.
+
+### Additional Notes
+----------------------------------------------------------------------
 
 RSync has the ability to transfer **parts** of files, rather than the full files when a file updates.
 For example, say you have a text file of **100KB** in size. Now you add another 50 lines of text,
@@ -91,7 +162,7 @@ Amazon S3
 ---------
 
 ``` rb
-sync_with S3 do |s3|
+sync_with Cloud::S3 do |s3|
   s3.access_key_id     = "my_access_key_id"
   s3.secret_access_key = "my_secret_access_key"
   s3.bucket            = "my-bucket"
@@ -152,7 +223,7 @@ Rackspace Cloud Files
 ---------------------
 
 ``` rb
-sync_with CloudFiles do |cf|
+sync_with Cloud::CloudFiles do |cf|
   cf.username          = "my_username"
   cf.api_key           = "my_api_key"
   cf.container         = "my_container"
@@ -213,7 +284,7 @@ For example, if you always want to enable mirroring and compression for RSync sy
 same server ip, port, username and password, then you can do the following:
 
 ``` rb
-Backup::Configuration::Syncer::RSync.defaults do |rsync|
+Backup::Syncer::RSync::Push.defaults do |rsync|
   rsync.ip       = "123.45.678.90"
   rsync.port     = 22
   rsync.username = "my_username"
@@ -227,7 +298,7 @@ With this in place, whenever you want to use the above default configuration
 you can just omit it from your backup models, like so:
 
 ``` rb
-sync_with RSync do |rsync|
+sync_with RSync::Push do |rsync|
   rsync.path     = "~/backups/for_my_other_app"
 
   rsync.directories do |directory|
@@ -240,4 +311,5 @@ end
 Since we didn't specify the `ip`, `port`, `username`, `password`, `mirror` and `compress` options,
 it'll default to the values we specified in the configuration block.
 
-To set default configuration for S3, use `Backup::Configuration::Syncer::S3.defaults`.
+To set default configuration for S3 or CloudFiles, use `Backup::Syncer::Cloud::S3.defaults` and
+`Backup::Syncer::Cloud::CloudFiles.defaults`.

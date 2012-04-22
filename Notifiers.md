@@ -239,7 +239,7 @@ very quickly. Consider setting up some default configuration. For example, if in
 "sender" to send email notifications, you could set up a default Mail configuration, like so:
 
 ``` rb
-Backup::Configuration::Notifier::Mail.defaults do |mail|
+Backup::Notifier::Mail.defaults do |mail|
   mail.from                 = 'sender@email.com'
   mail.to                   = 'receiver@email.com'
   mail.address              = 'smtp.gmail.com'

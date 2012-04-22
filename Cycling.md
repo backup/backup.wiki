@@ -66,7 +66,7 @@ And... you want to keep all these in the same physical location.
 You could setup the following:
 
 ``` rb
-Backup::Configuration::Storage::SFTP.defaults do |sftp|
+Backup::Storage::SFTP.defaults do |sftp|
   sftp.username = 'my_username'
   sftp.password = 'my_password'
   sftp.ip       = '123.45.678.90'
