@@ -162,7 +162,7 @@ Amazon S3
 ---------
 
 ``` rb
-sync_with Cloud::S3 do |s3|
+sync_with S3 do |s3|
   s3.access_key_id     = "my_access_key_id"
   s3.secret_access_key = "my_secret_access_key"
   s3.bucket            = "my-bucket"
