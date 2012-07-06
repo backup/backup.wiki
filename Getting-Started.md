@@ -76,8 +76,7 @@ Backup::Model.new(:my_backup, 'Description for my_backup') do
   # Gzip [Compressor]
   #
   compress_with Gzip do |compression|
-    compression.best = true
-    compression.fast = false
+    compression.level = 6
   end
 
 end
