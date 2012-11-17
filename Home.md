@@ -1,7 +1,7 @@
 Backup Wiki
 ===========
 
-**Current Backup Version: 3.0.24**
+**Current Backup Version: 3.0.27**
 
 - Introduction
   - [Getting Started][]
