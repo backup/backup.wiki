@@ -62,18 +62,6 @@ use `--password-file` to provide the password.
 GPG
 ---
 
-``` rb
-encrypt_with GPG do |encryption|
-  encryption.key = <<-KEY
-    -----BEGIN PGP PUBLIC KEY BLOCK-----
-    Version: GnuPG v1.4.11 (Darwin)
-
-        <Your GPG Public Key Here>
-    -----END PGP PUBLIC KEY BLOCK-----
-  KEY
-end
-```
-
 To use GPG you need to have a GPG encryption (public, private) key pair.
 
 To generate a new GPG key to use with the Backup gem, issue the following command:
@@ -87,15 +75,61 @@ Once the keys have been generated you may issue the following commands to confir
     $ gpg --list-secret-keys
 
 If you see your keys in the list, it means it successfully generated the keys.
-Now, in order to get ahold of the long (public) key which you need to paste in to the Backup configuration file,
+Be sure to store your private key in a safe place, otherwise you will not be able to decrypt your backups.
+
+Now, in order to get the long (public) key which you need to paste in to the Backup configuration file,
 issue the following command:
 
     $ gpg -a --export [EMAIL]
 
 `EMAIL` being the email you specified when generating the keys.
 
-Now copy/paste the key in to the Backup configuration file and you should be good to go.
-Be sure to store your private key in a safe place, otherwise you will not be able to decrypt your backups.
+Now copy/paste the key into the Backup configuration file, making sure to assign the key to the email address
+you used to create the key, and specify that email address as the recipient.
+
+``` rb
+encrypt_with GPG do |encryption|
+  encryption.keys = {}
+  encryption.keys['joe@example.com'] = <<-KEY
+    -----BEGIN PGP PUBLIC KEY BLOCK-----
+    Version: GnuPG v1.4.11 (Darwin)
+
+        [ Your GPG Public Key Here ]
+    -----END PGP PUBLIC KEY BLOCK-----
+  KEY
+  encryption.recipients = 'joe@example.com'
+end
+```
+
+The above is a simple example of using the GPG Encryptor to asymmetrically encrypt your backup using a single
+GPG public/private keypair. However, it also supports multiple recipients, as well as symmetric encryption or a
+combination of both. For example, the following backup could be decrypted using either user's private key or the passphrase:
+
+``` rb
+encrypt_with GPG do |encryption|
+  encryption.keys = {}
+  encryption.keys['joe@example.com'] = <<-KEY
+    -----BEGIN PGP PUBLIC KEY BLOCK-----
+    Version: GnuPG v1.4.11 (Darwin)
+
+        [ Joe's GPG Public Key Here ]
+    -----END PGP PUBLIC KEY BLOCK-----
+  KEY
+  encryption.keys['mary@example.com'] = <<-KEY
+    -----BEGIN PGP PUBLIC KEY BLOCK-----
+    Version: GnuPG v1.4.11 (Darwin)
+
+        [ Mary's GPG Public Key Here ]
+    -----END PGP PUBLIC KEY BLOCK-----
+  KEY
+  encryption.recipients = ['joe@example.com', 'mary@example.com']
+  encryption.passphrase = 'secret passphrase'
+  encryption.mode = :both
+end
+```
+
+Other advanced options are also available. For more detailed instructions, see the documentation in the encryptor
+in `lib/backup/encryptor/gpg.rb` or online at [[http://rubydoc.info/gems/backup/Backup/Encryptor/GPG]]
 
 ### Decrypting GPG
 
@@ -109,45 +143,64 @@ If you fill in the password correctly, the target backup will be decrypted to th
 
 Note
 ----
-Only one Encryptor may be configured for each Backup::Model. Adding an Encryptor will result in the final backup archive
-being encrypted _before_ it is split (if split). See the [Technical Overview](Technical-Overview) for details.
+Only one Encryptor may be configured for each Backup::Model.
+
+Also, note that adding an Encryptor will result in the final backup archive being encrypted _before_ it is split (if split).
+See the [Technical Overview](Technical-Overview) for details.
 
 Default Configuration
 =====================
 
 If you are planning to encrypt multiple backups, especially with GPG, your configuration file may become extremely
-verbose and long. If you are using the same GPG key to encrypt multiple backups, it is a good idea to set it as a
-default, using Backup's default configuration.
+verbose and long. If you are using the same GPG key(s) to encrypt multiple backups, it is a good idea to setup all the
+GPG keys you will be using in Backup's default configuration.
 
 ``` rb
 Backup::Encryptor::GPG.defaults do |encryption|
-  encryption.key = <<-KEY
+  encryption.keys = {}
+
+  encryption.keys['joe@example.com'] = <<-KEY
     -----BEGIN PGP PUBLIC KEY BLOCK-----
     Version: GnuPG v1.4.11 (Darwin)
 
-    mQENBE12G/8BCAC4mnlSMYMBwBYTHe5zURcnYYNCORPWOr0iXGiLWuKxYtrDQyLm
-    X2Nws44Iz7Wp7AuJRAjkitf1cRBgXyDu8wuogXO7JqPmtsUdBCABz9w5NH6IQjgR
-    WNa3g2n0nokA7Zr5FA4GXoEaYivfbvGiyNpd6P4okH+//G2p+3FIryu5xz+89D1b
-    =Yvhg
+    [ Joe's GPG Public Key Here ]
     -----END PGP PUBLIC KEY BLOCK-----
   KEY
+
+  encryption.keys['mary@example.com'] = <<-KEY
+    -----BEGIN PGP PUBLIC KEY BLOCK-----
+    Version: GnuPG v1.4.12 (GNU/Linux)
+
+    [ Mary's GPG Public Key Here ]
+    -----END PGP PUBLIC KEY BLOCK-----
+  KEY
+
+  # Specify the default recipients for all backups (optional)
+  encryption.recipients = ['joe@example.com', 'mary@example.com']
 end
 ```
 
-So now, every time you wish to encrypt a backup with GPG and the above GPG key,
+So now, every time you wish to encrypt a backup with GPG and the above GPG keys,
 all you have to add in to your configuration file is the following:
 
 ``` rb
 encrypt_with GPG
 ```
 
-Since the only option you normally specify for GPG is the GPG public key, there are no other options left to fill in and
-you just specify the above one-liner and it'll use the default GPG public key you specified.
+Or, you can override the default recipients to use specific GPG keys:
+
+```rb
+encrypt_with GPG do |encryption|
+  encryption.recipients = 'mary@example.com'
+end
+```
 
 You can set defaults for OpenSSL by using:
 
 ``` rb
 Backup::Encryptor::OpenSSL.defaults do |encryption|
-  # same as above...
+  encryption.password = 'default_password'
+  encryption.base64   = true
+  encryption.salt     = true
 end
 ```
