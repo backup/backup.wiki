@@ -45,10 +45,10 @@ database MySQL do |db|
 end
 ```
 
-MySQL databases are dumped as `databases/MySQL/<db.name>.sql`. If all databases are being dumped, 
+MySQL databases are dumped as `databases/MySQL/<db.name>.sql`. If all databases are being dumped,  
 using the `db.name = :all` option, the resulting filename will be `databases/MySQL/all-databases.sql`.
 
-If a [Compressor](Compressors) has been added to the backup, the database dump will be piped through 
+If a [Compressor](Compressors) has been added to the backup, the database dump will be piped through  
 the selected compressor. So, if Gzip is the selected compressor, the output would be `databases/<db.name>.sql.gz`.
 
 
@@ -73,7 +73,7 @@ end
 ```
 
 PostgreSQL databases are dumped as `databases/PostgreSQL/<db.name>.sql`. If a [Compressor](Compressors) has been added
-to the backup, the database dump will be piped through the selected compressor. So, if Gzip is the 
+to the backup, the database dump will be piped through the selected compressor. So, if Gzip is the  
 selected compressor, the output would be `databases/<db.name>.sql.gz`.
 
 MongoDB
@@ -155,12 +155,21 @@ Riak
 
 ``` rb
 database Riak do |db|
-  db.name   = "riak"
+  db.name   = "hostname"
   db.node   = "riak@hostname"
-  db.cookie = "riak_cookie"
-  # Optional: Use to set the location of this utility
-  #   if it cannot be found by name in your $PATH
+  db.cookie = "cookie"
+  ##
+  # Optional: (defaults shown)
+  #
+  # Use to set the location of this utility
+  # if it cannot be found by name in your $PATH
   # db.riak_admin_utility = '/opt/local/bin/riak-admin'
+  #
+  # Set username for the riak-admin utility
+  # db.user = 'riak'
+  #
+  # Set usergroup for the riak-admin utility
+  # db.group = 'riak'
 end
 ```
 
