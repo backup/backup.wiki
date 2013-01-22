@@ -92,6 +92,7 @@ store_with Dropbox do |db|
   # db.access_type = :dropbox
   db.path       = '/path/to/my/backups'
   db.keep       = 25
+  # db.timeout    = 300
 end
 ```
 
