@@ -6,6 +6,7 @@ Backup Wiki
 - Introduction
   - [Getting Started][]
   - [Performing Backups][]
+  - [Logging][]
   - [The Command Line Utility][]
   - [Automatic Backups][]
   - [Technical Overview][]
@@ -30,6 +31,7 @@ Backup Wiki
 
 [Getting Started]:          https://github.com/meskyanichi/backup/wiki/Getting-Started
 [Performing Backups]:       https://github.com/meskyanichi/backup/wiki/Performing-Backups
+[Logging]:                  https://github.com/meskyanichi/backup/wiki/Logging
 [Automatic Backups]:        https://github.com/meskyanichi/backup/wiki/Automatic-Backups
 [The Command Line Utility]: https://github.com/meskyanichi/backup/wiki/The-Command-Line-Utility
 [Technical Overview]:       https://github.com/meskyanichi/backup/wiki/Technical-Overview
