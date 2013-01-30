@@ -48,21 +48,10 @@ If you are storing this data in another location, it will need to be specified u
 
     $ backup perform --trigger my_backup --data-path /path/to/data/dir/
 
-**--log-path** (alias: -l)
-
-Backup also keeps a log with information about all the backups it performs. The log contains various informational
-messages, any warnings that may be issued and any errors which occur during the process. By default, the log file is
-stored in the `~/Backup/log` directory. If you would like to store the log for your backup in another location, then
-specify an alternate `--log-path` on the command line:
-
-    $ backup perform --trigger my_backup --log-path /path/to/log/dir/
-
-**Note:** The backup.log file will be kept truncated to ~500KB, with older entries being removed.
-
 **--tmp-path**
 
 During the backup process, all of the [Archives][] and [Databases][] being processed are stored in `~/Backup/.tmp`,
-where they are packaged and optionally [Split into chunks][Splitter] before being transferred to your [Storages][].
+where they are packaged and optionally [Split into chunks][] before being transferred to your [Storages][].
 If you want to specify a different directory for this, use:
 
     $ backup perform --trigger my_backup --tmp-path /path/to/.tmp/
@@ -86,7 +75,7 @@ In either case, the specified directory must exist.
 
 The command above would then result in:
 
-    --config-file => /path/to/root/dir/config.rb 
+    --config-file => /path/to/root/dir/config.rb
     --data-path   => /path/to/root/dir/data/
     --log-path    => /path/to/root/dir/log/
     --tmp-path    => /path/to/root/dir/.tmp/
@@ -101,26 +90,26 @@ then it will be used as you supply it. If it is given as a relative path, it wil
 
     $ backup perform --trigger my_backup --root-path /new/root/ --tmp-path /tmp/backup
 
-    --config-file => /new/root/config.rb 
+    --config-file => /new/root/config.rb
     --data-path   => /new/root/data/
     --log-path    => /new/root/log/
     --tmp-path    => /tmp/backup/
     --cache-path  => /new/root/.cache/
 
-    
+
     $ backup perform --trigger my_backup --root-path /new/root/ --tmp-path temp/dir/ --config-file my_config.rb
 
-    --config-file => /new/root/my_config.rb 
+    --config-file => /new/root/my_config.rb
     --data-path   => /new/root/data/
     --log-path    => /new/root/log/
     --tmp-path    => /new/root/temp/dir/
     --cache-path  => /new/root/.cache/
-    
+
 Given you are running `backup` from the directory `/foo`:
 
     $ backup perform --trigger my_backup --root-path my_backups --tmp-path temp/dir/
 
-    --config-file => /foo/my_backups/config.rb 
+    --config-file => /foo/my_backups/config.rb
     --data-path   => /foo/my_backups/data/
     --log-path    => /foo/my_backups/log/
     --tmp-path    => /foo/my_backups/temp/dir/
@@ -128,11 +117,55 @@ Given you are running `backup` from the directory `/foo`:
 
     $ backup perform --trigger my_backup --root-path . --tmp-path /tmp/backup --config-file cfg_dir/cfg.rb
 
-    --config-file => /foo/cfg_dir/cfg.rb 
+    --config-file => /foo/cfg_dir/cfg.rb
     --data-path   => /foo/data/
     --log-path    => /foo/log/
     --tmp-path    => /tmp/backup/
     --cache-path  => /foo/.cache/
+
+
+Logging Options
+---------------
+
+Backup produces various informational messages during the backup process.
+The following command line options may be used to control where these messages are sent and/or stored.
+Logging options may also be configured within your `config.rb` file, along with other _Global Configuration_.
+For more information, see the [Logging][] page.
+
+**--quiet** (alias: -q)
+
+By default, Backup will output all log messages to the console.
+Use of this flag will disable all console output.
+
+You may also force console output using `--no-quiet`.
+
+**--logfile**
+
+By default, Backup keeps a `backup.log` file containing all messages produced for all backup jobs.
+The backup.log file will be kept truncated (to ~500KB by default), with older entries being removed.
+
+Since this is the default behavior, use of this flag is not needed.
+However, you may use `--no-logfile` to force Backup not to use this log file.
+
+**--log-path** (alias: -l)
+
+The default location for the `backup.log` file is in the `~/Backup/log` directory.
+If you would like to store the log for your backup in another location,
+then specify an alternate `--log-path` on the command line:
+
+    $ backup perform --trigger my_backup --log-path /path/to/log/dir/
+
+This path may be given as an absolute path (as shown above), or a path relative to the `--root-path`.
+By default, this is set to `log/` and will be relative to the `--root-path` (which by default is `~/Backup`).
+
+**--syslog**
+
+Backup also supports sending log message to your system's Syslog facility. Use of this flag enables this option.
+
+Additional syslog configuration may be set within your `config.rb` file. See the [Logging][] page for details.
+
+You may also force disable this option using `--no-syslog`.
+
 
 [Archives]: Archives
 [Cycling]: Cycling
@@ -140,3 +173,5 @@ Given you are running `backup` from the directory `/foo`:
 [Encryptors]: Encryptors
 [Generator]: Generator
 [Storages]: Storages
+[Split into chunks]: Splitter
+[Logging]: Logging
