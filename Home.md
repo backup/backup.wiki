@@ -1,8 +1,6 @@
 Backup Wiki
 ===========
 
-**Current Backup Version: 3.0.27**
-
 - Introduction
   - [Getting Started][]
   - [The Command Line Utility][]
@@ -30,6 +28,8 @@ Backup Wiki
 - Frequently Asked Questions
   - [Troubleshooting][]
 
+Please see [Editing the Wiki][] before making any changes.
+
 [Getting Started]:          https://github.com/meskyanichi/backup/wiki/Getting-Started
 [The Command Line Utility]: https://github.com/meskyanichi/backup/wiki/The-Command-Line-Utility
 [Performing Backups]:       https://github.com/meskyanichi/backup/wiki/Performing-Backups
@@ -48,3 +48,4 @@ Backup Wiki
 [Syncers]:                  https://github.com/meskyanichi/backup/wiki/Syncers
 [Notifiers]:                https://github.com/meskyanichi/backup/wiki/Notifiers
 [Troubleshooting]:          https://github.com/meskyanichi/backup/wiki/Troubleshooting
+[Editing the Wiki]:         https://github.com/meskyanichi/backup/wiki/Editing-The-Wiki
