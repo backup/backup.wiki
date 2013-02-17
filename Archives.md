@@ -43,26 +43,6 @@ The archive above would be saved as `archives/my_archive.tar`. If a [Compressor]
 backup, then the output of the _tar_ command will be piped through the selected compressor. So, if Gzip is the
 compressor, the output would be `archives/my_archive.tar.gz`.
 
-When using `archive.add` to add files or folders, if the given path does not exist,
-a warning will be logged and the path will be omitted from the generated `tar` command.
-This is to prevent a backup from failing should a file or folder not exist.
-
-If you need to backup files or folder that may not exist at the time the backup is run, you should check for their
-existance before adding them to avoid the warnings, like so:
-
-``` rb
-archive :my_archive do |archive|
-  # add files
-  ['path/to/file.rb',
-   'path/to/file.txt'
-  ].each {|file| archive.add(file) if File.exist?(file) }
-
-  # add folders (including sub-folders)
-  ['/path/to/folder_a', 'path/to/folder_b'].each do |folder|
-    archive.add(folder) if File.exist?(folder)
-  end
-end
-```
 
 Additional Tar Options
 ----------------------
@@ -79,6 +59,80 @@ archive :my_archive do |archive|
 end
 ```
 
-The options available for `tar` will depend on your system. See `tar --help` or `man tar` for details.
-
 **Note:** Do not add compression flags using `tar_options`. To compress your archives, add a [Compressor](Compressors).
+
+
+Archiving Files That May Change
+===============================
+
+Creating an Archive that includes files that may change during the backup process may cause your backup to complete
+_with Warnings_. If you have any [Notifiers](Notifiers) configured to send messages `on_success` or `on_warning`, you
+will be notified that the job completed _with Warnings_.
+
+Backup supports both **GNU** and **BSD** tar, and each will behave differently when the following actions occur.
+
+
+File is Removed
+---------------
+
+If a file is _removed_ while it is being archived, **GNU** tar will detect this and issue a warning.
+However, you may elect to ignore this warning by adding `--warning=no-file-removed` to your `tar_options`.
+
+``` rb
+archive :logs do |archive|
+  archive.add '/var/apps/my_app/logs/'
+  archive.tar_options '--warning=no-file-removed'
+end
+```
+
+**BSD** tar will issue a warning if this occurs. There is no way to suppress this.
+
+In all cases, the archive will continue to be created and the backup job will continue.
+If warnings are issued, this will cause your backup to complete _with Warnings_.
+
+
+File is Changed
+---------------
+
+If a file is _changed_ while it is being archived, **GNU** tar will detect this and issue a warning.
+However, you may elect to ignore these warnings by adding `--warning=no-file-changed` to your `tar_options`.
+
+``` rb
+archive :logs do |archive|
+  archive.add '/var/apps/my_app/logs/'
+  archive.tar_options '--warning=no-file-changed'
+end
+```
+
+Note that if you wish to have **GNU** tar ignore warnings when files are changed **or** removed, both options must be used.
+
+``` rb
+archive :logs do |archive|
+  archive.add '/var/apps/my_app/logs/'
+  archive.tar_options '--warning=no-file-changed --warning=no-file-removed'
+end
+```
+
+**BSD** tar will _not_ issue a warning if this occurs.
+
+In all cases, the archive will continue to be created and the backup job will continue.
+If warnings are issued, this will cause your backup to complete _with Warnings_.
+
+
+File or Folder Does Not Exist
+-----------------------------
+
+If a file or folder you have explicitly added using `archive.add` does not exist when the archive is performed, then
+both **GNU** and **BSD** tar will output warnings. These warnings may not be suppressed. The archive will continue to be
+created, and your backup will be completed _with Warnings_.
+
+If possible, only add parent folders you know will exist. This way if files/folders are removed below the parent
+_before_ the archive is performed, no warnings will occur. If they are removed _while_ the archive is being performed,
+this will fall under the previous sections where suppressing warnings may be possible.
+
+
+File or Folder is Not Readable
+------------------------------
+
+If any files or folders are encountered that can not be read, both **GNU** and **BSD** tar will output warnings.
+These warnings may not be suppressed. The archive will continue to be created, and your backup will be completed _with Warnings_.
