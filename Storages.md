@@ -113,6 +113,7 @@ Dropbox account. When you manually run your backup, backup will provide you with
 browser. Once you've authorized your machine, Backup will write out the session to a cache file and from there on Backup
 will use the cache file and won't prompt you to manually authorize, meaning you can run it in the background as normal
 using for example a Cron task. 
+
 A chunk size (see [Splitter wiki page](https://github.com/meskyanichi/backup/wiki/Splitter)) of 250mb seems to be too large for Dropbox - 100mb works.
 
 Remote Server (FTP)
