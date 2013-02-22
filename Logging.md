@@ -10,14 +10,9 @@ Backup supports 3 different methods of logging messages during the backup proces
 Each of these methods may be enabled/disabled via command line options,
 as covered on the [Performing Backups][] page.
 
-Additionally, these options may be configured within your `config.rb` file,
-along with other _Global Configuration_.
+Additionally, these options may be configured within your `config.rb` file.
 
 ```ruby
-##
-# Global Configuration
-# Add more (or remove) global configuration below
-
 # Shown here with their default values
 Backup::Logger.configure do
   # Console options:
@@ -37,13 +32,6 @@ Backup::Logger.configure do
   syslog.warn     = Syslog::LOG_WARNING
   syslog.error    = Syslog::LOG_ERR
 end
-
-# Backup::Storage::S3.defaults do |s3|
-#   s3.access_key_id     = "my_access_key_id"
-#   s3.secret_access_key = "my_secret_access_key"
-# end
-#
-# etc...
 ```
 
 Console Options
