@@ -129,7 +129,7 @@ Logging Options
 
 Backup produces various informational messages during the backup process.
 The following command line options may be used to control where these messages are sent and/or stored.
-Logging options may also be configured within your `config.rb` file, along with other _Global Configuration_.
+Logging options may also be configured within your `config.rb` file.
 For more information, see the [Logging][] page.
 
 **--quiet** (alias: -q)
