@@ -6,16 +6,16 @@ The following is an overview of the process taken to perform the backup for each
 Step 1: Databases
 -----------------
 Databases are processed first. Each Database is dumped, and optionally compressed, into the
-`Config.tmp_path/databases` directory. If a [Compressor](Compressors) is configured for the backup model, then for
-some Databases, the database 'dump' and the compression of the resulting dump file is a one-step process. For some,
+`Config.tmp_path/<trigger>/databases` directory. If a [Compressor](Compressors) is configured for the backup model, then
+for some Databases, the database 'dump' and the compression of the resulting dump file is a one-step process. For some,
 this is a two-step process. See [Databases](Databases) for details.
 
 Step 2: Archives
 ----------------
 Archives are processed second, after Databases. The _tar_ archive file for each configured Archive is stored in the
-`Config.tmp_path/archives/` directory. If a [Compressor](Compressors) has been configured for the backup model, then
-the _tar_ output for each Archive is piped through the configured Compressor. Therefore, the creation of the _tar_
-archive and the compression of this file is performed concurrently.
+`Config.tmp_path/<trigger>/archives/` directory. If a [Compressor](Compressors) has been configured for the backup
+model, then the _tar_ output for each Archive is piped through the configured Compressor. Therefore, the creation of the
+_tar_ archive and the compression of this file is performed concurrently.
 
 Step 3: Packaging
 -----------------
@@ -29,8 +29,8 @@ the _split_ utility. If the final archive is encrypted, then the resuting file w
 suffix. For OpenSSL, this will be `.enc`. For GPG, this will be `.gpg`. If the final archive file (whether encrypted or
 not) is split into multiple files, then the resulting files will be suffixed with '-aa', '-ab', '-ac', and so forth.
 
-The final archive package is a _tar_ archive of the `Config.tmp_path` directory. Meaning, that when extracted, you
-will end up with a single directory named after the 'trigger', with 'archives' and 'databases' subdirectories. So,
+The final archive package is a _tar_ archive of the `Config.tmp_path/<trigger>` directory. Meaning, that when extracted,
+you will end up with a single directory named after the 'trigger', with 'archives' and 'databases' subdirectories. So,
 `<trigger>/archives/` will contain each of your named Archives, and `<trigger>/databases/` will contain each of your
 archives Databases (as specified by [Databases](Databases)).
 
@@ -64,9 +64,9 @@ files may be left behind. If the error occurs before final packaging is complete
 directory may contain backups of your Archives and/or Databases.
 
 If the failure occurs _after_ the final backup packaging occurs, then the only remaining temporary files that should be
-remaining will be the final backup archive file(s) in the `Config.tmp_path` directory. These files will be prefixed with
-the date/time the backup occured. (e.g. 2012.01.19.04.00.00.<trigger>.<extention>). If this is the case, then obviously
-the failure occurred while performing one of the Storage operations.
+the final backup archive file(s) in the `Config.tmp_path` directory. These files will be prefixed with the date/time the
+backup occured. (e.g. 2012.01.19.04.00.00.<trigger>.<extention>). If this is the case, then obviously the failure
+occurred while performing one of the Storage operations.
 
 **NOTE:** In either event, the files remaining at the time of the failure will be left in place so that you may retrieve them.
 These files will be removed, however, the next time this particular backup/trigger is performed. If the next
