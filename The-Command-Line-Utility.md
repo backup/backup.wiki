@@ -1,71 +1,90 @@
 The Command Line Utility
 ========================
-Ensure the Backup gem is installed
 
-    $ gem install backup
-
-Commands
---------
-Below are a list of available commands and what they do.
+Below is a list of the available commands for the `backup` command line utility.
 
 Help
 ----
+
 Bring up the available commands with:
 
     $ backup help
 
-Bring up details for a specific command with:
+Bring up details for a specific command using:
 
     $ backup help <command name>
 
-Perform - Triggering a backup procedure
-----------------------------------------
-Invoke the backup procedure with:
+
+Perform
+-------
+
+The `perform` action is used to run the backup job(s) you have defined in your _model_ files.
+
+To perform a backup model, use:
 
     $ backup perform --trigger my_backup
 
-If you want to invoke multiple backups at the same time, then provide multiple triggers, each separated by a comma.
+The `trigger` identifies the model and is set when it is defined.
+
+``` rb
+# The trigger here is: my_backup
+Backup::Model.new(:my_backup, 'Description for my_backup') do
+  # etc...
+end
+```
+
+To asynchronously perform multiple backup models, provide multiple triggers, each separated by a comma.
 
     $ backup perform --triggers my_backup_1,my_backup_2,my_backup_3
 
-These will not invoke asynchronous, but in order, one after one in the order specified.
+Each trigger will be run in the order specified, one after the other.
 
 See [Performing Backups](Performing-Backups) for more information.
 
-(Gem) Dependencies - Listing and Installing
-------------------------------------
-To see a list of all the dependencies Backup depends on with:
+
+Dependencies
+------------
+
+The `dependencies` command allows you to list, install and verify Backup's gem dependencies.
+The dependencies you will need will depend on the components you use when defining your backup models.
+
+To see a list of available dependencies, use:
 
     $ backup dependencies --list
 
-Here you can see what's needed, depending on what components of the Backup gem you're going to use.
-
-If you need to install a particular gem, you can use:
+To install a gem dependency, use:
 
     $ backup dependencies --install <gem name>
 
-And it'll automatically install **the correct version** of the gem, as specified in `backup dependencies --list`.
+This will install **the correct version** of the gem, as specified in `backup dependencies --list`.
 
-Note that when you try to run a backup that relies on for example the `fog` gem for interacting with Amazon S3, then
-it'll also inform you (detailed) how to install it and will also attempt to install it for you unless you manually kill
-the process in time. So while gem dependencies are no longer provided when installing the Backup gem, backup uses it's
-own little built in dependency manager to assist you.
+To verify that a specific gem dependency is satisfied, use:
 
-Generate - Generating pre-populated configuration files
--------------------------------------------------------
-This is a VERY handy tool you should definitely leverage. It essentially allows you to generate a base Backup
-configuration file with all the possible values. Once generated, all you have to do is change and omit values
-and you're practically set!
+    $ backup dependencies --installed <gem name>
+
+
+Generate
+--------
+
+The `generate` command can be used to generate the main Backup configuration file and new Backup _model_ files.
+
+To generate a new Backup config file (`~/Backup/config.rb`), use:
+
+    $ backup generate:config
+
+To generate a new Backup model file (`~/Backup/models/new_trigger.rb`), use:
+
+    $ backup generate:model --trigger new_trigger [options...]
+
+These files are generated from templates that contain basic configuration information and comments, based on the options
+you provide, to help you easily setup new backup jobs.
 
 See the [Generator](Generator) page for more information.
 
-Decrypt - Decrypting backups that were encrypted with Backup (OpenSSL/GPG)
--------------------------------------------------------------------------
-When you encrypt a backup file, you will want to decrypt it later in case you need to open one of your backed up files.
 
-Consult the [Encryptors](Encryptors) wiki page for more information on both encrypts and how to decrypt them.
+Version
+-------
 
-Version - Display the currently installed and used Backup gem version
----------------------------------------------------------------------
+Displays the current version of Backup:
 
     $ backup version
