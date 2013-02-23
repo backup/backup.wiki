@@ -5,13 +5,14 @@ Backup Wiki
 
 - Introduction
   - [Getting Started][]
-  - [Performing Backups][]
-  - [Logging][]
   - [The Command Line Utility][]
+  - [Performing Backups][]
   - [Automatic Backups][]
   - [Technical Overview][]
-- Configuration Templates
+- Configuration
   - [Generator][]
+  - [Logging][]
+  - [Utilities][]
 - Data Sources and Filesystem
   - [Databases][]
   - [Archives][]
@@ -30,12 +31,13 @@ Backup Wiki
   - [Troubleshooting][]
 
 [Getting Started]:          https://github.com/meskyanichi/backup/wiki/Getting-Started
-[Performing Backups]:       https://github.com/meskyanichi/backup/wiki/Performing-Backups
-[Logging]:                  https://github.com/meskyanichi/backup/wiki/Logging
-[Automatic Backups]:        https://github.com/meskyanichi/backup/wiki/Automatic-Backups
 [The Command Line Utility]: https://github.com/meskyanichi/backup/wiki/The-Command-Line-Utility
+[Performing Backups]:       https://github.com/meskyanichi/backup/wiki/Performing-Backups
+[Automatic Backups]:        https://github.com/meskyanichi/backup/wiki/Automatic-Backups
 [Technical Overview]:       https://github.com/meskyanichi/backup/wiki/Technical-Overview
 [Generator]:                https://github.com/meskyanichi/backup/wiki/Generator
+[Logging]:                  https://github.com/meskyanichi/backup/wiki/Logging
+[Utilities]:                https://github.com/meskyanichi/backup/wiki/Utilities
 [Databases]:                https://github.com/meskyanichi/backup/wiki/Databases
 [Archives]:                 https://github.com/meskyanichi/backup/wiki/Archives
 [Compressors]:              https://github.com/meskyanichi/backup/wiki/Compressors
