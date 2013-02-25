@@ -160,7 +160,7 @@ For this model, if the `mail` gem has not been installed, you should see the fol
     [error]   Dependency required for:
     [error]   Sending Emails (Mail Notifier)
     [error]   To install the gem, issue the following command:
-    [error]   > gem install mail -v '~> 2.5.0'
+    [error]   > backup dependencies --install mail
     [error]   Please try again after installing the missing dependency.
     [error] Configuration Check Failed.
 
