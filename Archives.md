@@ -104,7 +104,12 @@ archive :logs do |archive|
 end
 ```
 
-Note that if you wish to have **GNU** tar ignore warnings when files are changed **or** removed, both options must be used.
+**BSD** tar will _not_ issue a warning if this occurs.
+
+In all cases, the archive will continue to be created and the backup job will continue.
+If warnings are issued, this will cause your backup to complete _with Warnings_.
+
+**Note:** If you wish to have **GNU** tar ignore warnings when files are changed **or** removed, both options must be used.
 
 ``` rb
 archive :logs do |archive|
@@ -112,12 +117,6 @@ archive :logs do |archive|
   archive.tar_options '--warning=no-file-changed --warning=no-file-removed'
 end
 ```
-
-**BSD** tar will _not_ issue a warning if this occurs.
-
-In all cases, the archive will continue to be created and the backup job will continue.
-If warnings are issued, this will cause your backup to complete _with Warnings_.
-
 
 File or Folder Does Not Exist
 -----------------------------
