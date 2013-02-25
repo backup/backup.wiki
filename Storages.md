@@ -174,31 +174,34 @@ store_with RSync do |server|
 end
 ```
 
-**NOTE** If you only want to sync particular folders on your filesystem to a backup server then be sure to take a look
-at **[Syncers](https://github.com/meskyanichi/backup/wiki/Syncers)**. They are, in most cases, more suitable for this
-purpose. Especially if you're planning to transfer large (gigabytes) of data in folders such as images, music, videos,
-and other heavy formats.
-
-**Example:**
 Say you just transferred a backup of about 2000MB in size. 12 hours later the Backup gem packages a new backup file for
 you and it appears to be 2050MB in size. Rather than transferring the whole 2050MB to the remote server, it'll lookup
 the difference between the source and destination backups and only transfer the bytes that changed. In this case it'll
 transfer only around 50MB rather than the full 2050MB.
 
-Note that you should **NOT** use any *compressor* (like Gzip) or *encryptor* (like OpenSSL or GPG) when using RSync.
-RSync has a hard time determining the difference between the source and destination files when compressed or encrypted,
-which'll resort in high bandwidth usage again.
+**Note:** If you only want to sync particular folders on your filesystem to a backup server then be sure to take a look
+at [Syncers](Syncers). They are, in most cases, more suitable for this purpose. Especially if you're planning to
+transfer large (gigabytes) of data in folders such as images, music, videos, and other heavy formats.
 
-**TIP** use this if you find that your bandwidth usage/server load is too high, if you want to backup more frequently,
-if you prefer incremental backups over cycling, if you've outgrown Amazon S3 or Rackspace Cloud Files etc. etc.
+**Using Compression:**  
+Only the `Gzip` [Compressor](Compressors) should be used with your backup model if you use this storage option. And only
+if your version of `gzip` supports the `--rsyncable` option, which allows `gzip` to compress data using an algorithm
+that allows `rsync` to efficiently detect changes. Otherwise, even a small change in the original data will result in
+nearly the entire archive being transferred.  
+See the [Compressor](Compressors) page for more information.
 
-**Cycling**
-The RSync Storage option _does not_ support cycling, so you cannot specify the `server.keep = amount` here. The reason
-you use RSync is probably because you want to benefit from the incremental backup feature it provides to reduce
-bandwidth costs, heavy transfer load, etc. the RSync protocol allows you to transfer only the *changes* of each backup,
-rather than the whole backup. This means only ONE copy of your backup will be stored at the remote location.
+**Using Encryption:**  
+An [Encryptor](Encryptors) should **not** be added to your backup model when using this storage option. Encrypting the
+final archive will make it impossible for `rsync` to distinguish changes between the source and destination files.
+This will result in the entire backup archive will be transferred, even if only a small change was made to the original
+files.
 
-If you want to store multiple, here's an idea. Create multiple `Backup::Model`'s.
+**Cycling:**  
+The RSync Storage option _does not_ support cycling, so you cannot specify `server.keep = num_of_backups` here. With
+this storage, only **one** copy of your backup archive will exist on the remote, which `rsync` _updates_ with the changes
+it detects.
+
+If you want to store multiple archives, here's an idea. Create multiple `Backup::Model`'s.
 
 ``` rb
 # Backup configuration file
@@ -233,7 +236,7 @@ This will ensure you have 4 copies of your backup on the remote server that sync
 in case your production server crashes, or has a power outage, you'll only lose an hour worth of data (max) if anything
 gets corrupted. The other nice thing is that in case your database becomes corrupt for some reason and it still manages
 to dump and RSync the corrupt data, you'll still have 3 copies unharmed, given you don't take more than 6-24 hours (or
-more) to act after your applications doesn't work anymore.
+more) to act after your applications don't work anymore.
 
 Or of course, think of your own use cases (and let me know if you figure out any good ones!).
 
@@ -256,7 +259,7 @@ the fact that the each Storage configured is performed in the order in which you
 Storage File Size Restrictions
 -----------------------------
 Most storage services place restrictions on the size of files being stored.
-To work around these limits, see the [Splitter](https://github.com/meskyanichi/backup/wiki/Splitter) page.
+To work around these limits, see the [Splitter](Splitter) page.
 
 Storage Cycling
 ---------------
