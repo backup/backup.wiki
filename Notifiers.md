@@ -84,7 +84,7 @@ notify_by Mail do |mail|
   mail.delivery_method      = :sendmail
   mail.from                 = 'sender@email.com'
   mail.to                   = 'receiver@email.com'
- 
+
   # optional settings:
   mail.sendmail             # the full path to the `sendmail` program
   mail.sendmail_args        # string of arguments to to pass to `sendmail`
@@ -218,7 +218,7 @@ notify_by Hipchat do |hipchat|
 
   hipchat.token = 'hipchat api token' # required
   hipchat.from = 'DB Backup' # required
-  hipchat.rooms_notified = ['activity'] # required and should be an array
+  hipchat.rooms_notified = ['activity'] # required
 end
 ```
 
@@ -226,7 +226,9 @@ Hipchat is a hosted private chat service. Backup can connect to Hipchat to post 
 API token, you must be logged in as an admin. Click the _Group Admin_ tab at the top, then click _API_ and then create a
 new token for backup. A "notification" key type is sufficient.
 
-The Hipchat notifier can notify on multiple rooms that you specify by name.
+The Hipchat notifier can notify on multiple rooms that you specify by name. `rooms_notified` may be set using a single
+room name (`hipchat.rooms_notified = 'my_room'`), a comma-delimited list of names (`hipchat.rooms_notified = 'my_room,
+another room'`), or an Array of names (as shown above).
 
 Please see the [Hipchat API documents](https://www.hipchat.com/docs/api/method/rooms/message) for a list of available colors.
 
@@ -247,9 +249,9 @@ notify_by Pushover do |pushover|
 end
 ```
 
-Pushover is a platform for sending and receiving push notifications to Android and iOS devices. Authentication requires the supply of 
-two keys; an Application (API) token and a user token. Every connected device will require a device name which can then be used for 
-targetting push notifications. 
+Pushover is a platform for sending and receiving push notifications to Android and iOS devices. Authentication requires the supply of
+two keys; an Application (API) token and a user token. Every connected device will require a device name which can then be used for
+targeting push notifications.
 
 Messages sent through this notifier are restricted to 512 characters including the supplied title. Applications can send a maximum
 of 7,500 messages per month per application (API) key.
@@ -297,6 +299,31 @@ notify_by Mail do |mail|
   mail.on_success = false
 end
 ```
+
+Notifier Failures
+=================
+
+Notifiers are processed _after_ all other procedures in the backup process, and are called in the order they are defined
+in your backup model. If a Notifier fails, this will cause Backup to consider the job as having failed - even if all
+other procedures succeeded.
+
+In this case, if multiple Notifiers are configured to send `on_success` or `on_warning` notifications, those configured
+_after_ the failed Notifier will not be called. However, when the backup job fails, **all** Notifiers configured to send
+`on_failure` notifications are called. If any Notifier fails while attempting to send a `on_failure` notification, the
+error that caused the failure will be logged and the next Notifier will be called.
+
+What does this mean?
+--------------------
+
+Say you have two Notifiers configured to send `on_success` and `on_failure` notifications. All backup procedures
+complete successfully, but the second Notifier fails. The first notifier will send a `on_success` notification, then it
+will send an `on_failure` notification. The second notifier in this case will actually be attempted _twice_. So, if the
+second notifier succeeds on the second attempt, you'll get a `on_failure` notification from it as well.
+
+Say you only have one Notifier configured, and only setup to send `on_failure` notifications. If your backup job fails
+**and** that Notifier fails, you will never receive any notifications. This _could happen_ if your backup job fails due
+to a network failure. It's a good idea to have at least one Notifier configured to send `on_success` notifications.
+
 
 [Mail]: http://rubydoc.info/gems/mail/frames
 [Mail::SMTP]: http://rubydoc.info/gems/mail/Mail/SMTP
