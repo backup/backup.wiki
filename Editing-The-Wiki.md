@@ -27,7 +27,7 @@ changes you have submitted in a pull request, please use the following procedure
 
   - Create your patch
 
-    `git diff origin > my_changes.patch`
+    `git diff origin/develop > my_changes.patch`
 
 - Submit your changes
 
