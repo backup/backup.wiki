@@ -7,6 +7,7 @@ Backup Wiki
   - [Performing Backups][]
   - [Automatic Backups][]
   - [Technical Overview][]
+  - [Release Notes][]
 - Configuration
   - [Generator][]
   - [Logging][]
@@ -35,6 +36,7 @@ Please see [Editing the Wiki][] before making any changes.
 [Performing Backups]:       https://github.com/meskyanichi/backup/wiki/Performing-Backups
 [Automatic Backups]:        https://github.com/meskyanichi/backup/wiki/Automatic-Backups
 [Technical Overview]:       https://github.com/meskyanichi/backup/wiki/Technical-Overview
+[Release Notes]:            https://github.com/meskyanichi/backup/wiki/Release-Notes
 [Generator]:                https://github.com/meskyanichi/backup/wiki/Generator
 [Logging]:                  https://github.com/meskyanichi/backup/wiki/Logging
 [Utilities]:                https://github.com/meskyanichi/backup/wiki/Utilities
