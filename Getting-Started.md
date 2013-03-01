@@ -17,7 +17,7 @@ Generating Your First Backup Model
 
 Let's generate a simple Backup model file:
 
-    $ backup generate:model --trigger my_backup --archives --storages='local' --compressors='gzip' --notifiers='mail'
+    $ backup generate:model -t my_backup --archives --storages='local' --compressors='gzip' --notifiers='mail'
 
 (For a full list of options, view the [Generator](Generator) Page)
 
@@ -186,5 +186,4 @@ folders, a `tar` file will exist named `<trigger>.tar`. This `tar` file is a _pa
 
 
 This has been a very simple walk-through, but you should now have a general idea of how to setup, configure and perform
-a backup job. Checkout the rest of this wiki for more detailed information about Backup's capabilities. And if you
-should encounter any errors or omissions in this wiki, please feel free to edit it!
+a backup job. Checkout the rest of this wiki for more detailed information about Backup's capabilities.
