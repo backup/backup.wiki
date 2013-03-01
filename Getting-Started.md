@@ -7,7 +7,7 @@ To get started with Backup, install the gem:
 
 This will install the latest version of Backup, along with the Thor and POpen4 gems.
 These gems are required to operate the command line interface and inspect all unix commands/processes.
-There are [a lot of other dependencies](https://github.com/meskyanichi/backup/blob/develop/lib/backup/dependency.rb#L17-85)
+There are [a lot of other dependencies](https://github.com/meskyanichi/backup/blob/master/lib/backup/dependency.rb#L12-80)
 that are NOT installed when you install the Backup gem. This is because it may conflict with gems in your environment
 and will literally put you in "dependency hell". When you manually try to run your backup later, Backup will check what
 dependencies are required to perform your backup and guide you through the installation process by providing all the
