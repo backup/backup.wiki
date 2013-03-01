@@ -10,20 +10,20 @@ To bring up the `help` screen, run the following command:
 It'll display something like this:
 
     Usage:
-      backup generate:model --trigger=TRIGGER
+      backup generate:model -t, --trigger=TRIGGER
 
     Options:
-      --trigger=TRIGGER  
-      [--config-path=CONFIG_PATH]  # Path to your Backup configuration directory
-      [--databases=DATABASES]      # (mongodb, mysql, postgresql, redis, riak)
-      [--storages=STORAGES]        # (cloud_files, dropbox, ftp, local, ninefold, rsync, s3, scp, sftp)
-      [--syncers=SYNCERS]          # (cloud_files, rsync_local, rsync_pull, rsync_push, s3)
-      [--encryptors=ENCRYPTORS]    # (gpg, openssl)
-      [--compressors=COMPRESSORS]  # (bzip2, custom, gzip, lzma, pbzip2)
-      [--notifiers=NOTIFIERS]      # (campfire, hipchat, mail, prowl, pushover, twitter)
-      [--archives]  
-      [--splitter]                 # use `--no-splitter` to disable
-                                   # Default: true
+      -t, --trigger=TRIGGER  
+          [--config-path=CONFIG_PATH]  # Path to your Backup configuration directory
+          [--databases=DATABASES]      # (mongodb, mysql, postgresql, redis, riak)
+          [--storages=STORAGES]        # (cloud_files, dropbox, ftp, local, ninefold, rsync, s3, scp, sftp)
+          [--syncers=SYNCERS]          # (cloud_files, rsync_local, rsync_pull, rsync_push, s3)
+          [--encryptors=ENCRYPTORS]    # (gpg, openssl)
+          [--compressors=COMPRESSORS]  # (bzip2, custom, gzip, lzma, pbzip2)
+          [--notifiers=NOTIFIERS]      # (campfire, hipchat, mail, prowl, pushover, twitter)
+          [--archives]  
+          [--splitter]                 # use `--no-splitter` to disable
+                                       # Default: true
 
 The options is what makes setting up a Backup configuration file a breeze.
 
