@@ -45,10 +45,10 @@ database MySQL do |db|
 end
 ```
 
-MySQL databases are dumped as `databases/MySQL/<db.name>.sql`. If all databases are being dumped,  
+MySQL databases are dumped as `databases/MySQL/<db.name>.sql`. If all databases are being dumped,
 using the `db.name = :all` option, the resulting filename will be `databases/MySQL/all-databases.sql`.
 
-If a [Compressor](Compressors) has been added to the backup, the database dump will be piped through  
+If a [Compressor](Compressors) has been added to the backup, the database dump will be piped through
 the selected compressor. So, if Gzip is the selected compressor, the output would be `databases/<db.name>.sql.gz`.
 
 
@@ -72,9 +72,10 @@ database PostgreSQL do |db|
 end
 ```
 
-PostgreSQL databases are dumped as `databases/PostgreSQL/<db.name>.sql`. If a [Compressor](Compressors) has been added
-to the backup, the database dump will be piped through the selected compressor. So, if Gzip is the  
-selected compressor, the output would be `databases/<db.name>.sql.gz`.
+PostgreSQL databases are dumped as `databases/PostgreSQL/<db.name>.sql`.
+
+If a [Compressor](Compressors) has been added to the backup, the database dump will be piped through the selected
+compressor. So, if Gzip is the selected compressor, the output would be `databases/<db.name>.sql.gz`.
 
 MongoDB
 -------
@@ -136,9 +137,10 @@ end
 ```
 
 The Redis database dump file for the above configuration would be copied from
-`/usr/local/var/db/redis/my_database_name.rdb` to `databases/Redis/my_database_name.rdb`. If a [Compressor](Compressors)
-has been added to the backup, then the database dump file would be copied using the selected compressor. So, if Gzip is
-the selected compressor, the result would be `databases/Redis/my_database_name.rdb.gz`.
+`/usr/local/var/db/redis/my_database_name.rdb` to `databases/Redis/my_database_name.rdb`.
+
+If a [Compressor](Compressors) has been added to the backup, then the database dump file would be copied using the
+selected compressor. So, if Gzip is the selected compressor, the result would be `databases/Redis/my_database_name.rdb.gz`.
 
 **Additional Notes**
 
@@ -173,8 +175,9 @@ database Riak do |db|
 end
 ```
 
-The Riak database dump file for the above configuration would be dumped to `databases/Riak/<db.name>`. (note: no extension
-added). If a [Compressor](Compressors) has been added, then the resulting dump file will be compressed using the
+The Riak database dump file for the above configuration would be dumped to `databases/Riak/<db.name>`. (note: no extension added).
+
+If a [Compressor](Compressors) has been added, then the resulting dump file will be compressed using the
 selected compressor. So, if Gzip is the selected compressor, the result would be `databases/Riak/<db.name>.gz`.
 
 Default Configuration
