@@ -4,6 +4,8 @@ Release Notes
 3.1.0
 -----
 
+Changes since version `3.0.27`:
+
 - Riak [Database](Databases) dumps now work when a [Compressor](Compressors) is used.
 - The system `user` and `group` may now be specified for a Riak [Database](Databases).
 - Fix for segfaults on some systems running ruby-1.8.7.
@@ -24,3 +26,12 @@ Release Notes
 - An `rsyncable` option has been added to the `Gzip` [Compressor](Compressors).
 - The paths to all system utilities that Backup uses may now be set in your `config.rb`.
   See [Utilities](Utilities) for details.
+
+
+---
+This page was started with the `3.1.0` release.  
+To see changes between older versions, see the repository's [commit log](https://github.com/meskyanichi/backup/commits/master).  
+You may also use Github's Compare View to view changes between [tagged](https://github.com/meskyanichi/backup/tags) releases:  
+[[https://github.com/meskyanichi/backup/compare/3.0.27...3.1.0]]
+
+A list of all released versions is available at [RubyGems.org](https://rubygems.org/gems/backup/versions)
