@@ -51,9 +51,10 @@ branch, you must use `gollum --ref develop`.
 Note that the links on the [Home](Home) page for the wiki link directly to the pages on github. Use the [All](pages)
 link in the navigation bar if you wish to click to other pages locally.
 
-The styling on github is different than what you will see locally. When you're happy with your local edits, you
-may wish to use the `edit` feature for a live page on github, paste your changes and use `preview` to see _exactly_ what
-your changes will look like.
+The styling on github is different than what you will see locally. You can improve this by saving the `.css` files used
+by the live wiki and storing them in `custom.css`. Then, use `gollum --ref develop --css`, which will then use
+`custom.css`. Note that `custom.css` must be checked in and committed. You may also wish to use the `edit` feature on
+one of the live wiki pages. You can paste your changes and use `preview` to see _exactly_ what your changes will look like.
 
 If you're using `VIM`, you can use the following to make this easy. Other editors should provide similar capabilities.
 
