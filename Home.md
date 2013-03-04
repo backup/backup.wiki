@@ -1,6 +1,9 @@
 Backup Wiki
 ===========
 
+Backup Documentation
+--------------------
+
 - Introduction
   - [Getting Started][]
   - [The Command Line Utility][]
@@ -30,6 +33,16 @@ Backup Wiki
   - [Troubleshooting][]
 
 Please see [Editing the Wiki][] before making any changes.
+
+In The Wild...
+--------------
+
+- http://freelancing-gods.com/posts/backing_up_with_backup
+- http://erik.debill.org/2011/03/26/csing-backup-with-rails
+- http://blog.noizeramp.com/2011/03/31/backing-up-backup-ruby-gem/
+- http://www.sebaugereau.com/using-ruby-to-backup-with-beauty
+- http://outofti.me/post/4159686269/backup-with-pgbackups
+- http://h2ik.co/2011/03/backing-up-with-ruby/
 
 [Getting Started]:          https://github.com/meskyanichi/backup/wiki/Getting-Started
 [The Command Line Utility]: https://github.com/meskyanichi/backup/wiki/The-Command-Line-Utility
