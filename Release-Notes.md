@@ -1,6 +1,16 @@
 Release Notes
 =============
 
+3.1.1
+-----
+
+- Tightened dependency version requirements to maintain stability.
+
+    `fog-1.10.0` changed it's requirement on `net-scp` from `~> 1.0.4` to `~> 1.1.0`.  
+    Also, `net-scp > 1.0.4` requires `net-ssh` versions `> 2.6`.  
+    Although they appear to work properly, versions of `net-ssh > 2.5.1`  
+    do not officially support `ruby-1.8.7` - which we still do (for the moment).
+
 3.1.0
 -----
 
