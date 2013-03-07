@@ -1,6 +1,14 @@
 Release Notes
 =============
 
+3.1.2
+-----
+
+- Add the `excon` gem as a managed dependency.
+
+The `fog` gem requires this, but places no constraints on newer versions,
+which leads to incompatibilities.
+
 3.1.1
 -----
 
