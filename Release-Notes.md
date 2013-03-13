@@ -1,6 +1,11 @@
 Release Notes
 =============
 
+3.1.3
+-----
+
+- Fix `backup dependencies --install` so gems may be installed when Bundler is loaded, as long as no bundled environment is active.
+
 3.1.2
 -----
 
