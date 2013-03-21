@@ -49,7 +49,7 @@ MySQL databases are dumped as `databases/MySQL/<db.name>.sql`. If all databases 
 using the `db.name = :all` option, the resulting filename will be `databases/MySQL/all-databases.sql`.
 
 If a [Compressor](Compressors) has been added to the backup, the database dump will be piped through
-the selected compressor. So, if Gzip is the selected compressor, the output would be `databases/<db.name>.sql.gz`.
+the selected compressor. So, if Gzip is the selected compressor, the output would be `databases/MySQL/<db.name>.sql.gz`.
 
 
 PostgreSQL
