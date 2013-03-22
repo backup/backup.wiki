@@ -157,6 +157,23 @@ By default, these are set to `Syslog::LOG_INFO`, `Syslog::LOG_WARNING` and `Sysl
 See the [Syslog.log][] documentation for acceptable values.
 
 
+Ignoring Warnings
+-----------------
+
+Whenever Backup's Logger receives `:warn` level messages, this will cause Backup to send `on_warning`
+[Notifications](Notifiers) and report the backup as having "Completed (with Warnings)". If you're receiving warning
+messages that can't be avoided for some reason, you can configure Backup's Logger to ignore these messages.
+
+```rb
+Backup::Logger.configure do
+  ignore_warning 'that contains this string'
+  ignore_warning /that matches this regexp/
+end
+```
+
+Any `:warn` level messages that match will be converted to `:info` level messages.
+
+
 [Performing Backups]: Performing-Backups
 [Syslog]: http://rdoc.info/stdlib/syslog/Syslog
 [Syslog.open]: http://rdoc.info/stdlib/syslog/Syslog.open
