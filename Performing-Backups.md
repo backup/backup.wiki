@@ -166,6 +166,16 @@ Additional syslog configuration may be set within your `config.rb` file. See the
 
 You may also force disable this option using `--no-syslog`.
 
+Exit Status Codes
+-----------------
+
+The `backup perform` command will exit with the following status codes:
+
+**0**: All triggers were successful and no warnings were issued.
+**1**: All triggers were successful, but some had warnings.
+**2**: All triggers were _processed_, but some failed.
+**3**: A fatal error caused Backup to exit. Some triggers may not have been processed.
+
 
 Checking for Configuration Errors
 ---------------------------------
@@ -176,9 +186,10 @@ Adding `--check` to your command line allows you to test your configuration for 
 This option will load your `config.rb` and all your Models, but will perform no backups.
 
 If any errors or warnings are issued during this check, all messages will be output to the console
-(and **only** the console).
+(and **only** the console). The command will exit with status code 1.
 
-If this check succeeds, all messages will be sent based on the logging options you have set.
+If this check succeeds, the command will exit with status code 0, and a success message will be sent based on the
+logging options you have set.
 
 Understand, this means that if both `--quiet` and `--check` are used, a successful check would
 produce no console output - messages would only be sent to the log file or syslog, depending on
