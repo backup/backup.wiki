@@ -38,7 +38,7 @@ notify_by Mail do |mail|
   mail.user_name            = 'sender@email.com'
   mail.password             = 'my_password'
   mail.authentication       = 'plain'
-  mail.enable_starttls_auto = true
+  mail.encryption           = :starttls
 end
 ```
 
@@ -66,6 +66,13 @@ To ignore warnings and only receive an email if the backup process fails, use:
 
 `on_warning` and `on_failure` notifications, the email sent will have a copy of the backup log attached, which will show
 all messages/warnings/errors logged during the backup process. The backup log is not attached to `on_success` emails.
+
+**SMTP Connection Security**
+
+`mail.encryption` may be set to `:starttls` to use `STARTTLS` to upgrade the initial connection to `SSL/TLS`.  
+It may also be set to `:ssl` (or `:tls`) to initiate a direct `SSL/TLS` connection.  
+For no encryption (default), set to `:none`.
+
 
 **Other Delivery Methods**
 
