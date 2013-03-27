@@ -13,107 +13,151 @@ Storages vs Syncers
 [Storages](Storages) are part of the main Backup procedure.
 The main backup procedure is the one where the following actions take place:
 
-* The copying files/dumping databases to the `~/Backup/.tmp` directory
-* The packaging *(tar'ing)* of the copied/organized files
-* The (optionally) compressing of the packaged file
-* The (optionally) encrypting of the packaged file
-* **The [storing](Storages) of the packaged file**
+* Creating archives (optionally compressed).
+* Creating database backups (optionally compressed).
+* The packaging *(tar'ing)* of these archives/databases.
+* The optional encrypting of this final backup _package_.
+* **The storing of this backup package**
 
-The last step is what **storages** do, store the final result of a backup file to the specified destination.
+The last step is what [Storages](Storages) do. Syncers are not part of this procedure, and are run **after** the above
+procedure has completed.
 
-**Syncers completely bypass this whole procedure.** They are meant to instantly transfer directories of data from the
-production server to the backup server. This is extremely useful if you have lots of gigabytes of data you need to
-transfer, for example "user-uploaded-content" that over time built up to 50GB worth of images, music, videos or other
-heavy file formats. With a Syncer you would basically just say: "Keep a mirror of this directory
-**(/var/apps/my_app/public/music/)** on my backup server in **(/var/backups/my_app/music)**". Then every time you run
-Backup on this Syncer, it won't copy over 50GB of data, then **tar** it, and then transfer it. This'll transfer the
-actual **user@production:/var/apps/my_app/public/music/** directory to **user@backup:/var/backups/my_app/music**. This
-way no additional disk storage on your production box will be used to store the temporary files (copy, tar, compress,
-encrypt) before the transfer, which can be very CPU intensive, slow, expensive and also cause your application(s) to
-become slow during this time.
+A Syncer is used to keep source directories and their contents synchronized with a destination directory.
+Only the contents of the source directories that have changed are transferred to the destination. The source and
+destination locations may be on the same physical machine or remote, depending on the Syncer and it's configuration.
 
-Examples
---------
-The following examples should be placed in your Backup configuration file.
+#### Note
 
-``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
-  # examples go here...
-end
-```
+When a Syncer is added to a backup _model_, it does become a part of the entire backup process for the _model_.
+Therefore, if the backup procedure above completes, but a Syncer should fail, then that backup _model_ will be
+considered as having failed and you will receive an appropriate [Notification](Notifiers).
+
+If you wish to more fully separate this backup procedure from the processing of your Syncer(s), you can simply setup
+additional _models_ that only perform your Syncer(s). These can still be run _after_ your backup _model_ has completed
+by simply performing multiple triggers.  
+e.g. `backup perform --trigger my_backup,my_syncer`  
+Note that in doing so, you will now receive notifications from each - but notifications for each may also be configured
+differently. Also, should the first trigger/model fail, the second trigger/model will still be performed - as long as
+the failure isn't due to a fatal error that causes Backup to exit.
+
+See [Performing Backups](Performing-Backups) and [Technical Overview](Technical-Overview) for more info.
+
 
 RSync
 -----
-The RSync Syncer supports 3 modes of operation. Push, Pull and Local.
 
-### RSync::Push
-----------------------------------------------------------------------
+The RSync Syncer supports 3 **types** of operations:
+
+- **RSync::Push** -- Used to sync folders on the local system to a folder on a remote host.
+
+- **RSync::Pull** -- Used to sync folders from a remote host to a folder on the local system.
+
+- **RSync::Local** -- Used to sync folders on the local system to another local folder.
+
+
+Additionally, `RSync::Push` and `RSync::Pull` support 3 different **modes** of operation:
+
+- **:ssh** (default) -- Connects to the remote host via SSH and does not require the use of an rsync daemon.
+
+- **:ssh_daemon** -- Connects via SSH, then spawns a single-use rsync daemon to allow certain daemon features to be used.
+
+- **:rsync_daemon** -- Connects directly to an rsync daemon on the remote host via TCP.
+
+Note that `:ssh` and `:ssh_daemon` modes transfer data over an encrypted connection. `:rsync_daemon` does not.
+
+
+### RSync::Push / RSync::Pull Configuration
+-------------------------------------------
+
+The configuration of `RSync::Push` and `RSync::Pull` are identical. Only the direction of the transfer differs. The
+following shows all the configuration options, along with an explanation of use based on the `mode` of operation.
 
 ```rb
-sync_with RSync::Push do |rsync|
-  rsync.ip       = "123.45.678.90"
-  rsync.port     = 22
-  rsync.username = "my_username"
-  rsync.password = "my_password"
-  rsync.path     = "~/backups/"
-  rsync.mirror   = true
-  rsync.compress = true
+Backup::Model.new(:my_backup, 'My Backup') do
+  sync_with RSync::Push do |rsync| # or: sync_with RSync::Pull do |rsync|
+    ##
+    # :ssh is the default mode if not specified.
+    rsync.mode = :ssh # or :ssh_daemon or :rsync_daemon
+    ##
+    # May be a hostname or IP address
+    rsync.host = "123.45.678.90"
+    ##
+    # When using :ssh or :ssh_daemon mode, this will be the SSH port (default: 22).
+    # When using :rsync_daemon mode, this is the rsync:// port (default: 873).
+    rsync.port = 22
+    ##
+    # When using :ssh or :ssh_daemon mode, this is the remote user name used to connect via SSH.
+    # This only needs to be specified if different than the user running Backup.
+    #
+    # The SSH user must have a passphrase-less SSH key setup to authenticate to the remote host.
+    # If this is not desirable, you can provide the path to a specific SSH key for this purpose
+    # using SSH's -i option in #additional_ssh_options
+    rsync.ssh_user = "ssh_username"
+    ##
+    # If you need to pass additional options to the SSH command, specify them here.
+    # These will be added to the rsync command like so:
+    #   rsync -a -e "ssh -p 22 <additional_ssh_options>" ...
+    rsync.additional_ssh_options = "-i '/path/to/id_rsa'"
+    ##
+    # When using :ssh_daemon or :rsync_daemon mode, this is the user used to authenticate to the rsync daemon.
+    # This only needs to be specified if different than the user running Backup.
+    rsync.rsync_user = "rsync_username"
+    ##
+    # When using :ssh_daemon or :rsync_daemon mode, if a password is needed to authenticate to the rsync daemon,
+    # it may be supplied here. Backup will write this password to a temporary file, then use it with rsync's
+    # --password-file option.
+    rsync.rsync_password = "my_password"
+    # If you prefer to supply the path to your own password file for this option, use:
+    rsync.rsync_password_file = "/path/to/password_file"
+    ##
+    # If you need to pass additional options to the rsync command, specify them here.
+    rsync.additional_rsync_options = "--sparse --exclude='some_pattern'"
+    ##
+    # When set to `true` this adds rsync's --delete option, which causes rsync to remove paths
+    # from the destination (rsync.path) that no longer exist in the sources (rsync.directories).
+    rsync.mirror   = true
+    ##
+    # When set to `true`, rsync will compress the data being transerred.
+    # Note that this only reduces the amount of data sent.
+    # It does not result in compressed files on the destination.
+    rsync.compress = true
 
-  rsync.directories do |directory|
-    directory.add "/var/apps/my_app/public/uploads"
-    directory.add "/var/apps/my_app/logs"
+    ##
+    # Configures the directories to be sync'd to the rsync.path.
+    #
+    # For RSync::Push, these are local paths.
+    # Relative paths will be relative to the directory where Backup is being run.
+    # These paths are expanded, so '~/this/path' will expand to the $HOME directory of the user running Backup.
+    #
+    # For RSync::Pull, these are paths on the remote.
+    # Relative paths (or paths that start with '~/') will be relative to the directory the `ssh_user` is placed
+    # in upon logging in via SSH.
+    #
+    # Note that while rsync supports the use of trailing `/` on source directories to transfer a directory's
+    # "contents" and not create the directory itself at the destination, Backup does not.
+    # Trailing `/` will be ignored, and any directory added here will be created at the rsync.path destination.
+    rsync.directories do |directory|
+      directory.add "/var/apps/my_app/public/uploads"
+      directory.add "/var/apps/my_app/logs"
+    end
+
+    ##
+    # The "destination" path to sync the directories to.
+    #
+    # For RSync::Push, this will be a path on the remote.
+    # Relative paths (or paths that start with '~/') will be relative to the directory the `ssh_user` is placed
+    # in upon logging in via SSH.
+    #
+    # For RSync::Pull, this will be a local path.
+    # Relative paths will be relative to the directory where Backup is being run.
+    # This path is expanded, so '~/this/path' will expand to the $HOME directory of the user running Backup.
+    rsync.path = "backups"
   end
 end
 ```
 
-`RSync::Push` synchronizes files from the local machine to a remote machine.  
-Therefore, the `directories` added represent paths on the machine where _backup_ is running,  
-and the `path` option represents a path on the remote machine.  
-
-If `path` is a relative path, or begins with `~/`, this will be relative to the remote directory which the `username` is  
-placed in when logging in via SSH. This is usually the user's home directory.  
-If `path` is an absolute path - beginning with `/` - then this path will be relative to to the system's root directory,  
-unless the SSH server is performing a `chroot` for the user upon login.
-
-The paths added to `directories` will be expanded locally. This means if the path is given as a relative path,  
-it will be relative to the working directory where _backup_ is running. Paths beginning with `~/` will be relative  
-to the home directory of the user running _backup_.
-
-### RSync::Pull
-----------------------------------------------------------------------
-
-``` rb
-sync_with RSync::Pull do |rsync|
-  rsync.ip       = "123.45.678.90"
-  rsync.port     = 22
-  rsync.username = "my_username"
-  rsync.password = "my_password"
-  rsync.path     = "~/backups/"
-  rsync.mirror   = true
-  rsync.compress = true
-
-  rsync.directories do |directory|
-    directory.add "/var/apps/my_app/public/uploads"
-    directory.add "/var/apps/my_app/logs"
-  end
-end
-```
-
-`RSync::Pull` synchronizes files from the remote machine to the local machine.  
-Therefore, the `directories` represent paths on the remote machine, and the `path` represents a path on the machine  
-where _backup_ is running.
-
-If a path added to `directories` is a relative path, or begins with `~/`, this will be relative to the remote directory  
-which the `username` is placed in when logging in via SSH. This is usually the user's home directory. If `path` is an  
-absolute path - beginning with `/` - then this path will be relative to to the system's root directory, unless the SSH  
-server is performing a `chroot` for the user upon login.
-
-The `path` given will be expanded locally. This means if the path is given as a relative path,  
-it will be relative to the working directory where _backup_ is running. Paths beginning with `~/` will be relative  
-to the home directory of the user running _backup_.
-
-### RSync::Local
-----------------------------------------------------------------------
+### RSync::Local Configuration
+------------------------------
 
 ```rb
 sync_with RSync::Local do |rsync|
@@ -129,33 +173,13 @@ end
 
 With `RSync::Local`, all operations are local to the machine, where `rsync` acts as a smart file copy mechanism.
 
-Both `path` and all paths added to `directories` will be expanded locally. If the path is given as a relative path,  
-it will be relative to the working directory where _backup_ is running. Paths beginning with `~/` will be relative  
-to the home directory of the user running _backup_.
+Both `path` and all paths added to `directories` will be expanded locally. Relative paths will be relative to the
+working directory where _backup_ is running. Paths beginning with `~/` will be expanded to the `$HOME` directory of the
+user running Backup.
 
-### Additional Notes
-----------------------------------------------------------------------
-
-RSync has the ability to transfer **parts** of files, rather than the full files when a file updates.
-For example, say you have a text file of **100KB** in size. Now you add another 50 lines of text,
-increasing the size by **5KB** (So now the total is **105KB**). Now, the next time Backup gets invoked,
-it'll see that the file **changed**, and will only transfer the additional **5KB** that got added to the
-text file, rather than transferring the whole **105KB** over again.
-
-The `rsync.mirror` option, when set to `true` will tell RSync to keep an exact mirror of the files, of your production
-box, on the backup server. This means that when files get removed from the `/var/apps/my_app/public/uploads` directory,
-it'll also remove these files from the backup server during the next sync. When set to `false`, it'll ignore removed
-files and just keep them on the backup server.
-
-The `rsync.compress` option, when set to `true` will tell RSync to compress the data that'll be transferred.
-The compression is only meant for transferring data, this improves transfer speed and lowers bandwidth usage.
-Turning this option on will resort in more CPU usage for the compression.
-Once the changes have been transferred, it'll automatically uncompress back to it's original state.
-
-The `directory.add` method allows you to add the directories you want to sync from the production server to your backup server.
-When a path ends with a '/' (forward slash) it'll only sync the contents (and sub-directories) of that directory.
-If the provided path does not end with a '/', it'll create that directory on the backup server
-(thus, syncing the whole directory, including it's contents and all sub-directories).
+Note that while `rsync` supports the use of trailing `/` on source directories to transfer a directory's
+"contents" and not create the directory itself at the destination, Backup does not.
+Trailing `/` will be ignored, and any directory added to `rsync.directories` will be created at the `rsync.path` destination.
 
 
 Amazon S3
@@ -270,7 +294,7 @@ but we recommend using `:threads` and not `:processes` when doing so.
 For each `concurrency_level` you can handle one additional file concurrently. This means that if you set `concurrency_level = 50`, it means Backup will
 perform 50 operations at a time. Operations include:
 
-- Transfering a single file
+- Transferring a single file
 - Removing a single file
 
 So when Backup is busy mirroring your specified directories, it will perform 50 transfer/remove operations at the same time. It's very fast!
@@ -281,14 +305,13 @@ Default Configuration for the RSync Syncer
 
 If you want to create multiple RSync syncer objects then you might want to configure some default settings to reduce redundancy.
 For example, if you always want to enable mirroring and compression for RSync syncers, and you always want to use the
-same server ip, port, username and password, then you can do the following:
+same server host, port and ssh_user, then you can do the following:
 
 ``` rb
 Backup::Syncer::RSync::Push.defaults do |rsync|
-  rsync.ip       = "123.45.678.90"
+  rsync.host     = "123.45.678.90"
   rsync.port     = 22
-  rsync.username = "my_username"
-  rsync.password = "my_password"
+  rsync.ssh_user = "my_username"
   rsync.mirror   = true
   rsync.compress = true
 end
@@ -299,7 +322,7 @@ you can just omit it from your backup models, like so:
 
 ``` rb
 sync_with RSync::Push do |rsync|
-  rsync.path     = "~/backups/for_my_other_app"
+  rsync.path = "~/backups/for_my_other_app"
 
   rsync.directories do |directory|
     directory.add "/var/apps/my_other_app/public/uploads"
@@ -308,7 +331,7 @@ sync_with RSync::Push do |rsync|
 end
 ```
 
-Since we didn't specify the `ip`, `port`, `username`, `password`, `mirror` and `compress` options,
+Since we didn't specify the `host`, `port`, `ssh_user`, `mirror` and `compress` options,
 it'll default to the values we specified in the configuration block.
 
 To set default configuration for S3 or CloudFiles, use `Backup::Syncer::Cloud::S3.defaults` and
