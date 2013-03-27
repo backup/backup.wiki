@@ -50,7 +50,7 @@ Each configured [Syncer](Syncers) is performed.
 
 Step 6: Notifiers
 -----------------
-Each configuerd [Notifier](Notifiers) is performed, based on the overall result of all Archives, Databases, Storages
+Each configured [Notifier](Notifiers) is performed, based on the overall result of all Archives, Databases, Storages
 and Syncers.
 
 In the Event of a Failure
@@ -65,13 +65,13 @@ directory may contain backups of your Archives and/or Databases.
 
 If the failure occurs _after_ the final backup packaging occurs, then the only remaining temporary files that should be
 the final backup archive file(s) in the `Config.tmp_path` directory. These files will be prefixed with the date/time the
-backup occured. (e.g. 2012.01.19.04.00.00.<trigger>.<extention>). If this is the case, then obviously the failure
+backup occurred. (e.g. 2012.01.19.04.00.00.<trigger>.<extention>). If this is the case, then obviously the failure
 occurred while performing one of the Storage operations.
 
 **NOTE:** In either event, the files remaining at the time of the failure will be left in place so that you may retrieve them.
 These files will be removed, however, the next time this particular backup/trigger is performed. If the next
 scheduled backup occurs and there are temporary files remaining, they will be removed before that backup process begins
-and a warning will be issued that this has occured.
+and a warning will be issued that this has occurred.
 
 **NOTE:** If the failure which occurred was due to a `StandardError`, the Backup will attempt to run any additional backup
 'triggers' you requested be performed. However, if the failure was due to a `Exception` that would not be considered a
