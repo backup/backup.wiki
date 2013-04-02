@@ -39,6 +39,7 @@ Backup::Utilities.configure do
 
   # Syncer and Storage
   rsync   '/path/to/rsync'
+  ssh     '/path/to/ssh'
 end
 ```
 
