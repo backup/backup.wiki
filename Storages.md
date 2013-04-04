@@ -112,7 +112,7 @@ receive an additional 500MB storage (2.5GB total, instead of 2GB) for your newly
 Dropbox account. When you manually run your backup, backup will provide you with a URL which you must visit with your
 browser. Once you've authorized your machine, Backup will write out the session to a cache file and from there on Backup
 will use the cache file and won't prompt you to manually authorize, meaning you can run it in the background as normal
-using for example a Cron task. 
+using for example a Cron task.  
 
 A chunk size (see [Splitter wiki page](https://github.com/meskyanichi/backup/wiki/Splitter)) of 250mb seems to be too large for Dropbox - 100mb works.
 
@@ -163,16 +163,8 @@ end
 Remote/Local Server (RSync)
 ---------------------------
 
-``` rb
-store_with RSync do |server|
-  server.username = 'my_username'
-  server.password = 'my_password'
-  server.ip       = '123.45.678.90'
-  server.port     = 22
-  server.path     = '~/backups/'
-  server.local    = false # true if you want to store locally
-end
-```
+The RSync Storage is different than all the other Storages. It's designed to store a single copy of your final backup
+package file(s), then keep those files up-to-date each time your backup runs.
 
 Say you just transferred a backup of about 2000MB in size. 12 hours later the Backup gem packages a new backup file for
 you and it appears to be 2050MB in size. Rather than transferring the whole 2050MB to the remote server, it'll lookup
@@ -180,8 +172,91 @@ the difference between the source and destination backups and only transfer the 
 transfer only around 50MB rather than the full 2050MB.
 
 **Note:** If you only want to sync particular folders on your filesystem to a backup server then be sure to take a look
-at [Syncers](Syncers). They are, in most cases, more suitable for this purpose. Especially if you're planning to
-transfer large (gigabytes) of data in folders such as images, music, videos, and other heavy formats.
+at [Syncers](Syncers). They are, in most cases, more suitable for this purpose. Remember that even though the RSync
+Storage will only transmit the changed portions of your backup package, that package must be fully built with each job.
+
+#### Configuring the RSync Storage
+
+When configuring the RSync Storage, there are 3 different **modes** of operation that can be used:
+
+- **:ssh** (default) -- Connects to the remote host via SSH and does not require the use of an rsync daemon.
+
+- **:ssh_daemon** -- Connects via SSH, then spawns a single-use rsync daemon to allow certain daemon features to be used.
+
+- **:rsync_daemon** -- Connects directly to an rsync daemon on the remote host via TCP.
+
+Note that `:ssh` and `:ssh_daemon` modes transfer data over an encrypted connection. `:rsync_daemon` does not.
+
+The following is all of the configuration options available, along with information about there use depending on which
+`mode` you are using:
+
+```rb
+store_with RSync do |storage|
+  ##
+  # :ssh is the default mode if not specified.
+  storage.mode = :ssh # or :ssh_daemon or :rsync_daemon
+  ##
+  # May be a hostname or IP address.
+  #
+  # If you wish to store the backup locally, simply do not specify a `host`.
+  # In this case, the only other option that will be used is `additional_rsync_options`.
+  storage.host = "123.45.678.90"
+  ##
+  # When using :ssh or :ssh_daemon mode, this will be the SSH port (default: 22).
+  # When using :rsync_daemon mode, this is the rsync:// port (default: 873).
+  storage.port = 22
+  ##
+  # When using :ssh or :ssh_daemon mode, this is the remote user name used to connect via SSH.
+  # This only needs to be specified if different than the user running Backup.
+  #
+  # The SSH user must have a passphrase-less SSH key setup to authenticate to the remote host.
+  # If this is not desirable, you can provide the path to a specific SSH key for this purpose
+  # using SSH's -i option in #additional_ssh_options
+  storage.ssh_user = "ssh_username"
+  ##
+  # If you need to pass additional options to the SSH command, specify them here.
+  # Options may be given as a String (as shown) or an Array (see additional_rsync_options).
+  # These will be added to the rsync command like so:
+  #   rsync -a -e "ssh -p 22 <additional_ssh_options>" ...
+  storage.additional_ssh_options = "-i '/path/to/id_rsa'"
+  ##
+  # When using :ssh_daemon or :rsync_daemon mode, this is the user used to authenticate to the rsync daemon.
+  # This only needs to be specified if different than the user running Backup.
+  storage.rsync_user = "rsync_username"
+  ##
+  # When using :ssh_daemon or :rsync_daemon mode, if a password is needed to authenticate to the rsync daemon,
+  # it may be supplied here. Backup will write this password to a temporary file, then use it with rsync's
+  # --password-file option.
+  storage.rsync_password = "my_password"
+  # If you prefer to supply the path to your own password file for this option, use:
+  storage.rsync_password_file = "/path/to/password_file"
+  ##
+  # If you need to pass additional options to the rsync command, specify them here.
+  # Options may be given as an Array (as shown) or as a String (see additional_ssh_options).
+  storage.additional_rsync_options = ['--sparse', "--exclude='some_pattern'"]
+  ##
+  # When set to `true`, rsync will compress the data being transerred.
+  # Note that this only reduces the amount of data sent.
+  # It does not result in compressed files on the destination.
+  storage.compress = true
+  ##
+  # The path to store the backup package file(s) to.
+  #
+  # If no `host` is specified, this will be a local path.
+  # Otherwise, this will be a path on the remote server.
+  #
+  # In :ssh mode, relative paths (or paths that start with '~/') will be relative to the directory
+  # the `ssh_user` is placed in upon logging in via SSH.
+  #
+  # For both local and :ssh mode operation, if the given path does not exist, it will be created.
+  # (see additional notes about `path` below)
+  #
+  # For :ssh_daemon and :rsync_daemon modes, `path` will be a named rsync module; optionally followed
+  # by a path. In these modes, the path referenced must already exist on the remote server.
+  #  
+  storage.path = "~/backups"
+end
+```
 
 **Using Compression:**  
 Only the `Gzip` [Compressor](Compressors) should be used with your backup model if you use this storage option. And only
@@ -196,47 +271,89 @@ final archive will make it impossible for `rsync` to distinguish changes between
 This will result in the entire backup archive will be transferred, even if only a small change was made to the original
 files.
 
+**Additional Notes Regarding `path`:**  
+Currently for `:ssh` mode or when operating locally, the given `path` will have an additional directory added to it named
+after the backup model's trigger. For example, if you set `path` to `~/backups`, and your trigger is `:my_backup`, then
+the final path where your backup package file(s) will be stored will be `~/backups/my_backup/`. As mentioned above, this
+path does not need to initially exist and will be created if needed.
+
+This will be changed with Backup v4.0. At that time, the creation of this additional directory named after the backup
+trigger will no longer be done. Then, your backup package file(s) will simply be stored in the `path` as given.
+
+Note that this **is** the current behavior for `:ssh_daemon` and `:rsync_daemon` modes. No additional directory will be
+added to the `path` given in these modes. However, the `path` you specify must already exist for these modes.
+
+I encourage you to look into using `:ssh_daemon` mode. Setting this up can be as simple as adding a `rsyncd.conf` file
+(with 0644 permissions) in the $HOME dir of the `ssh_user` on the remote system (most likely the same username running
+the backup) with the following contents:
+
+```text
+[backup-module]
+path = backups
+read only = false
+use chroot = false
+```
+
+Then simply use `storage.path = 'backup-module'`, making sure `~/backups` exists on the remote.
+
+**Splitter:**  
+If you use the [Splitter](Splitter) with your backup model, understand that the RSync Storage will never remove any
+files from `path`. For example, say your backup usually results in 2 chunk files being stored: `my_backup.tar-aa` and
+`my_backup.tar-ab`. Then one day, it results in 3 chunks for some reason - an additional `my_backup.tar-ac` file.
+You discover a ton of files you meant to delete the the next day, and your backup returns to it's normal 2 chunks.
+That 3rd `my_backup.tar-ac` file will remain in `path` until you delete it.
+
 **Cycling:**  
 The RSync Storage option _does not_ support cycling, so you cannot specify `server.keep = num_of_backups` here. With
 this storage, only **one** copy of your backup archive will exist on the remote, which `rsync` _updates_ with the changes
 it detects.
 
-If you want to store multiple archives, here's an idea. Create multiple `Backup::Model`'s.
+If you're looking for a way to keep rotated backups, you can simply change the `path`.  
+For instance, to keep:
 
-``` rb
-# Backup configuration file
-1.upto(4) do |n|
-  Backup::Model.new("my_backup_#{n}".to_sym, "My Backup") do
-    store_with RSync do |rsync|
-      rsync.path = "/backups/rsync_#{n}/"
-      ...
-    end
+- Monthly backups
+- Weekly backups, rotated each month
+- Daily backups, rotated each week
+- Hourly backups, rotated each day
+
+Create the following backup model:
+
+```rb
+Backup::Model.new(:my_backup, 'My Backup') do
+  # Archives, Databases...
+
+  # Make sure you compress your Archives and Databases
+  # using an rsync-friendly algorithm  
+  compress_with Gzip do |gzip|
+    gzip.rsyncable = true
   end
-end
 
-# Whenever Gem for managing the crontab
-every 1.day, :at => ('06'..'11').to_a.map {|x| "#{x}:00" } do
-  command "backup --trigger my_backup_1"
-end
-
-every 1.day, :at => ('12'..'17').to_a.map {|x| "#{x}:00" } do
-  command "backup --trigger my_backup_2"
-end
-
-every 1.day, :at => ('18'..'23').to_a.map {|x| "#{x}:00" } do
-  command "backup --trigger my_backup_3"
-end
-
-every 1.day, :at => ('0'..'05').to_a.map {|x| "#{x}:00" } do
-  command "backup --trigger my_backup_4"
+  store_with RSync do |storage|
+    time = Time.now
+    if time.hour == 0   # first hour of the day
+      if time.day == 1  # first day of the month
+        # store a monthly - 12 max
+        path = time.strftime '%B'             # January, February, etc...
+      elsif time.sunday?
+        # store a weekly - 5 max
+        path = "Week_#{ time.day / 7 + 1 }"   # Week_1, Week_2, etc...
+      else
+        # store a daily - max 6 (Mon-Sat)
+        path = time.strftime '%A'             # Monday, Tuesday, etc...
+      end
+    else
+      # store an hourly - max 23
+      path = "Hour_#{ time.strftime '%H' }"   # Hour_01, Hour_02, etc...
+    end
+    storage.path = "~/backups/#{ path }"
+  end
 end
 ```
 
-This will ensure you have 4 copies of your backup on the remote server that sync once each hour. The nice thing is that
-in case your production server crashes, or has a power outage, you'll only lose an hour worth of data (max) if anything
-gets corrupted. The other nice thing is that in case your database becomes corrupt for some reason and it still manages
-to dump and RSync the corrupt data, you'll still have 3 copies unharmed, given you don't take more than 6-24 hours (or
-more) to act after your applications don't work anymore.
+Then simply setup cron to run the job every hour.  
+Note that this will require space for 46 full backups.  
+You could drop the hourly backups, then just have cron run the job daily for a total of 23.  
+You could also use a different `storage.host` for the monthly, weekly, etc...
 
 Or of course, think of your own use cases (and let me know if you figure out any good ones!).
 
