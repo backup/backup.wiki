@@ -95,6 +95,7 @@ Backup::Model.new(:my_backup, 'My Backup') do
     rsync.ssh_user = "ssh_username"
     ##
     # If you need to pass additional options to the SSH command, specify them here.
+    # Options may be given as a String (as shown) or an Array (see additional_rsync_options).
     # These will be added to the rsync command like so:
     #   rsync -a -e "ssh -p 22 <additional_ssh_options>" ...
     rsync.additional_ssh_options = "-i '/path/to/id_rsa'"
@@ -111,7 +112,8 @@ Backup::Model.new(:my_backup, 'My Backup') do
     rsync.rsync_password_file = "/path/to/password_file"
     ##
     # If you need to pass additional options to the rsync command, specify them here.
-    rsync.additional_rsync_options = "--sparse --exclude='some_pattern'"
+    # Options may be given as an Array (as shown) or as a String (see additional_ssh_options).
+    rsync.additional_rsync_options = ['--sparse', "--exclude='some_pattern'"]
     ##
     # When set to `true` this adds rsync's --delete option, which causes rsync to remove paths
     # from the destination (rsync.path) that no longer exist in the sources (rsync.directories).
@@ -336,3 +338,27 @@ it'll default to the values we specified in the configuration block.
 
 To set default configuration for S3 or CloudFiles, use `Backup::Syncer::Cloud::S3.defaults` and
 `Backup::Syncer::Cloud::CloudFiles.defaults`.
+
+Syncer ID
+---------
+
+When you add a Syncer to your Backup Model, you may optionally add a unique identifier.
+
+```rb
+sync_with RSync::Push, 'Syncer #1' do |rsync|
+  # etc...
+end
+```
+
+This `syncer_id` will appear in the log messages when the Syncer starts and finishes:
+
+```text
+Syncer::RSync::Push (Syncer #1) Started...
+...etc...
+Syncer::RSync::Push (Syncer #1) Finished!
+```
+
+This is not particularly important for Syncers, and is currently only used for the log messages.
+It's more of an effort to maintain consistency, where all components that may be added multiple times to a single Backup
+Model can use this to uniquely identify themselves. For instance, with Storages this is required to keep Cycling data
+separate, and Databases use this to keep their backup dumps separate.
