@@ -1,10 +1,53 @@
 Release Notes
 =============
 
+3.2.0
+-----
+
+- Adds a `root` path option to [Archives](Archives) to allow creating tar archives
+  with paths relative to the specified `root`, as opposed to the root of the filesystem.
+- The [Logger](Logging) may be configured to ignore certain warnings if needed.
+- `backup perform` will now exit with a non-zero status code if any warnings or errors
+  occurred while performing any model/trigger. These exit codes are listed on the
+  [Performing Backups](Performing-Backups) page.
+- The Mail [Notifier](Notifiers) may now be configured to use a SSL/TLS connection,
+  as opposed to using STARTTLS.
+- The RSync [Syncers](Syncers) may now be used with an rsync daemon with both Push and
+  Pull operations. Supports direct TCP connection to a daemon, as well as using SSH
+  transport to a single-use daemon spawned on the remote.
+- The RSync [Storage](Storages) also supports these same rsync daemon options that have
+  been added to the RSync Syncers.
+
+#### Deprecations
+
+All deprecations are made in such a way that your currently configured backups will still function.
+However, the use of deprecated options will cause your backup jobs to complete "with Warnings" until
+your configuration files are updated. You can check your current configuration using the `--check`
+option with `backup perform`. See the [Performing Backups](Performing-Backups) page for details.
+
+- **Mail Notifier**
+
+  - The `enable_starttls_auto` setting has been replaced with a `encryption` setting.
+
+- **RSync Syncers**
+
+  - The `additional_options` setting has been changed to `additional_rsync_options`.
+  - The `username` setting has been changed to `ssh_user`.
+  - The `password` setting has been changed to `rsync_password`.
+  - The `ip` setting has been changed to `host`.
+
+- **RSync Storage**
+
+  - The `local` setting is no longer used. (just don't specify a `host`)
+  - The `username` setting has been changed to `ssh_user`.
+  - The `password` setting has been changed to `rsync_password`.
+  - The `ip` setting has been changed to `host`.
+
 3.1.3
 -----
 
-- Fix `backup dependencies --install` so gems may be installed when Bundler is loaded, as long as no bundled environment is active.
+- Fix `backup dependencies --install` so gems may be installed when Bundler is loaded,
+  as long as no bundled environment is active.
 
 3.1.2
 -----
