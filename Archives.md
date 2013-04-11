@@ -6,6 +6,8 @@ Archives are created using the `archive` command:
 ``` rb
 Backup::Model.new(:my_backup, 'My Backup') do
   archive :my_archive do |archive|
+    # Run the `tar` command using `sudo`
+    archive.use_sudo
     # add a file
     archive.add '/path/to/a/file.rb'
     # add a folder (including sub-folders)
