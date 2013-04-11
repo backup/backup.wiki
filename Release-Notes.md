@@ -18,6 +18,7 @@ option with `backup perform`. See the [Performing Backups](Performing-Backups) p
   This will be required for certain configurations. See the [Databases](Databases) page for details.
 - Adds an `oplog` option to the MongoDB [Database](Databases).
 - Riak [Database](Databases) backups may now be run as a user with `sudo` privileges.
+- Adds a `use_sudo` option to [Archives](Archives) to run the `tar` command using `sudo`.
 
 
 #### Deprecations
