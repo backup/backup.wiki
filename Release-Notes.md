@@ -1,6 +1,42 @@
 Release Notes
 =============
 
+#### Deprecations
+
+All deprecations are made in such a way that your currently configured backups will still function.
+However, the use of deprecated options will cause your backup jobs to complete "with Warnings" until
+your configuration files are updated. You can check your current configuration using the `--check`
+option with `backup perform`. See the [Performing Backups](Performing-Backups) page for details.
+
+
+3.3.0
+-----
+
+- All Database dumps are now stored within the final backup package directly under the `databases/` folder.  
+  **This changes the structure of your final backup package**. See the [Databases](Databases) page for details.
+- Adds a `database_id` to all Databases, used to uniquely identify their dump files within the final backup package.  
+  This will be required for certain configurations. See the [Databases](Databases) page for details.
+- Adds an `oplog` option to the MongoDB [Database](Databases).
+- Riak [Database](Databases) backups may now be run as a user with `sudo` privileges.
+
+
+#### Deprecations
+
+- **Riak Database**
+
+  - The `name` setting is no longer used.
+  - The `group` setting is no longer used.
+
+#### Warnings
+
+- **New `database_id` Requirement**
+
+  If you have more than one [Database](Databases) _of the same type_ (i.e. MySQL, PostgreSQL, etc) defined on
+  a single Backup _model_, setting a `database_id` for each instance will be required.
+  If this is not done, Backup will auto-generate one for you and log a warning.  
+  Using `backup perform --trigger any_trigger --check` will detect this.
+
+
 3.2.0
 -----
 
@@ -19,11 +55,6 @@ Release Notes
   been added to the RSync Syncers.
 
 #### Deprecations
-
-All deprecations are made in such a way that your currently configured backups will still function.
-However, the use of deprecated options will cause your backup jobs to complete "with Warnings" until
-your configuration files are updated. You can check your current configuration using the `--check`
-option with `backup perform`. See the [Performing Backups](Performing-Backups) page for details.
 
 - **Mail Notifier**
 
