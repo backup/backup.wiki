@@ -25,7 +25,7 @@ optionally encrypted by adding an [Encryptor](Encryptors) to the backup model. I
 multiple files by specifying the `split_into_chunks_of` option, along with the desired _chunk size_ specified in MB. If
 the final backup archive is to be encrypted and/or split into multiple files, this process is performed concurrently.
 The _tar_ output is first piped through the configured Encryptor, then the Encryptor's output is piped through
-the _split_ utility. If the final archive is encrypted, then the resuting file will be suffixed with the Encryptor's
+the _split_ utility. If the final archive is encrypted, then the resulting file will be suffixed with the Encryptor's
 suffix. For OpenSSL, this will be `.enc`. For GPG, this will be `.gpg`. If the final archive file (whether encrypted or
 not) is split into multiple files, then the resulting files will be suffixed with '-aa', '-ab', '-ac', and so forth.
 
@@ -77,3 +77,6 @@ and a warning will be issued that this has occurred.
 'triggers' you requested be performed. However, if the failure was due to a `Exception` that would not be considered a
 `StandardError`, then Backup will **exit** and no additional triggers (if specified) will be run.
 
+Also note that if you're performing multiple triggers and each of them fail (say, due to a network failure preventing
+the storage of the final backup package), then the final backup package for each trigger will remain in the
+`--tmp-path`. You should ensure that you have enough disk space to hold the final backup packages for all your triggers.
