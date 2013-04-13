@@ -94,7 +94,7 @@ Backup::Model.new(:my_backup, 'Description for my_backup') do
     mail.user_name            = "sender@email.com"
     mail.password             = "my_password"
     mail.authentication       = "plain"
-    mail.enable_starttls_auto = true
+    mail.encryption           = :starttls
   end
 
 end
@@ -144,15 +144,7 @@ you can continue to follow along with this example.
 Before attempting to run this backup model, check your configuration to ensure your new model will load correctly and
 that all required dependencies are available.
 
-    $ backup perform --trigger my_backup --check
-
-The `my_backup` refers to the `:my_backup` symbol in:
-
-``` rb
-Backup::Model.new(:my_backup, 'Description for my_backup') do
-```
-
-You may change this `trigger` to whatever you like.
+    $ backup check
 
 For this model, if the `mail` gem has not been installed, you should see the following:
 
@@ -178,6 +170,12 @@ Performing Your First Backup
 Now that you've setup your model, you can run this backup process by issuing the following command:
 
     $ backup perform --trigger my_backup
+
+The `my_backup` refers to the `:my_backup` symbol in:
+
+``` rb
+Backup::Model.new(:my_backup, 'Description for my_backup') do
+```
 
 When completed, you will find your backup in the `Storage` path you specified. There you will find a folder named after
 the `trigger` you provided. Within this folder, a timestamped folder will exist for each backup job performed. In these
