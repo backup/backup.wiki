@@ -19,6 +19,7 @@ option with `backup perform`. See the [Performing Backups](Performing-Backups) p
 - Adds an `oplog` option to the MongoDB [Database](Databases).
 - Riak [Database](Databases) backups may now be run as a user with `sudo` privileges.
 - Adds a `use_sudo` option to [Archives](Archives) to run the `tar` command using `sudo`.
+- Adds a `backup check` command to the [Command Line Utility](The-Command-Line-Utility).
 
 
 #### Deprecations
@@ -27,6 +28,13 @@ option with `backup perform`. See the [Performing Backups](Performing-Backups) p
 
   - The `name` setting is no longer used.
   - The `group` setting is no longer used.
+
+- **All Databases**
+
+All Databases had settings (which ended in `_utility`) that allowed you to configure the path to the system utilities
+each database used, such as `mysqldump` or `redis-cli`. If Backup can not find a utility in your `$PATH` using a `which`
+command, the path to the utility may be set using [Utilities](Utilities).
+
 
 #### Warnings
 
