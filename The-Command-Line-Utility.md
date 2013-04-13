@@ -15,6 +15,34 @@ Bring up details for a specific command using:
     $ backup help <command name>
 
 
+Check
+-----
+
+The `check` command is used to check your Backup configuration. This command will load your
+`config.rb` file, along with all of your _model_ files, and report any Errors or Warnings
+generated. This allows to you check your configuration files for syntax errors, ensure the
+proper versions of your dependencies are installed, and determine if you're using any
+deprecated configuration settings.
+
+If your `config.rb` file is not in the default location of `~/Backup/config.rb`, use the
+`--config-file` argument to specify it's location.
+
+    $ backup check --config-file /path/to/config.rb
+
+This check may also be performed by adding the `--check` option to your `backup perform` command,
+in which case the `trigger` specified will not be performed.
+
+    $ backup perform --trigger my_backup --check
+
+The result of this check will be output to the console only. Any [Logger](Logging) configuration
+will be ignored. If the check is successful, this command will exit with status code `0`. If there
+are any errors/warnings, it will exit with status code `1`.
+
+Note that there are certain actions performed during the backup process may generate errors and/or
+warnings this check can not detect. While this will catch most problems, you should of course
+use `perform` to confirm your backup jobs will succeed.
+
+
 Perform
 -------
 
