@@ -29,9 +29,6 @@ Backup::Model.new(:my_backup, 'My Backup') do
     db.skip_tables        = ["skip", "these", "tables"]
     db.only_tables        = ["only", "these" "tables"]
     db.additional_options = ["--quick", "--single-transaction"]
-    # Optional: Use to set the location of this utility
-    #   if it cannot be found by name in your $PATH
-    # db.mysqldump_utility = "/opt/local/bin/mysqldump"
   end
 end
 ```
@@ -58,9 +55,6 @@ Backup::Model.new(:my_backup, 'My Backup') do
     db.skip_tables        = ['skip', 'these', 'tables']
     db.only_tables        = ['only', 'these' 'tables']
     db.additional_options = []
-    # Optional: Use to set the location of this utility
-    #   if it cannot be found by name in your $PATH
-    # db.pg_dump_utility = '/opt/local/bin/pg_dump'
   end
 end
 ```
@@ -88,10 +82,6 @@ Backup::Model.new(:my_backup, 'My Backup') do
     db.additional_options = []
     db.lock               = false
     db.oplog              = false
-    # Optional: Use to set the location of these utilities
-    #   if they cannot be found by their name in your $PATH
-    # db.mongodump_utility = '/opt/local/bin/mongodump'
-    # db.mongo_utility     = '/opt/local/bin/mongo'
   end
 end
 ```
@@ -142,9 +132,6 @@ Backup::Model.new(:my_backup, 'My Backup') do
     db.socket             = '/tmp/redis.sock'
     db.additional_options = []
     db.invoke_save        = true
-    # Optional: Use to set the location of this utility
-    #   if it cannot be found by name in your $PATH
-    # db.redis_cli_utility = '/opt/local/bin/redis-cli'
   end
 end
 ```
@@ -180,10 +167,6 @@ Backup::Model.new(:my_backup, 'My Backup') do
     # The user for the Riak instance.
     # default: 'riak'
     db.user = 'riak  
-    ##
-    # Use to set the location of this utility
-    # if it cannot be found by name in your $PATH
-    # db.riak_admin_utility = '/opt/local/bin/riak-admin'
   end
 end
 ```
