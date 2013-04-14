@@ -27,8 +27,7 @@ See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
 - **Riak Database**
 
-  - The `name` setting is no longer used.
-  - The `group` setting is no longer used.
+  - The `name` and `group` settings are no longer used.
 
 - **All Databases**
 
