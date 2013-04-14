@@ -117,16 +117,15 @@ using for example a Cron task.
 **Chunked Uploader**
 
 The Dropbox Storage uses Dropbox's [/chunked_upload](https://www.dropbox.com/developers/core/api#chunked-upload) API.
-By default, this will upload the final backup package file(s) in chunks of 4MB. If an error occurs while uploading a
+By default, this will upload the final backup package file(s) in chunks of 4 MiB. If an error occurs while uploading a
 chunk, Backup will retry the failed chunk 10 times, pausing 30 seconds between retries. If you wish to customize these
 values, you can do so as follows:
 
 ```rb
 store_with Dropbox do |db|
-  # in bytes
-  db.chunk_size = 1024**2 * 4 # 4MB
-  db.chunk_retries = 10
-  db.retry_waitsec = 30
+  db.chunk_size     = 4 # MiB
+  db.chunk_retries  = 10
+  db.retry_waitsec  = 30
 end
 ```
 
