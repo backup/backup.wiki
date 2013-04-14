@@ -5,8 +5,8 @@ Release Notes
 
 All deprecations are made in such a way that your currently configured backups will still function.
 However, the use of deprecated options will cause your backup jobs to complete "with Warnings" until
-your configuration files are updated. You can check your current configuration using the `--check`
-option with `backup perform`. See the [Performing Backups](Performing-Backups) page for details.
+your configuration files are updated. You can check your current configuration using `backup check`.
+See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
 
 3.3.0
@@ -20,6 +20,7 @@ option with `backup perform`. See the [Performing Backups](Performing-Backups) p
 - Riak [Database](Databases) backups may now be run as a user with `sudo` privileges.
 - Adds a `use_sudo` option to [Archives](Archives) to run the `tar` command using `sudo`.
 - Adds a `backup check` command to the [Command Line Utility](The-Command-Line-Utility).
+- The Dropbox [Storage](Storages) now uses Dropbox's [Chunked_Uploader](https://www.dropbox.com/developers/core/api#chunked-upload).
 
 
 #### Deprecations
@@ -43,7 +44,7 @@ command, the path to the utility may be set using [Utilities](Utilities).
   If you have more than one [Database](Databases) _of the same type_ (i.e. MySQL, PostgreSQL, etc) defined on
   a single Backup _model_, setting a `database_id` for each instance will be required.
   If this is not done, Backup will auto-generate one for you and log a warning.  
-  Using `backup perform --trigger any_trigger --check` will detect this.
+  Using `backup check` will detect this.
 
 
 3.2.0
