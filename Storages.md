@@ -92,7 +92,6 @@ store_with Dropbox do |db|
   # db.access_type = :dropbox
   db.path       = '/path/to/my/backups'
   db.keep       = 25
-  # db.timeout    = 300
 end
 ```
 
@@ -114,7 +113,31 @@ browser. Once you've authorized your machine, Backup will write out the session 
 will use the cache file and won't prompt you to manually authorize, meaning you can run it in the background as normal
 using for example a Cron task.  
 
-A chunk size (see [Splitter wiki page](https://github.com/meskyanichi/backup/wiki/Splitter)) of 250mb seems to be too large for Dropbox - 100mb works.
+
+**Chunked Uploader**
+
+The Dropbox Storage uses Dropbox's [/chunked_upload](https://www.dropbox.com/developers/core/api#chunked-upload) API.
+By default, this will upload the final backup package file(s) in chunks of 4MB. If an error occurs while uploading a
+chunk, Backup will retry the failed chunk 10 times, pausing 30 seconds between retries. If you wish to customize these
+values, you can do so as follows:
+
+```rb
+store_with Dropbox do |db|
+  # in bytes
+  db.chunk_size = 1024**2 * 4 # 4MB
+  db.chunk_retries = 10
+  db.retry_waitsec = 30
+end
+```
+
+**Note:** This has nothing to do with Backup's [Splitter](Splitter). If you have a Splitter defined on your _model_
+using `split_into_chunks_of`, your final backup package will still be split into multiple files, and each of those files
+will be uploaded to Dropbox.
+
+Also note that in Backup versions prior to `3.3.0`, the [Splitter](Splitter) was required to upload files to Dropbox
+that were larger than 150MB. This is no longer the case. You may still use the Splitter, and you may now split your
+final backup package into chunks larger than 150MB.
+
 
 Remote Server (FTP)
 -------------------
