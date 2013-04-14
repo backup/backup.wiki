@@ -31,9 +31,9 @@ See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
 - **All Databases**
 
-All Databases had settings (which ended in `_utility`) that allowed you to configure the path to the system utilities
-each database used, such as `mysqldump` or `redis-cli`. If Backup can not find a utility in your `$PATH` using a `which`
-command, the path to the utility may be set using [Utilities](Utilities).
+  All Databases had settings (which ended in `_utility`) that allowed you to configure the path to the system utilities
+  each database used, such as `mysqldump` or `redis-cli`. If Backup can not find a utility in your `$PATH` using a `which`
+  command, the path to the utility may be set using [Utilities](Utilities).
 
 
 #### Warnings
