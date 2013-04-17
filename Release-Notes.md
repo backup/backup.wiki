@@ -11,7 +11,7 @@ See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 3.3.1
 -----
 
-- Bug fix the Dropbox [Storage](Storages) when running ruby-1.8.7
+- Bug fix for the Dropbox [Storage](Storages) when running ruby-1.8.7
 
 3.3.0
 -----
