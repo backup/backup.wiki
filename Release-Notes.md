@@ -8,6 +8,10 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.3.1
+-----
+
+- Bug fix the Dropbox [Storage](Storages) when running ruby-1.8.7
 
 3.3.0
 -----
