@@ -98,8 +98,8 @@ See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
 - Add the `excon` gem as a managed dependency.
 
-The `fog` gem requires this, but places no constraints on newer versions,
-which leads to incompatibilities.
+  The `fog` gem requires this, but places no constraints on newer versions,
+  which leads to incompatibilities.
 
 3.1.1
 -----
