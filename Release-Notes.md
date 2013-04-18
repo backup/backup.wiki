@@ -8,6 +8,11 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.3.2
+-----
+
+- Update Dropbox [Storage](Storages) to retry chunk upload on `Timeout::Error` under ruby-1.8.7.
+
 3.3.1
 -----
 
