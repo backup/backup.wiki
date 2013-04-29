@@ -10,16 +10,6 @@ Storages
 - Remote Server (Protocols: FTP, SFTP, SCP, RSync)
 - Local Storage
 
-Examples
---------
-
-The following examples should be placed in your Backup configuration file.
-
-``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
-  # examples go here...
-end
-```
 
 Amazon Simple Storage Service (S3)
 ----------------------------------
@@ -35,20 +25,62 @@ store_with S3 do |s3|
 end
 ```
 
-**Available regions:**
-
-* `ap-northeast-1`
-* `ap-southeast-1`
-* `eu-west-1`
-* `us-east-1`
-* `us-west-1`
-
 You will need an Amazon AWS (S3) account. You can get one [here](http://aws.amazon.com/s3/).
+
+**[AWS Regions](http://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)**
+
+* `us-east-1` - US Standard (_Default_)
+* `us-west-2` - US West (Oregon)
+* `us-west-1` - US West (Northern California)
+* `eu-west-1` - EU (Ireland)
+* `ap-southeast-1` - Asia Pacific (Singapore)
+* `ap-southeast-2` - Asia Pacific (Sydney)
+* `ap-northeast-1` - Asia Pacific (Tokyo)
+* `sa-east-1` - South America (Sao Paulo)
+
+**Multipart Uploading**
+
+Amazon's [Multipart Uploading](http://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html) will be used to upload
+each of your final package files which are larger than the default `chunk_size` of 5 MiB.
+Each package file less than or equal to the `chunk_size` will be uploaded using a single request.
+This may be changed using:
+
+```rb
+store_with S3 do |s3|
+  # Minimum allowed setting is 5.
+  s3.chunk_size = 10 # MiB
+end
+```
+
+**Error Handling**
+
+Each request involved in transmitting your package files will be retried if an error occurs. By default, each failed
+request will be retried 10 times, pausing 30 seconds before each retry. These defaults may be changed using:
+
+```rb
+store_with S3 do |s3|
+  s3.max_retries = 10
+  s3.retry_waitsec = 30
+end
+```
+
+If the request being retried was a failed request to upload a `chunk_size` portion of the file being uploaded,
+only that `chunk_size` portion will be re-transmitted. For files less than `chunk_size` in size, the whole file upload
+will be attempted again. For this reason, it's best not to set `chunk_size` too high.
+
+When an error occurs that causes Backup to retry the request, the error will be logged. Note that these messages
+will be logged as _informational_ messages, so they will not generate warnings.
+
+**Data Integrity**
+
+All data is uploaded along with a MD5 checksum which AWS uses to verify the data received. If the data uploaded fails
+this integrity check, the error will be handled as stated above and the data will be retransmitted.
+
 
 Rackspace Cloud Files (Mosso)
 -----------------------------
 
-``` rb
+```rb
 store_with CloudFiles do |cf|
   cf.api_key   = 'my_api_key'
   cf.username  = 'my_username'
