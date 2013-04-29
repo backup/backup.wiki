@@ -8,6 +8,15 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.4.0
+-----
+
+- The [S3 Storage](Storages) now uses Amazon's [Multipart Upload](http://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html)
+  for files larger than 5 MiB. All failed requests will be retried 10 times, pausing 30 seconds before each attempt.
+  These default values may be adjusted if desired.
+- The [S3 Storage](Storages) now includes a MD5 checksum which AWS uses to verify the integrity of the uploaded data.
+- The [Dropbox Storage](Storages) will now retry failed requests to _complete_ the chunked upload.
+
 3.3.2
 -----
 
@@ -30,6 +39,7 @@ See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 - Adds a `use_sudo` option to [Archives](Archives) to run the `tar` command using `sudo`.
 - Adds a `backup check` command to the [Command Line Utility](The-Command-Line-Utility).
 - The Dropbox [Storage](Storages) now uses Dropbox's [Chunked_Uploader](https://www.dropbox.com/developers/core/api#chunked-upload).
+  All failed chunks will be retried 10 times, pausing 30 seconds before each attempt. These default values may be adjusted if desired.
 
 
 #### Deprecations
