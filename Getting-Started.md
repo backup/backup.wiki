@@ -160,8 +160,7 @@ Once you've installed the `mail` gem, the check should report:
 
     [info] Configuration Check Succeeded.
 
-More information about the `--check` option can be found on the
-[Performing Backups](Performing-Backups#Checking-for-Configuration-Errors) page.
+More information about the `check` command can be found on [The Command Line Utility](The-Command-Line-Utility) page.
 
 
 Performing Your First Backup
