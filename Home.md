@@ -5,12 +5,13 @@ Backup Documentation
 --------------------
 
 - Introduction
+  - [Installation][]
+  - [Release Notes][]
   - [Getting Started][]
   - [The Command Line Utility][]
   - [Performing Backups][]
   - [Automatic Backups][]
   - [Technical Overview][]
-  - [Release Notes][]
 - Configuration
   - [Generator][]
   - [Logging][]
@@ -29,8 +30,6 @@ Backup Documentation
   - [Syncers][]
 - Process Notifications
   - [Notifiers][]
-- Frequently Asked Questions
-  - [Troubleshooting][]
 
 Please see [Editing the Wiki][] before making any changes.
 
@@ -44,6 +43,7 @@ In The Wild...
 - http://outofti.me/post/4159686269/backup-with-pgbackups
 - http://h2ik.co/2011/03/backing-up-with-ruby/
 
+[Installation]:             https://github.com/meskyanichi/backup/wiki/Installation
 [Getting Started]:          https://github.com/meskyanichi/backup/wiki/Getting-Started
 [The Command Line Utility]: https://github.com/meskyanichi/backup/wiki/The-Command-Line-Utility
 [Performing Backups]:       https://github.com/meskyanichi/backup/wiki/Performing-Backups
@@ -62,5 +62,4 @@ In The Wild...
 [Cycling]:                  https://github.com/meskyanichi/backup/wiki/Cycling
 [Syncers]:                  https://github.com/meskyanichi/backup/wiki/Syncers
 [Notifiers]:                https://github.com/meskyanichi/backup/wiki/Notifiers
-[Troubleshooting]:          https://github.com/meskyanichi/backup/wiki/Troubleshooting
 [Editing the Wiki]:         https://github.com/meskyanichi/backup/wiki/Editing-The-Wiki
