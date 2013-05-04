@@ -8,6 +8,15 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.5.0
+-----
+
+- Installing or updating Backup with `gem install backup` will now install all required gem dependencies.
+  The `backup dependencies` command has been removed.
+- Using `gem cleanup` will no longer silently remove Backup's gem dependencies.
+- Each release of Backup now specifies exact versions of each of it's gem dependencies.
+  Installing an updated version of a gem Backup uses will no longer affect Backup.
+
 3.4.0
 -----
 
