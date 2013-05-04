@@ -75,16 +75,7 @@ $ crontab -l
 This simply provides for a more readable crontab. And, if you're managing multiple backup jobs, you can use
 the `-f` option and keep all your Whenever files in one place, each named after the backup it schedules.
 
-Also, if you've got Backup setup using [Bundler][3] somewhere like `~/backups`, you may need something like:
-
-``` rb
-every 1.day, :at => '4:30 am' do
-  command "cd /home/user/backups; bundle exec backup perform -t my_backup"
-end
-```
-
 Check out the Whenever gem's [README][1] and [Wiki][2] for more information.
 
 [1]: https://github.com/javan/whenever
 [2]: https://github.com/javan/whenever/wiki
-[3]: http://gembundler.com
