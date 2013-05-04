@@ -214,7 +214,7 @@ Backup::Model.new(:my_backup, 'Description for my_backup') do
     mail.user_name            = "sender@email.com"
     mail.password             = "my_password"
     mail.authentication       = "plain"
-    mail.enable_starttls_auto = true
+    mail.encryption           = :starttls
   end
 
 end
