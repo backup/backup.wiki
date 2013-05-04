@@ -1,16 +1,9 @@
 Getting Started with Backup
 ===========================
 
-To get started with Backup, install the gem:
+The following is a simple walk-through to familiarize you with how Backup works.
 
-    $ gem install backup
-
-This will install the latest version of Backup, along with other required gems.
-
-Backup has many other gem [dependencies](https://github.com/meskyanichi/backup/blob/master/lib/backup/dependency.rb)
-that _may_ be required depending on the components you use. Backup will check for other dependencies that are required
-to perform your backup and guide you through the installation process.
-
+If you have not yet installed Backup, see the [Installation](Installation) page.
 
 Generating Your First Backup Model
 ----------------------------------
@@ -124,39 +117,14 @@ In order to perform this sample backup job, you'll need to update the generated 
 - Update the `Storage` section and set the path to a folder to store the backup. This path will be created if it
 doesn't exist.
 
-- Update the `Notifier` with proper credentials.
+- Update the `Notifier` with proper credentials. If you do not wish to setup the `Notifier` credentials at this time,
+  you can omit it.
 
-If you do not wish to setup the `Notifier` credentials at this time, you can change the `delivery_method` to `:test` so
-you can continue to follow along with this example.
-
-```rb
-  notify_by Mail do |mail|
-    mail.on_success           = true
-    mail.on_warning           = true
-    mail.on_failure           = true
-
-    mail.delivery_method      = :test
-    mail.from                 = "sender@email.com"
-    mail.to                   = "receiver@email.com"
-  end
-```
-
-Before attempting to run this backup model, check your configuration to ensure your new model will load correctly and
-that all required dependencies are available.
+Once you've setup your configuration, check your work with:
 
     $ backup check
 
-For this model, if the `mail` gem has not been installed, you should see the following:
-
-    [error] CLIError: Dependency::LoadError: Dependency missing
-    [error]   Dependency required for:
-    [error]   Sending Emails (Mail Notifier)
-    [error]   To install the gem, issue the following command:
-    [error]   > backup dependencies --install mail
-    [error]   Please try again after installing the missing dependency.
-    [error] Configuration Check Failed.
-
-Once you've installed the `mail` gem, the check should report:
+If there are no syntax errors, the check should report:
 
     [info] Configuration Check Succeeded.
 
@@ -166,7 +134,7 @@ More information about the `check` command can be found on [The Command Line Uti
 Performing Your First Backup
 ----------------------------
 
-Now that you've setup your model, you can run this backup process by issuing the following command:
+Now that you've setup your model, you can run this backup by issuing the following command:
 
     $ backup perform --trigger my_backup
 
@@ -179,7 +147,7 @@ Backup::Model.new(:my_backup, 'Description for my_backup') do
 When completed, you will find your backup in the `Storage` path you specified. There you will find a folder named after
 the `trigger` you provided. Within this folder, a timestamped folder will exist for each backup job performed. In these
 folders, a `tar` file will exist named `<trigger>.tar`. This `tar` file is a _package_ that will contain all the
-[Archives](Archives) and [Databases](Databases) you configured for that model (trigger).
+[Archives](Archives) and [Databases](Databases) configured for the model (trigger).
 
 
 This has been a very simple walk-through, but you should now have a general idea of how to setup, configure and perform
