@@ -20,17 +20,17 @@ Check
 
 The `check` command is used to check your Backup configuration. This command will load your
 `config.rb` file, along with all of your _model_ files, and report any Errors or Warnings
-generated. This allows to you check your configuration files for syntax errors, ensure the
-proper versions of your dependencies are installed, and determine if you're using any
-deprecated configuration settings.
+generated. This allows to you check your configuration files for syntax errors, as well as
+detecting other errors or warning such as the use of deprecated configuration settings.
+It is recommended that you run `backup check` whenever you update `backup`.
 
 If your `config.rb` file is not in the default location of `~/Backup/config.rb`, use the
 `--config-file` argument to specify it's location.
 
     $ backup check --config-file /path/to/config.rb
 
-This check may also be performed by adding the `--check` option to your `backup perform` command,
-in which case the `trigger` specified will not be performed.
+As a convenience, this check may also be performed by adding the `--check` option to your
+`backup perform` command, in which case the `trigger` specified will not be performed.
 
     $ backup perform --trigger my_backup --check
 
@@ -68,27 +68,6 @@ To asynchronously perform multiple backup models, provide multiple triggers, eac
 Each trigger will be run in the order specified, one after the other.
 
 See [Performing Backups](Performing-Backups) for more information.
-
-
-Dependencies
-------------
-
-The `dependencies` command allows you to list, install and verify Backup's gem dependencies.
-The dependencies you will need will depend on the components you use when defining your backup models.
-
-To see a list of available dependencies, use:
-
-    $ backup dependencies --list
-
-To install a gem dependency, use:
-
-    $ backup dependencies --install <gem name>
-
-This will install **the correct version** of the gem, as specified in `backup dependencies --list`.
-
-To verify that a specific gem dependency is satisfied, use:
-
-    $ backup dependencies --installed <gem name>
 
 
 Generate
