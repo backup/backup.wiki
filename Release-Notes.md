@@ -16,6 +16,7 @@ See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 - Using `gem cleanup` will no longer silently remove Backup's gem dependencies.
 - Each release of Backup now specifies exact versions of each of it's gem dependencies.
   Installing an updated version of a gem Backup uses will no longer affect Backup.
+- Adds an option to the PostgreSQL [Database](Databases) to dump all databases.
 
 3.4.0
 -----
