@@ -25,10 +25,8 @@ This will install Backup, along with all of it's required dependencies.
 **Using Bundler**
 
 Do not add `gem backup` to another application's Gemfile. Backup is not a _gem library_ and should not be treated as a
-_dependency_ of another application.
-
-Bundler _can_ be used to manage an installation of Backup, but the reasons for why you might want to do this is beyond
-the scope of this document.
+_dependency_ of another application. Bundler _can_ be used to manage an installation of Backup, but the reasons for why
+you might want to do this is beyond the scope of this document.
 
 
 Updating Backup
