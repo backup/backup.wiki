@@ -16,10 +16,10 @@ See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 - Using `gem cleanup` will no longer silently remove Backup's gem dependencies.
 - Each release of Backup now specifies exact versions of each of it's gem dependencies.
   Installing an updated version of a gem Backup uses will no longer affect Backup.
-- Adds an option to the PostgreSQL [Database](Databases) to dump all databases.
-- The S3 [Storage](Storages) may now be configured to use
+- Adds an option to the [PostgreSQL Database](Databases) to dump all databases.
+- The [S3 Storage](Storages) may now be configured to use
   [Server-Side Encryption](http://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html).
-- The S3 [Storage](Storages) may now be configured to use
+- The [S3 Storage](Storages) may now be configured to use
   [Reduced Redundancy Storage](http://docs.aws.amazon.com/AmazonS3/latest/dev/Introduction.html#RRS).
 
 3.4.0
