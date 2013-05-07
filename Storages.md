@@ -76,6 +76,25 @@ will be logged as _informational_ messages, so they will not generate warnings.
 All data is uploaded along with a MD5 checksum which AWS uses to verify the data received. If the data uploaded fails
 this integrity check, the error will be handled as stated above and the data will be retransmitted.
 
+**Server-Side Encryption**
+
+You may configure your AWS S3 stored files to use [Server-Side Encryption](http://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html) by adding the following:
+
+```rb
+store_with S3 do |s3|
+  s3.encryption = :aes256
+end
+```
+
+**Reduced Redundancy Storage**
+
+You may configure your AWS S3 stored files to use [Reduced Redundancy Storage](http://docs.aws.amazon.com/AmazonS3/latest/dev/Introduction.html#RRS) by adding the following:
+
+```rb
+store_with S3 do |s3|
+  s3.storage_class = :reduced_redundancy
+end
+```
 
 Rackspace Cloud Files (Mosso)
 -----------------------------
