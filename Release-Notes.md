@@ -8,6 +8,11 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.5.1
+-----
+
+- Bug fix for the [Mail Notifier](Notifiers) when using the `:exim` delivery method.
+
 3.5.0
 -----
 
