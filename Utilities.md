@@ -32,6 +32,7 @@ Backup::Utilities.configure do
   mongodump   '/path/to/mongodump'
   mysqldump   '/path/to/mysqldump'
   pg_dump     '/path/to/pg_dump'
+  pg_dumpall  '/path/to/pg_dumpall'
   redis_cli   '/path/to/redis-cli'
   riak_admin  '/path/to/riak-admin'
 
@@ -42,6 +43,10 @@ Backup::Utilities.configure do
   # Syncer and Storage
   rsync   '/path/to/rsync'
   ssh     '/path/to/ssh'
+
+  # Notifiers
+  sendmail  '/path/to/sendmail'
+  exim      '/path/to/exim'
 end
 ```
 
