@@ -11,6 +11,7 @@ Backup Documentation
   - [The Command Line Utility][]
   - [Performing Backups][]
   - [Automatic Backups][]
+  - [Before/After Hooks][]
   - [Technical Overview][]
 - Configuration
   - [Generator][]
@@ -48,6 +49,7 @@ In The Wild...
 [The Command Line Utility]: https://github.com/meskyanichi/backup/wiki/The-Command-Line-Utility
 [Performing Backups]:       https://github.com/meskyanichi/backup/wiki/Performing-Backups
 [Automatic Backups]:        https://github.com/meskyanichi/backup/wiki/Automatic-Backups
+[Before/After Hooks]:       https://github.com/meskyanichi/backup/wiki/Hooks
 [Technical Overview]:       https://github.com/meskyanichi/backup/wiki/Technical-Overview
 [Release Notes]:            https://github.com/meskyanichi/backup/wiki/Release-Notes
 [Generator]:                https://github.com/meskyanichi/backup/wiki/Generator
