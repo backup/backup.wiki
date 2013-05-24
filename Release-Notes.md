@@ -8,6 +8,28 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.6.0
+-----
+
+- All [Notifiers](Notifiers) will now retry sending notifications if they fail. By default, they will be retried 10
+  times, pausing 30 seconds between retries. These defaults may be adjusted using the `max_retries` and
+  `retry_waitsec` options for each Notifier. All retries and failures will be logged.
+- [Notifier](Notifiers) failures will no longer cause the backup to fail or affect the exit status of `backup perform`.
+- The [Mail Notifier](Notifiers) may now be configured to send an attached log file with `on_success` notifications,
+  or not attach the log for `on_warning` and `on_failure` notifications, using a new `send_log_on` option.
+- Before/After Hooks have been added to `Backup::Model`. See the [Hooks](Hooks) page for details on this new feature.
+
+
+#### Deprecations
+
+- **Mail Notifier**
+
+  - The `sendmail` and `exim` settings used to specify the path to these utilities have been deprecated.
+    Previously if these were not set, the default locations specified by the `mail` gem were used. This is no longer the
+    case. Backup will now find these utilities using a `which` call and always set their path. If you still need to
+    specify the path, see the [Utilities](Utilities) page.
+
+
 3.5.1
 -----
 
