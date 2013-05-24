@@ -64,8 +64,17 @@ To ignore warnings and only receive an email if the backup process fails, use:
   mail.on_failure           = true
 ```
 
-`on_warning` and `on_failure` notifications, the email sent will have a copy of the backup log attached, which will show
-all messages/warnings/errors logged during the backup process. The backup log is not attached to `on_success` emails.
+**Attached Log File**
+
+By default, `on_warning` and `on_failure` notifications will have a copy of Backup's log file attached. If you wish to
+have the log file attached to `on_success` notifications, or not attached to others, you can configure this using
+`send_log_on`.
+
+```rb
+  mail.send_log_on = [:warning, :failure] # default setting
+  mail.send_log_on = [:success, :warning, :failure] # attach to all notifications
+  mail.send_log_on = [] # attach to none
+```
 
 **SMTP Connection Security**
 
@@ -93,7 +102,6 @@ notify_by Mail do |mail|
   mail.to                   = 'receiver@email.com'
 
   # optional settings:
-  mail.sendmail             # the full path to the `sendmail` program
   mail.sendmail_args        # string of arguments to to pass to `sendmail`
 end
 ```
@@ -114,7 +122,6 @@ notify_by Mail do |mail|
   mail.to                   = 'receiver@email.com'
 
   # optional settings:
-  mail.exim                 # the full path to the `exim` program
   mail.exim_args            # string of arguments to to pass to `exim`
 end
 ```
@@ -310,27 +317,27 @@ end
 Notifier Failures
 =================
 
-Notifiers are processed _after_ all other procedures in the backup process, and are called in the order they are defined
-in your backup model. If a Notifier fails, this will cause Backup to consider the job as having failed - even if all
-other procedures succeeded.
+By default, all notifiers are configured to retry failed attempts 10 times, pausing 30 seconds between each retry.
+These defaults may be adjusted using `max_retries` and `retry_waitsec`.
 
-In this case, if multiple Notifiers are configured to send `on_success` or `on_warning` notifications, those configured
-_after_ the failed Notifier will not be called. However, when the backup job fails, **all** Notifiers configured to send
-`on_failure` notifications are called. If any Notifier fails while attempting to send a `on_failure` notification, the
-error that caused the failure will be logged and the next Notifier will be called.
+```rb
+notify_by Mail do |mail|
+  mail.max_retries = 5
+  mail.retry_waitsec = 60
+end
+# OR...
+Backup::Notifier::Mail.defaults do |mail|
+  mail.max_retries = 5
+  mail.retry_waitsec = 60
+end
+```
 
-What does this mean?
---------------------
+All retry attempts will be logged. If a notifier exceeds `max_retries`, the failure will be logged.
+Notifier failures will not cause your backup job to fail, or change the exit status of `backup perform`.
 
-Say you have two Notifiers configured to send `on_success` and `on_failure` notifications. All backup procedures
-complete successfully, but the second Notifier fails. The first notifier will send a `on_success` notification, then it
-will send an `on_failure` notification. The second notifier in this case will actually be attempted _twice_. So, if the
-second notifier succeeds on the second attempt, you'll get a `on_failure` notification from it as well.
-
-Say you only have one Notifier configured, and only setup to send `on_failure` notifications. If your backup job fails
-**and** that Notifier fails, you will never receive any notifications. This _could happen_ if your backup job fails due
-to a network failure. It's a good idea to have at least one Notifier configured to send `on_success` notifications.
-
+It's recommended that you setup at least one notifier to send `on_success` notifications.
+If you only setup `on_failure` notifications, your backup and notifier could fail due to some network issue and you
+would never know it.
 
 [Mail]: http://rubydoc.info/gems/mail/frames
 [Mail::SMTP]: http://rubydoc.info/gems/mail/Mail/SMTP
