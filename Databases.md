@@ -168,7 +168,7 @@ Backup::Model.new(:my_backup, 'My Backup') do
     ##
     # The user for the Riak instance.
     # default: 'riak'
-    db.user = 'riak  
+    db.user = 'riak'
   end
 end
 ```
