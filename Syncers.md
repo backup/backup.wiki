@@ -67,7 +67,6 @@ Note that `:ssh` and `:ssh_daemon` modes transfer data over an encrypted connect
 
 
 ### RSync::Push / RSync::Pull Configuration
--------------------------------------------
 
 The configuration of `RSync::Push` and `RSync::Pull` are identical. Only the direction of the transfer differs. The
 following shows all the configuration options, along with an explanation of use based on the `mode` of operation.
@@ -159,7 +158,6 @@ end
 ```
 
 ### RSync::Local Configuration
-------------------------------
 
 ```rb
 sync_with RSync::Local do |rsync|
@@ -184,6 +182,52 @@ Note that while `rsync` supports the use of trailing `/` on source directories t
 Trailing `/` will be ignored, and any directory added to `rsync.directories` will be created at the `rsync.path` destination.
 
 
+Cloud Syncers
+=============
+
+**Supported Cloud Services**
+
+* Amazon S3
+* Rackspace Cloud Files
+
+Unlike the `RSync` Syncer, which has the ability to transfer only parts of individual files, `Cloud` Syncers check the
+MD5 checksum of the local file, then transfers the entire file if the checksum on the remote does not match.
+
+**Mirroring**
+
+When a Cloud Syncer's `mirror` option is set to `true`, Backup will remove all files from the remote that do not exist
+locally. File removal is performed after all updated files have been transferred, and performed using _bulk delete_ requests
+to minimize the number of requests made to the remote.
+
+**Concurrency**
+
+Cloud Syncers may perform several concurrent file transfers by setting the Syncer's `thread_count`. This allows for
+greater performance, especially when transferring many small files where more time is spent negotiating with the server
+than actually transferring data.
+
+**Error Handling**
+
+Each file transfer will be retried if an error occurs. By default, each failed transfer will be retried 10 times,
+pausing 30 seconds before each retry. These defaults may be changed using:
+
+```rb
+syncer.max_retries = 10
+syncer.retry_waitsec = 30
+```
+
+When an error occurs that causes Backup to retry the request, the error will be logged. Note that these messages
+will be logged as _informational_ messages, so they will not generate warnings. If `max_retries` is exceeded, then an
+error will be raised and the Syncer will fail.
+
+If `mirror` is enabled, the file deletion requests will be retried as well. However, if `max_retries` is exceeded for
+this operation, it will be logged as a warning.
+
+**Data Integrity**
+
+All files are uploaded along with a MD5 checksum the server uses to verify the data received. If the integrity check
+fails, the error will be handled as stated above and the file will be retransmitted.
+
+
 Amazon S3
 ---------
 
@@ -195,8 +239,7 @@ sync_with Cloud::S3 do |s3|
   s3.region            = "us-east-1"
   s3.path              = "/backups"
   s3.mirror            = true
-  s3.concurrency_type  = :threads
-  s3.concurrency_level = 50
+  s3.thread_count      = 10
 
   s3.directories do |directory|
     directory.add "/path/to/directory/to/sync"
@@ -205,44 +248,46 @@ sync_with Cloud::S3 do |s3|
 end
 ```
 
-**Additional Notes**
+**[AWS Regions](http://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)**
 
-AS OF BACKUP 3.0.22 WE NO LONGER USE `s3sync` NOR `aproxacs-s3sync` CLI UTILITY GEMS.
-BACKUP NOW HAS IT'S OWN HAND-ROLLED, HIGH PERFORMANCE AND MORE STABLE SYNCING SOLUTION WHICH USES THE `fog` AND `parallel` GEMS.
-THESE GEMS ARE BUNDLED IN BACKUP'S DEPENDENCY MANAGER SO IT "JUST WORKS".
+* `us-east-1` - US Standard (_Default_)
+* `us-west-2` - US West (Oregon)
+* `us-west-1` - US West (Northern California)
+* `eu-west-1` - EU (Ireland)
+* `ap-southeast-1` - Asia Pacific (Singapore)
+* `ap-southeast-2` - Asia Pacific (Sydney)
+* `ap-northeast-1` - Asia Pacific (Tokyo)
+* `sa-east-1` - South America (Sao Paulo)
 
-**Available regions:**
+**File Size Limit**
 
-- `ap-northeast-1`
-- `ap-southeast-1`
-- `eu-west-1`
-- `us-east-1`
-- `us-west-1`
+The maximum file size that can be transferred is 5 GiB. If a file is encountered that exceeds this limit, it will be
+skipped and a warning will be logged.
 
-**NOTE** Unlike RSync, which has the ability to transfer only parts of individual files, Amazon S3 does not support this
-and will have to transfer a whole file in order to update it. However, Amazon S3 does provide "checksums". This allows Backup to check
-if a file you synced up to Amazon S3 has or has not been updated locally since then. In the case that it has not changed, Backup will
-not re-upload it (and thus, save you bandwidth/system resources).
+Unlike the S3 [Storage](Storages), Multipart Uploading is not used. Keep in mind that if a failure occurs and a retry is
+attempted, the entire file is re-transmitted.
 
-When enabling mirroring (`s3.mirror = true`) Backup will keep an exact one-on-one mirror from your filesystem on Amazon S3. This means
-that if you add a file to one of the mirrored directories on your filesystem, it will sync it to Amazon S3. If you remove a file from
-one of these directories, it will also remove it from Amazon S3.
+**Server-Side Encryption**
 
-The `directory.add` method allows you to add any directories you want to sync from your filesystem to your Amazon S3 account.
+You may configure your AWS S3 stored files to use [Server-Side Encryption][] by adding the following:
 
-You can use the `concurrency_type` and `concurrency_level` to increase concurrency on file transfers. The recommended `concurrency_type` is `:threads`.
-Threads do not require additional memory to spin up, and for operations such as file transfers, they are absolutely excellent in parallel performance, so it is highly encouraged to
-use them. Processes on the other hand are discouraged, they consume a lot of ram and are likely to cause problems if your machine doesn't have a lot of memory
-and you spin up a bunch of processes to handle it. You may want to change the `concurrency_level` (higher or lower, feel free to experiment),
-but we recommend using `:threads` and not `:processes` when doing so.
+```rb
+sync_with Cloud::S3 do |s3|
+  s3.encryption = :aes256
+end
+```
 
-For each `concurrency_level` you can handle one additional file concurrently. This means that if you set `concurrency_level = 50`, it means Backup will
-perform 50 operations at a time. Operations include:
+[Server-Side Encryption]: http://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html
 
-- Transfering a single file
-- Removing a single file
+**Reduced Redundancy Storage**
 
-So when Backup is busy mirroring your specified directories, it will perform 50 transfer/remove operations at the same time. It's very fast!
+You may configure your AWS S3 stored files to use [Reduced Redundancy Storage][] by adding the following:
+
+```rb
+sync_with Cloud::S3 do |s3|
+  s3.storage_class = :reduced_redundancy
+end
+```
 
 
 Rackspace Cloud Files
@@ -253,12 +298,9 @@ sync_with Cloud::CloudFiles do |cf|
   cf.username          = "my_username"
   cf.api_key           = "my_api_key"
   cf.container         = "my_container"
-  cf.auth_url          = "https://auth.api.rackspacecloud.com"
-  cf.servicenet        = false
   cf.path              = "/backups"
   cf.mirror            = true
-  cf.concurrency_type  = :threads
-  cf.concurrency_level = 50
+  cf.thread_count      = 10
 
   cf.directories do |directory|
     directory.add "/path/to/directory/to/sync"
@@ -267,43 +309,46 @@ sync_with Cloud::CloudFiles do |cf|
 end
 ```
 
-**Additional Notes**
+**File Size Limit**
 
-**Available Auth URLs**
+The maximum file size that can be transferred is 5 GiB. If a file is encountered that exceeds this limit, it will be
+skipped and a warning will be logged.
 
-- https://auth.api.rackspacecloud.com     (US - Default)
-- https://lon.auth.api.rackspacecloud.com (UK)
-
-**NOTE** Unlike RSync, which has the ability to transfer only parts of individual files, Rackspace Cloud Files does not support this
-and will have to transfer a whole file in order to update it. However, Rackspace Cloud Files does provide "checksums". This allows Backup to check
-if a file you synced up to Rackspace Cloud Files has or has not been updated locally since then. In the case that it has not changed, Backup will
-not re-upload it (and thus, save you bandwidth/system resources).
-
-Set `servicenet = true` if Backup runs on a Rackspace server. It will avoid transfer charges and it's more performant.
-
-When enabling mirroring (`cf.mirror = true`) Backup will keep an exact one-on-one mirror from your filesystem on Rackspace Cloud Files. This means
-that if you add a file to one of the mirrored directories on your filesystem, it will sync it to Rackspace Cloud Files. If you remove a file from
-one of these directories, it will also remove it from Rackspace Cloud Files.
-
-The `directory.add` method allows you to add any directories you want to sync from your filesystem to your Rackspace Cloud Files account.
-
-You can use the `concurrency_type` and `concurrency_level` to increase concurrency on file transfers. The recommended `concurrency_type` is `:threads`.
-Threads do not require additional memory to spin up, and for operations such as file transfers, they are absolutely excellent in parallel performance, so it is highly encouraged to
-use them. Processes on the other hand are discouraged, they consume a lot of ram and are likely to cause problems if your machine doesn't have a lot of memory
-and you spin up a bunch of processes to handle it. You may want to change the `concurrency_level` (higher or lower, feel free to experiment),
-but we recommend using `:threads` and not `:processes` when doing so.
-
-For each `concurrency_level` you can handle one additional file concurrently. This means that if you set `concurrency_level = 50`, it means Backup will
-perform 50 operations at a time. Operations include:
-
-- Transferring a single file
-- Removing a single file
-
-So when Backup is busy mirroring your specified directories, it will perform 50 transfer/remove operations at the same time. It's very fast!
+Unlike the CloudFiles [Storage](Storages), SLO support is not available. Keep in mind that if a failure occurs and a
+retry is attempted, the entire file is re-transmitted.
 
 
-Default Configuration for the RSync Syncer
-==========================================
+**Endpoints and Regions**
+
+By default, the US endpoint `identity.api.rackspacecloud.com/v2.0` will be used.
+If you need to use another endpoint, specify the `auth_url`:
+
+```rb
+sync_with Cloud::CloudFiles do |cf|
+  cf.auth_url = 'lon.identity.api.rackspacecloud.com/v2.0'
+end
+```
+
+The default region is `:dfw` (Dallas). You may specify another region using:
+
+```rb
+sync_with Cloud::CloudFiles do |cf|
+  cf.region = :ord # Chicago
+end
+```
+
+If Backup is running on a Rackspace Cloud Server in the same data center as your Cloud Files server,
+you can enable the use of Rackspace's ServiceNet to avoid bandwidth charges by setting:
+
+```rb
+sync_with Cloud::CloudFiles do |cf|
+  cf.servicenet = true
+end
+```
+
+
+Default Configuration
+=====================
 
 If you want to create multiple RSync syncer objects then you might want to configure some default settings to reduce redundancy.
 For example, if you always want to enable mirroring and compression for RSync syncers, and you always want to use the
