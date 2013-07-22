@@ -14,18 +14,17 @@ Storages
 Amazon Simple Storage Service (S3)
 ----------------------------------
 
+You will need an Amazon AWS (S3) account. You can get one [here](http://aws.amazon.com/s3/).
+
 ``` rb
 store_with S3 do |s3|
   s3.access_key_id      = 'my_access_key_id'
   s3.secret_access_key  = 'my_secret_access_key'
   s3.region             = 'us-east-1'
   s3.bucket             = 'bucket-name'
-  s3.path               = '/path/to/my/backups'
-  s3.keep               = 10
+  s3.path               = 'path/to/backups'
 end
 ```
-
-You will need an Amazon AWS (S3) account. You can get one [here](http://aws.amazon.com/s3/).
 
 **[AWS Regions](http://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)**
 
@@ -40,10 +39,9 @@ You will need an Amazon AWS (S3) account. You can get one [here](http://aws.amaz
 
 **Multipart Uploading**
 
-Amazon's [Multipart Uploading](http://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html) will be used to upload
-each of your final package files which are larger than the default `chunk_size` of 5 MiB.
-Each package file less than or equal to the `chunk_size` will be uploaded using a single request.
-This may be changed using:
+Amazon's [Multipart Uploading][] will be used to upload each of your final package files which are larger than the
+default `chunk_size` of 5 MiB. Each package file less than or equal to the `chunk_size` will be uploaded using a single
+request. This may be changed using:
 
 ```rb
 store_with S3 do |s3|
@@ -51,6 +49,20 @@ store_with S3 do |s3|
   s3.chunk_size = 10 # MiB
 end
 ```
+
+Each file uploaded using Multipart Uploading can consist of up to 10,000 chunks. If the file being uploaded is too
+large to be divided into 10,000 chunks at the configured `chunk_size`, the `chunk_size` will be automatically
+adjusted and a warning will be logged. To enforce your desired `chunk_size`, you should use the [Splitter](Splitter).
+
+For example, with the default `chunk_size` of 5 MiB, the maximum file size would be 5 MiB * 10,000 (52,428,800,000 -
+or ~48.5 GiB). If your final backup package might be larger than this, you should configure the Splitter to
+`split_into_chunks_of 50_000` (chunk_size x 10,000).
+
+The maximum `chunk_size` is 5120 (5 GiB), but it's best to keep this small. First, this is the amount of data that will be
+retransmitted should a failure occur. Second, each `chunk_size` of data must be read into memory when uploading the chunk.
+
+[Multipart Uploading]: http://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html
+
 
 **Error Handling**
 
@@ -78,7 +90,7 @@ this integrity check, the error will be handled as stated above and the data wil
 
 **Server-Side Encryption**
 
-You may configure your AWS S3 stored files to use [Server-Side Encryption](http://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html) by adding the following:
+You may configure your AWS S3 stored files to use [Server-Side Encryption][] by adding the following:
 
 ```rb
 store_with S3 do |s3|
@@ -86,9 +98,11 @@ store_with S3 do |s3|
 end
 ```
 
+[Server-Side Encryption]: http://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html
+
 **Reduced Redundancy Storage**
 
-You may configure your AWS S3 stored files to use [Reduced Redundancy Storage](http://docs.aws.amazon.com/AmazonS3/latest/dev/Introduction.html#RRS) by adding the following:
+You may configure your AWS S3 stored files to use [Reduced Redundancy Storage][] by adding the following:
 
 ```rb
 store_with S3 do |s3|
@@ -96,25 +110,141 @@ store_with S3 do |s3|
 end
 ```
 
-Rackspace Cloud Files (Mosso)
------------------------------
+[Reduced Redundancy Storage]: http://docs.aws.amazon.com/AmazonS3/latest/dev/Introduction.html#RRS
+
+**Amazon Glacier**
+
+Backup does not have direct Amazon Glacier support. However, using AWS [Object Lifecycle Management][],
+you can setup rules to [transition objects to Glacier][]. A major benefit of this is that these these backups
+can be [restored using the S3 console][].
+
+
+**Cycling Backups**
+
+Backup's [Cycler](Cycling) may be used to keep a specified number of backups in storage.
+After each backup is performed, it will remove older backup package files based on the `keep` setting.
+
+However, you may want to consider using AWS [Object Lifecycle Management][] to [automatically remove][]
+your backups after a specified period of time. This may also be used in conjunction with Amazon Glacier,
+so you could transition backups to Glacier after a period of time, then have them automatically removed
+at a later date.
+
+
+[Object Lifecycle Management]: http://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html
+[transition objects to Glacier]: http://docs.aws.amazon.com/AmazonS3/latest/dev/object-archival.html
+[restored using the S3 console]: http://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects-console.html
+[automatically remove]: http://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectExpiration.html
+
+Rackspace Cloud Files
+---------------------
+
+You will need a Rackspace Cloud Files account. You can get one [here](http://www.rackspace.com/cloud/).
 
 ```rb
 store_with CloudFiles do |cf|
-  cf.api_key   = 'my_api_key'
-  cf.username  = 'my_username'
-  cf.container = 'my_container'
-  cf.path      = '/path/to/my/backups'
-  cf.keep      = 5
-  cf.auth_url  = 'lon.auth.api.rackspacecloud.com'
+  cf.api_key            = 'my_api_key'
+  cf.username           = 'my_username'
+  cf.container          = 'my_container'
+  cf.segments_container = 'my_segments_container' # must be different than `container`
+  cf.segment_size       = 5 # MiB
+  cf.path               = 'path/to/backups' # path within the container
 end
 ```
 
-The `cf.auth_url` option allows you to provide a non-standard auth URL for the Rackspace API. By default the US API will
-be used; to use a different region's API, provide the relevant URL for that region. The example above demonstrates usage
-for the London region.
+**Endpoints and Regions**
 
-You will need a Rackspace Cloud Files account. You can get one [here](http://www.rackspace.com/cloud/).
+By default, the US endpoint `identity.api.rackspacecloud.com/v2.0` will be used.
+If you need to use another endpoint, specify the `auth_url`:
+
+```rb
+store_with CloudFiles do |cf|
+  cf.auth_url = 'lon.identity.api.rackspacecloud.com/v2.0'
+end
+```
+
+The default region is `:dfw` (Dallas). You may specify another region using:
+
+```rb
+store_with CloudFiles do |cf|
+  cf.region = :ord # Chicago
+end
+```
+
+If Backup is running on a Rackspace Cloud Server in the same data center as your Cloud Files server,
+you can enable the use of Rackspace's ServiceNet to avoid bandwidth charges by setting:
+
+```rb
+store_with CloudFiles do |cf|
+  cf.servicenet = true
+end
+```
+
+**Static Large Object Support**
+
+When backup package files are stored, each file that is larger than `segment_size` will be created
+as a Static Large Object (SLO). Segments of `segment_size` are uploaded into your `segments_container`,
+then a SLO Manifest object is uploaded into your `container` which references all of it's associated segments.
+To retrieve your backup, you only have to download the files within your `container`.
+The segments are automatically streamed to you by the server when you download the SLO Manifest object.
+
+A SLO may have a maximum of 1,000 segments. If you use 5 MiB as your `segment_size`, then the maximum size
+of this object would be close to 5 GiB (1024^2 x 5 x 1000 = 5,242,880,000 bytes). If your final backup package
+is larger than this, Backup will automatically adjust your `segment_size` to fit the object within the 1,000
+segment limit _and log a warning_.
+
+To control the `segment_size` while allowing for larger backups, you should use the [Splitter](Splitter) to split your
+final backup package into files based on your `segment_size`. If your `segment_size` is 5 MiB, then you would
+configure the Splitter with `split_into_chunks_of 5000` (segment_size x 1,000).
+
+Each segment is uploaded using _chunked transfer encoding_ with a 1 MiB buffer, so `segment_size` will not affect
+memory usage. However, `segment_size` is the amount of data that will be re-transmitted should an error occur.
+Therefore, it's best to keep the `segment_size` low.
+
+
+**Cyling Backups**
+
+Backup's [Cycler](Cycling) may be used to keep a specified number of backups in storage.
+After each backup is performed, it will remove older backup package files based on the `keep` setting.
+
+You may alternately use the `days_to_keep` setting to schedule your backup to removed after the specified
+number of days by the Rackspace Cloud Files server.
+
+```rb
+store_with CloudFiles do |cf|
+  cf.days_to_keep = 90
+end
+```
+
+If you are transitioning from using `keep` to `days_to_keep`, you should leave your `keep` setting configured until all
+previous backups that were stored using `keep` are removed by the Cycler. As long as `keep` is configured, all backups
+performed while `days_to_keep` is also configured will be tracked by the Cycler. These backups will count towards the
+number of backups stored so the Cycler knows when to remove those stored prior to using `days_to_keep`. The Cycler will
+not attempt to remove any backup that was stored with `days_to_keep` set.
+
+
+**Error Handling**
+
+Each request involved in transmitting your package files will be retried if an error occurs. By default, each failed
+request will be retried 10 times, pausing 30 seconds before each retry. These defaults may be changed using:
+
+```rb
+store_with CloudFiles do |cf|
+  cf.max_retries = 10
+  cf.retry_waitsec = 30
+end
+```
+When an error occurs that causes Backup to retry the request, the error will be logged. Note that these messages
+will be logged as _informational_ messages, so they will not generate warnings.
+
+If the request being retried was a failed request to upload a SLO segment, only that `segment_size` of the package
+file being uploaded will be re-transmitted.
+
+
+**Data Integrity**
+
+All data is uploaded along with a MD5 checksum which Cloud Files uses to verify the data received. If the data uploaded
+fails this integrity check, the error will be handled as stated above and the data will be retransmitted.
+
 
 Ninefold Cloud Storage
 ----------------------
@@ -175,7 +305,7 @@ values, you can do so as follows:
 ```rb
 store_with Dropbox do |db|
   db.chunk_size     = 4 # MiB
-  db.chunk_retries  = 10
+  db.max_retries    = 10
   db.retry_waitsec  = 30
 end
 ```
