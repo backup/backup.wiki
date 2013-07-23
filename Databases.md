@@ -67,6 +67,9 @@ This dump file will be stored within your final backup _package_ as `databases/P
 If a [Compressor](Compressors) has been added to the backup, the database dump will be piped through
 the selected compressor. So, if Gzip is the selected compressor, the output would be `databases/PostgreSQL.sql.gz`.
 
+You may also have the `pg_dump` or `pg_dumpall` command run as another user using `sudo` by specifying `db.sudo_user`.
+Running these commands as the superuser eliminates the need to provide a password.
+
 
 MongoDB
 -------
