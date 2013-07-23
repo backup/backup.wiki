@@ -262,10 +262,8 @@ end
 **File Size Limit**
 
 The maximum file size that can be transferred is 5 GiB. If a file is encountered that exceeds this limit, it will be
-skipped and a warning will be logged.
-
-Unlike the S3 [Storage](Storages), Multipart Uploading is not used. Keep in mind that if a failure occurs and a retry is
-attempted, the entire file is re-transmitted.
+skipped and a warning will be logged. Unlike the S3 [Storage](Storages), Multipart Uploading is not used. Keep in mind
+that if a failure occurs and a retry is attempted, the entire file is re-transmitted.
 
 **Server-Side Encryption**
 
@@ -312,10 +310,8 @@ end
 **File Size Limit**
 
 The maximum file size that can be transferred is 5 GiB. If a file is encountered that exceeds this limit, it will be
-skipped and a warning will be logged.
-
-Unlike the CloudFiles [Storage](Storages), SLO support is not available. Keep in mind that if a failure occurs and a
-retry is attempted, the entire file is re-transmitted.
+skipped and a warning will be logged. Unlike the CloudFiles [Storage](Storages), SLO support is not available. Keep in
+mind that if a failure occurs and a retry is attempted, the entire file is re-transmitted.
 
 
 **Endpoints and Regions**
