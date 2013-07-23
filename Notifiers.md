@@ -9,6 +9,7 @@ Notifiers
 - Prowl
 - Hipchat
 - Pushover
+- HttpPost
 
 Examples
 --------
@@ -273,6 +274,90 @@ of 7,500 messages per month per application (API) key.
 Please read the [Pushover API documentation](https://pushover.net/api) for further details of the configuration parameters. Registration
 is free, but you do need to purchase the device clients.
 
+
+HttpPost
+--------
+
+```rb
+notify_by HttpPost do |post|
+  post.on_success = true
+  post.on_warning = true
+  post.on_failure = true
+
+  # URI to post the notification to.
+  # Port may be specified if needed.
+  # If Basic Authentication is required, supply user:pass.
+  post.uri = 'https://user:pass@your.domain.com:8443/path'
+
+  ##
+  # Optional
+  #
+  # Additional headers to send.
+  # post.headers = { 'Authentication' => 'my_auth_info' }
+  #
+  # Additional form params to post.
+  # post.params = { 'auth_token' => 'my_token' }
+  #
+  # Successful response codes. Default: 200
+  # post.success_codes = [200, 201, 204]
+  #
+  # Defaults to true on most systems.
+  # Force with +true+, disable with +false+
+  # post.ssl_verify_peer = false
+  #
+  # Supplied by default. Override with a custom 'cacert.pem' file.
+  # post.ssl_ca_file = '/my/cacert.pem'
+end
+```
+
+The `HttpPost` Notifier allows you to POST the result status of your backup to the URI of your choosing.
+
+By default, the notifier will post the following parameters:
+
+- `status`
+
+  The value of `status` will be one of `success`, `warning` or `failure`.
+
+- `message`
+
+  If your backup model was defined as `Backup::Model.new(:my_backup, 'My Backup')`, then a success message
+  would be `Backup::Success My Backup (my_backup)`. The `message` may be overridden in `params`. If set to
+  `nil`, then the `message` parameter will not be sent.
+
+Notifiers are retried if failures occur, and therefore `success_codes` should be set to the return codes
+that would be acceptable for your POST. By default, only a return code of `200` will be considered successful.
+Any other return code would cause Backup to retry sending the notification.
+
+
+Nagios
+------
+
+```rb
+notify_by Nagios do |nagios|
+  nagios.on_success = true
+  nagios.on_warning = true
+  nagios.on_failure = true
+
+  nagios.nagios_host  = 'nagioshost'
+  nagios.nagios_port  = 5667
+  nagios.service_name = 'My Backup'
+  nagios.service_host = 'backuphost'
+end
+```
+
+The Nagios Notifier allows you to send notifications to a central monitoring server running [Nagios](http://www.nagios.org/).
+It uses the [NSCA][] (Nagios Service Check Acceptor) addon, available from the [Nagios SourceForge][] project page.
+The Notifier sends `service_host`, `service_name`, the model's exit status code and a message to the `nagios_host`.
+
+Model exit status codes are:
+
+  - **0**: Successful
+  - **1**: Successful with Warnings
+  - **2**: Failed, but other triggers will be processed.
+  - **3**: Failed, no other triggers will be processed.
+
+[NSCA]: http://exchange.nagios.org/directory/Addons/Passive-Checks/NSCA--2D-Nagios-Service-Check-Acceptor/details
+[Nagios SourceForge]: http://sourceforge.net/projects/nagios/files/
 
 Default Configuration
 =====================
