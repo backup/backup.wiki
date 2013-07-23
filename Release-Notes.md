@@ -8,6 +8,82 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.7.0
+-----
+
+- **S3 [Storage](Storages)**
+
+  - Fixes an issue where it was a possible for the request to complete a multipart upload to fail without any
+    retries or failure/warnings indicated.
+
+  - If `chunk_size` is too small to accommodate the file being uploaded using multipart uploading, the `chunk_size`
+    will now be automatically adjusted and a warning will be logged. The [Splitter](Splitter) should be used to
+    enforce your desired `chunk_size`. See the [Storages](Storages) page for details.
+
+  - Now works with ruby-1.8.7
+
+- **CloudFiles [Storage](Storages)**
+
+  - `region` may now be configured.
+
+  - Support for Static Large Objects (SLO) has been added. This is disabled by default for backward compatibility,
+    but may be enabled by simply configuring a `segments_container` and `segment_size`. See the [Storages](Storages)
+    page for details.
+
+  - All failed request will now be retried. By default, 10 retries will be attempted with a 30 second pause between,
+    which may be changed by configuring `max_retries` and `retry_waitsec`.
+
+  - All files stored may now be scheduled for deletion by the server using the new `days_to_keep` option. This would
+    be used in lieu of the [Cycler](Cycler). Both may be set, however, to easily transition from using `keep` to using
+    `days_to_keep`. See the [Storages](Storages) page for details.
+
+  - Backup package files being removed by the [Cycler](Cycler) are now removed using a bulk delete request.
+
+- **Cloud [Syncers](Syncers)** (both S3 and CloudFiles)
+
+  - Syncers no longer make HEAD requests for each remote file while collecting the remote file's ETag. These are now
+    simply taken from one or more `get_bucket` calls, greatly reducing the number of requests during Syncer operation.
+
+  - All files to be removed from the server (if the `mirror` option is set) are now removed after all transfers have
+    occurred and are removed using bulk delete requests. Again, reducing the number of requests. Any errors occurring
+    while removing objects are also now logged as warnings, instead of causing the job to fail.
+
+  - All file transfers (and delete requests) are now retried when errors occur. By default, 10 retries will be attempted
+    with a 30 second pause between, which may be adjusted using `max_retries` and `retry_waitsec`.
+
+  - Syncers will now skip files too large to transfer and log a warning.
+
+- **S3 [Syncer](Syncers)**
+
+  - Now supports Server-Side Encryption and the use of Reduced Redundancy storage.
+
+- **CloudFiles [Syncer](Syncers)**
+
+  - `region` may now be configured.
+
+- **[Notifiers](Notifiers)**
+
+  - Added a `HttpPost` Notifier.
+  - Added a `Nagios` Notifier.
+  - The `Mail` Notifier nows works with ruby-1.8.7.
+  - The `Mail` Notifier's `:exim` delivery method now works.
+
+- **[Databases](Databases)**
+
+  - Added a `sudo_user` option for `PostgreSQL`.
+
+
+#### Deprecations
+
+- **Dropbox [Storage](Storages)**
+
+  - The `chunk_retries` setting has been renamed to `max_retries` for consistency.
+
+- **Cloud [Syncers](Syncers)** (both S3 and CloudFiles)
+
+  - `concurrency_type` and `concurrency_level` settings have been removed. Concurrency is now only supported using
+    threads, and a new `thread_count` setting has been added to configured the desired number of threads to use.
+
 3.6.0
 -----
 
