@@ -22,6 +22,7 @@ Backup::Model.new(:my_backup, 'My Backup') do
     db.password           = "my_password"
     db.host               = "localhost"
     db.port               = 3306
+    # supplying a `socket` negates `host` and `port`
     db.socket             = "/tmp/mysql.sock"
     # Note: when using `skip_tables` with the `db.name = :all` option,
     # table names must be prefixed with a database name.
