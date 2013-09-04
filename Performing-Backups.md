@@ -191,6 +191,59 @@ The `backup perform` command will exit with the following status codes:
 **2**: All triggers were _processed_, but some failed.
 **3**: A fatal error caused Backup to exit. Some triggers may not have been processed.
 
+Passing Arbitrary Variables
+---------------------------
+
+If you wish to pass in parameters other then the predefined Command Line
+Options, you can do so using environment-variables. For example:
+
+    $ DB_NAME=my_app_production STORAGE_PATH=~/backups/production backup perform --trigger my_backup
+
+Then, you can access these in the `my_backup.rb` model:
+
+```rb
+Backup::Model.new(:my_backup, 'Description for my_backup') do
+  database MongoDB do |db|
+    db.name = ENV["DB_NAME"] || "default_name"
+    #...
+  end
+
+  store_with Local do |local|
+    local.path = ENV['STORAGE_PATH']
+  end
+end
+```
+
+Or you can use a single environment-variable to setup a number of local variables:
+
+    $ BACKUP_ENV=production backup perform --trigger my_backup
+
+Then, configure your model using:
+
+```rb
+Backup::Model.new(:my_backup, 'Description for my_backup') do
+  case ENV['BACKUP_ENV']
+  when 'production'
+    db_name = 'my_app_production'
+    storage_path = '~/backups/production'
+  when 'development'
+    db_name = 'my_app_development'
+    storage_path = '~/backups/development'
+  else
+    raise 'you must provide BACKUP_ENV'
+  end
+
+  database MongoDB do |db|
+    db.name = db_name
+    #...
+  end
+
+  store_with Local do |local|
+    local.path = storage_path
+  end
+end
+```
+
 
 [Archives]: Archives
 [Cycling]: Cycling
