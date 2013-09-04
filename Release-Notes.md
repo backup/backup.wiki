@@ -8,6 +8,14 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+
+3.7.1
+-----
+
+- `SIGINT` (ctrl-c) will now cleanly exit.
+- The `Syslog` [Logger](Logging) will no longer raise errors if the log message contains format sequences.
+
+
 3.7.0
 -----
 
