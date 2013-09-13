@@ -10,6 +10,11 @@ Storages
 - Remote Server (Protocols: FTP, SFTP, SCP, RSync)
 - Local Storage
 
+**Third gems for support more storages:**
+
+- [backup-aliyun](https://github.com/huacnlee/backup-aliyun/) - Aliyun OSS (oss.aliyun.com)
+- [backup-kanbox](https://github.com/huacnlee/backup-kanbox/) - Kanbox (kanbox.com)
+- [backup2qiniu](https://github.com/lidaobing/backup2qiniu/) - Qiniu (qiniu.com)
 
 Amazon Simple Storage Service (S3)
 ----------------------------------
