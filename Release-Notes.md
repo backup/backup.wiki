@@ -8,6 +8,10 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.7.2
+-----
+
+- Fix [S3 Syncer](Syncers) under ruby-1.8.7 when directory on the server contains more than 1000 files.
 
 3.7.1
 -----
