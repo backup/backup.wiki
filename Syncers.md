@@ -140,6 +140,14 @@ Backup::Model.new(:my_backup, 'My Backup') do
     rsync.directories do |directory|
       directory.add "/var/apps/my_app/public/uploads"
       directory.add "/var/apps/my_app/logs"
+
+      # Exclude files/folders.
+      # Each pattern will be passed to rsync's `--exclude` option.
+      #
+      # Note: rsync is run using the `--archive` option,
+      #       so be sure to read the `FILTER RULES` in `man rsync`.
+      directory.exclude '*~'
+      directory.exclude 'tmp/'
     end
 
     ##
@@ -167,6 +175,12 @@ sync_with RSync::Local do |rsync|
   rsync.directories do |directory|
     directory.add "/var/apps/my_app/public/uploads"
     directory.add "/var/apps/my_app/logs"
+
+    # Exclude files/folders.
+    # Each pattern will be passed to rsync's `--exclude` option.
+    # rsync is run using the `--archive` option, so be sure to read the `FILTER RULES` in `man rsync`.
+    directory.exclude '*~'
+    directory.exclude 'tmp/'
   end
 end
 ```
@@ -233,8 +247,12 @@ Amazon S3
 
 ``` rb
 sync_with Cloud::S3 do |s3|
+  # AWS Credentials
   s3.access_key_id     = "my_access_key_id"
   s3.secret_access_key = "my_secret_access_key"
+  # Or, to use a IAM Profile:
+  # s3.use_iam_profile = true
+
   s3.bucket            = "my-bucket"
   s3.region            = "us-east-1"
   s3.path              = "/backups"
@@ -244,6 +262,12 @@ sync_with Cloud::S3 do |s3|
   s3.directories do |directory|
     directory.add "/path/to/directory/to/sync"
     directory.add "/path/to/other/directory/to/sync"
+
+    # Exclude files/folders.
+    # The pattern may be a shell glob pattern (see `File.fnmatch`) or a Regexp.
+    # All patterns will be applied when traversing each added directory.
+    directory.exclude '**/*~'
+    directory.exclude /\/tmp$/
   end
 end
 ```
@@ -303,6 +327,12 @@ sync_with Cloud::CloudFiles do |cf|
   cf.directories do |directory|
     directory.add "/path/to/directory/to/sync"
     directory.add "/path/to/other/directory/to/sync"
+
+    # Exclude files/folders from the sync.
+    # The pattern may be a shell glob pattern (see `File.fnmatch`) or a Regexp.
+    # All patterns will be applied when traversing each added directory.
+    directory.exclude '**/*~'
+    directory.exclude /\/tmp$/
   end
 end
 ```
