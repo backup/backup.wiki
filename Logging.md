@@ -75,7 +75,6 @@ Use of `--no-logfile` on the command line would override a setting of `true` in 
 
 When disabled, `--log-path` will not be used or created.
 
-
 **logfile.log_path**
 
 Setting this is equivalent to using the `--log-path` command line option. By default, this is set to `'log'`.
@@ -91,6 +90,10 @@ Before each `backup perform` command is run, the `backup.log` file will be trunc
 leaving only the most recent entries. By default, `max_bytes` is set to `500K`.
 
 Note that truncation only occurs once before all models matching the given trigger(s) are performed.
+
+**Note:** If you plan to run triggers using a non-root user AND the root user (or via sudo),
+and `--log_path` will be the same for these jobs, be sure to run the first job with the non-root user
+so the log file won't be initially created with root-only write access.
 
 
 Syslog Options
