@@ -8,6 +8,20 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.8.0
+-----
+
+- Allow AWS IAM Profile to be used with the [S3 Storage](Storages) and [S3 Syncer](Syncers).
+
+- Allow passing SSH connection options for the [SFTP Storage](Storages).
+
+- Add ability to exclude files/folders from all [Syncers](Syncers).
+
+- [Archives](Archives) now use tar's `--files-from` option to avoid command-line argument list limitations.
+
+- Fix log truncation for [Logger::Logfile](Logging) so running a job as `root` (or via sudo) won't
+  cause the log file to have root-only write access.
+
 3.7.2
 -----
 
