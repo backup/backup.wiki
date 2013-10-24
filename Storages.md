@@ -18,8 +18,12 @@ You will need an Amazon AWS (S3) account. You can get one [here](http://aws.amaz
 
 ``` rb
 store_with S3 do |s3|
-  s3.access_key_id      = 'my_access_key_id'
-  s3.secret_access_key  = 'my_secret_access_key'
+  # AWS Credentials
+  s3.access_key_id     = "my_access_key_id"
+  s3.secret_access_key = "my_secret_access_key"
+  # Or, to use a IAM Profile:
+  # s3.use_iam_profile = true
+
   s3.region             = 'us-east-1'
   s3.bucket             = 'bucket-name'
   s3.path               = 'path/to/backups'
@@ -346,6 +350,9 @@ store_with SFTP do |server|
   server.port     = 22
   server.path     = '~/backups/'
   server.keep     = 5
+
+  # Additional options for the SSH connection.
+  # server.ssh_options = {}
 end
 ```
 
@@ -360,6 +367,9 @@ store_with SCP do |server|
   server.port     = 22
   server.path     = '~/backups/'
   server.keep     = 5
+
+  # Additional options for the SSH connection.
+  # server.ssh_options = {}
 end
 ```
 
