@@ -1,9 +1,8 @@
 Splitter
 ========
-**Available as of Backup 3.0.20**
 
 ``` rb
-Backup::Model.new(:my_backup, 'Description for my_backup') do
+Model.new(:my_backup, 'Description for my_backup') do
   ##
   # Split [Splitter]
   #
@@ -33,14 +32,14 @@ It removes the file size constraints of remote storage locations such as Amazon 
 Every Backup model now consists of a new option: `split_into_chunks_of(int)` in megabytes. For example, say you wish to split any backups that exceed 500 megabytes in size.
 
 ``` rb
-Backup::Model.new(:my_backup, "My chunked backup in chunks of 500mb") do
+Model.new(:my_backup, "My chunked backup in chunks of 500mb") do
   split_into_chunks_of(500)
 
   # ... the rest of the usual configuration: storages, syncers, encryptors, compressors, notifiers, etc.
 end
 ```
 
-Simply specify the `split_into_chunks_of(int)` in your Backup::Model and backup will ensure all files exceeding 500mb will be split to ensure no files larger than 500mb will be uploaded to the storage location(s).
+Simply specify the `split_into_chunks_of(int)` in your Model and backup will ensure all files exceeding 500mb will be split to ensure no files larger than 500mb will be uploaded to the storage location(s).
 
 
 ### Assembling a backup that has been split in to multiple chunks
