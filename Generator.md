@@ -50,7 +50,7 @@ This will create a new file: `~/Backup/models/my_backup.rb` (the default locatio
 #
 # $ backup perform -t my_backup [-c <path_to_configuration_file>]
 #
-Backup::Model.new(:my_backup, 'Description for my_backup') do
+Model.new(:my_backup, 'Description for my_backup') do
   ##
   # Split [Splitter]
   #
@@ -255,7 +255,7 @@ configuration and component defaults. After which, it will load all of your back
 # If you need to use a utility other than the one Backup detects,
 # or a utility can not be found in your $PATH.
 #
-#   Backup::Utilities.configure do
+#   Utilities.configure do
 #     tar       '/usr/bin/gnutar'
 #     redis_cli '/opt/redis/redis-cli'
 #   end
@@ -266,7 +266,7 @@ configuration and component defaults. After which, it will load all of your back
 # Logging options may be set on the command line, but certain settings
 # may only be configured here.
 #
-#   Backup::Logger.configure do
+#   Logger.configure do
 #     console.quiet     = true            # Same as command line: --quiet
 #     logfile.max_bytes = 2_000_000       # Default: 500_000
 #     syslog.enabled    = true            # Same as command line: --syslog
@@ -284,17 +284,43 @@ configuration and component defaults. After which, it will load all of your back
 # Set default options to be applied to components in all models.
 # Options set within a model will override those set here.
 #
-#   Backup::Storage::S3.defaults do |s3|
+#   Storage::S3.defaults do |s3|
 #     s3.access_key_id     = "my_access_key_id"
 #     s3.secret_access_key = "my_secret_access_key"
 #   end
 #
-#   Backup::Encryptor::OpenSSL.defaults do |encryption|
+#   Encryptor::OpenSSL.defaults do |encryption|
 #     encryption.password = "my_password"
 #     encryption.base64   = true
 #     encryption.salt     = true
 #   end
 
+##
+# Preconfigured Models
+#
+# Create custom models with preconfigured components.
+# Components added within the model definition will
+# +add to+ the preconfigured components.
+#
+#   preconfigure MyUserModel do
+#     archive :user_pictures do |archive|
+#       archive.add '~/pictures'
+#     end
+#  
+#     notify_by Mail do |mail|
+#       mail.to = 'admin@email.com'
+#     end
+#   end
+#
+#   MyUserModel.new(:john_smith, 'John Smith Backup') do
+#     archive :user_music do |archive|
+#       archive.add '~/music'
+#     end
+#  
+#     notify_by Mail do |mail|
+#       mail.to = 'john.smith@email.com'
+#     end
+#   end
 
 # * * * * * * * * * * * * * * * * * * * *
 #        Do Not Edit Below Here.
