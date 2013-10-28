@@ -13,7 +13,7 @@ Examples
 The following examples should be placed in your Backup configuration file.
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   # examples go here...
 end
 ```
@@ -143,7 +143,7 @@ If you fill in the password correctly, the target backup will be decrypted to th
 
 Note
 ----
-Only one Encryptor may be configured for each Backup::Model.
+Only one Encryptor may be configured for each Model.
 
 Also, note that adding an Encryptor will result in the final backup archive being encrypted _before_ it is split (if split).
 See the [Technical Overview](Technical-Overview) for details.
@@ -156,7 +156,7 @@ verbose and long. If you are using the same GPG key(s) to encrypt multiple backu
 GPG keys you will be using in Backup's default configuration.
 
 ``` rb
-Backup::Encryptor::GPG.defaults do |encryption|
+Encryptor::GPG.defaults do |encryption|
   encryption.keys = {}
 
   encryption.keys['joe@example.com'] = <<-KEY
@@ -192,13 +192,19 @@ Or, you can override the default recipients to use specific GPG keys:
 ```rb
 encrypt_with GPG do |encryption|
   encryption.recipients = 'mary@example.com'
+
+  # To add recipients to defaults, set your defaults as an Array:
+  #   encryption.recipients = ['admin@example.com']
+  # Then use:
+  #   encryption.recipients += ['mary@example.com', 'support@email.com']
+
 end
 ```
 
 You can set defaults for OpenSSL by using:
 
 ``` rb
-Backup::Encryptor::OpenSSL.defaults do |encryption|
+Encryptor::OpenSSL.defaults do |encryption|
   encryption.password = 'default_password'
   encryption.base64   = true
   encryption.salt     = true
