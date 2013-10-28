@@ -528,7 +528,7 @@ For example, to keep:
 Create the following backup model:
 
 ```rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   # Archives, Databases...
 
   # Make sure you compress your Archives and Databases
@@ -602,36 +602,3 @@ Once the `keep` limit has been reached, the oldest backup will be removed.
 Note that if `keep` is set to 5, then the 6th backup will be transferred and stored, _before_ the oldest is removed.
 
 For more information, see the [Cycling](https://github.com/meskyanichi/backup/wiki/Cycling) page.
-
-Default Configuration
-=====================
-
-If you are backing up to multiple storage locations, you may want to specify default configuration so that you don't
-have to rewrite the same lines of code for each of the same storage types. For example, say that the Amazon S3 storage
-always has the same `access_key_id` and `secret_access_key`. You could add the following to your `~/Backup/config.rb`:
-
-``` rb
-Backup::Storage::S3.defaults do |s3|
-  s3.access_key_id     = "my_access_key_id"
-  s3.secret_access_key = "my_secret_access_key"
-end
-```
-
-So now for every S3 database you wish to back up that requires the `access_key_id` and `secret_access_key` to be filled
-in with the defaults we just specified above, you may omit them in the actual `store_with` block, like so:
-
-``` rb
-store_with S3 do |s3|
-  s3.bucket = "some-bucket"
-  # no need to specify access_key_id
-  # no need to specify my_secret_access_key
-end
-```
-
-You would set defaults for `CloudFiles` by using:
-
-``` rb
-Backup::Storage::CloudFiles.defaults do |storage|
-  # ...and so forth for every supported storage location.
-end
-```
