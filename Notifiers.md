@@ -17,7 +17,7 @@ Examples
 The following examples should be placed in your Backup configuration file.
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   # examples go here...
 end
 ```
@@ -320,7 +320,7 @@ By default, the notifier will post the following parameters:
 
 - `message`
 
-  If your backup model was defined as `Backup::Model.new(:my_backup, 'My Backup')`, then a success message
+  If your backup model was defined as `Model.new(:my_backup, 'My Backup')`, then a success message
   would be `Backup::Success My Backup (my_backup)`. The `message` may be overridden in `params`. If set to
   `nil`, then the `message` parameter will not be sent.
 
@@ -359,45 +359,6 @@ Model exit status codes are:
 [NSCA]: http://exchange.nagios.org/directory/Addons/Passive-Checks/NSCA--2D-Nagios-Service-Check-Acceptor/details
 [Nagios SourceForge]: http://sourceforge.net/projects/nagios/files/
 
-Default Configuration
-=====================
-
-If you are planning to set up a Mail notifier for multiple Backup processes, it'll become quite verbose and redundant,
-very quickly. Consider setting up some default configuration. For example, if in most cases you want to use the same
-"sender" to send email notifications, you could set up a default Mail configuration, like so:
-
-``` rb
-Backup::Notifier::Mail.defaults do |mail|
-  mail.from                 = 'sender@email.com'
-  mail.to                   = 'receiver@email.com'
-  mail.address              = 'smtp.gmail.com'
-  mail.port                 = 587
-  mail.domain               = 'your.host.name'
-  mail.user_name            = 'sender@email.com'
-  mail.password             = 'my_password'
-  mail.authentication       = 'plain'
-  mail.encryption           = :starttls
-end
-```
-
-So now, every time you wish to setup Mail notifications for a Backup process,
-you only have to define the following inside the Backup::Model block:
-
-``` rb
-notify_by Mail
-```
-
-Then you won't have to specify all the SMTP configuration, sender, receiver, credentials, etc.
-It will always use the defaults unless you explicitly overwrite them within the `notify_by` block.
-
-For example, the `on_success`, `on_warning` and `on_failure` notifications are always `true` by default.
-To turn off `on_success` notifications, use:
-
-``` rb
-notify_by Mail do |mail|
-  mail.on_success = false
-end
-```
 
 Notifier Failures
 =================
@@ -410,8 +371,9 @@ notify_by Mail do |mail|
   mail.max_retries = 5
   mail.retry_waitsec = 60
 end
-# OR...
-Backup::Notifier::Mail.defaults do |mail|
+
+# Or as defaults:
+Notifier::Mail.defaults do |mail|
   mail.max_retries = 5
   mail.retry_waitsec = 60
 end
