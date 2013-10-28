@@ -12,14 +12,12 @@ to use a specific version of a utility that is different than the one Backup det
 In these cases, you may configure the full path to the utility needed in your `config.rb` using the following:
 
 ```rb
-Backup::Utilities.configure do
+Utilities.configure do
   # General Utilites
   tar   '/path/to/tar'
   tar_dist :gnu   # or :bsd
   cat   '/path/to/cat'
   split '/path/to/split'
-  find  '/path/to/find'
-  xargs '/path/to/xargs'
   sudo  '/path/to/sudo'
   chown '/path/to/chown'
 
@@ -65,6 +63,6 @@ For information about the differences between **GNU** and **BSD** `tar`, see the
 **NOTE:**
 Many of Backup's components have their own configuration settings to specify the path to a utility if needed. For
 example, you may have a `MySQL` backup where you have to use the `mysqldump_utility` configuration setting so Backup can
-find the `mysqldump` utility. In this case, that setting would override the path set using `Backup::Utilities.configure`
+find the `mysqldump` utility. In this case, that setting would override the path set using `Utilities.configure`
 above. However, these component-level settings may soon be deprecated. It is recommended that you use the
-`Backup::Utilities.configure` block in your `config.rb` if you need to specify the path to a utility.
+`Utilities.configure` block in your `config.rb` if you need to specify the path to a utility.
