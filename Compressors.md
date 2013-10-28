@@ -11,7 +11,7 @@ Examples
 The following examples should be placed in your Backup configuration file.
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   # examples go here...
 end
 ```
@@ -59,30 +59,9 @@ It is recommended that you use each compressor's default settings, unless you ha
 Therefore, simply specifying `compress_with Gzip` or `compress_with Bzip2` should be sufficient.
 If you need to specify additional options, or would like to use a different compressor, see _Custom Compressor_ below.
 
-Only one Compressor may be configured for each Backup::Model. Adding a Compressor will cause all Database dumps and
+Only one Compressor may be configured for each Model. Adding a Compressor will cause all Database dumps and
 Archives for the model to be compressed. See the [Technical Overview](Technical-Overview) for details.
 
-Default Configuration
----------------------
-
-If you are planning to compress multiple backups and usually want to use the same options,  
-then you can set default compressor options like so:
-
-``` rb
-Backup::Compressor::Gzip.defaults do |compression|
-  compression.level = 9
-end
-```
-
-So now, every time you wish to compress a backup with Gzip using `level = 9`,  
-all you have to add to your configuration file is the following:
-
-``` rb
-compress_with Gzip
-```
-
-and you won't have to specify `compression.level = 9` since it is now the default option,
-unless overwritten within the `compress_with` block.
 
 Custom Compressor
 =================
@@ -107,7 +86,7 @@ i.e. `tar -cf - my_files/ | %compression.command% > my_files.tar.%compression.ex
 Also, note that setting defaults for the `Custom` compressor works the same as with `Gzip` and `Bzip2`.
 
 ```rb
-Backup::Compressor::Custom.defaults do |compressor|
+Compressor::Custom.defaults do |compressor|
   compressor.command = 'xz -1'
   compressor.extension = '.xz'
 end
