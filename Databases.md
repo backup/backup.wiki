@@ -14,7 +14,7 @@ MySQL
 -----
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   database MySQL do |db|
     # To dump all databases, set `db.name = :all` (or leave blank)
     db.name               = "my_database_name"
@@ -45,7 +45,7 @@ PostgreSQL
 ----------
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   database PostgreSQL do |db|
     # To dump all databases, set `db.name = :all` (or leave blank)
     db.name               = "my_database_name"
@@ -76,7 +76,7 @@ MongoDB
 -------
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   database MongoDB do |db|
     db.name               = "my_database_name"
     db.username           = "my_username"
@@ -123,7 +123,7 @@ Redis
 -----
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   database Redis do |db|
     ##
     # From `dbfilename` in your `redis.conf` under SNAPSHOTTING.
@@ -159,7 +159,7 @@ Riak
 -----
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   database Riak do |db|
     ##
     # The node from which to perform the backup.
@@ -205,40 +205,3 @@ this `database_id` is optional. However, if multiple Databases of the same type 
 then a `database_id` will be required for each. This `database_id` keeps the dumps from each Database separate.
 Therefore, if multiple Databases of a single type are detected on your _model_ and any of these do not define a
 `database_id`, one will be auto-generated and a warning will be logged.
-
-
-Default Configuration
-=====================
-
-If you are backing up multiple databases, you may want to specify default configuration so that you don't have to
-rewrite the same lines of code for each of the same database types. For example, say that the MySQL database always has
-the same `username`, `password` and `additional_options`. You could add the following in your `config.rb` file:
-
-``` rb
-Backup::Database::MySQL.defaults do |db|
-  db.username           = "my_username"
-  db.password           = "my_password"
-  db.additional_options = ["--single-transaction"]
-end
-```
-
-So now for every MySQL database you wish to back up that requires the `username`, `password` and `additional_options` to
-be filled in with the defaults we just specified above, you may omit them in the actual database block, like so:
-
-``` rb
-database MySQL do |db|
-  db.name = "my_database_name"
-  # no need to specify username
-  # no need to specify password
-  # no need to specify additional_options
-end
-```
-
-You can set defaults for MongoDB, by changing `Database::MySQL` to `Database::MongoDB`.
-
-``` rb
-Backup::Database::MongoDB.defaults do |db|
-  # ...and so forth for every supported database.
-end
-```
-
