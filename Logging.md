@@ -14,7 +14,7 @@ Additionally, these options may be configured within your `config.rb` file.
 
 ```ruby
 # Shown here with their default values
-Backup::Logger.configure do
+Logger.configure do
   # Console options:
   console.quiet = false
 
@@ -38,7 +38,7 @@ Console Options
 ---------------
 
 ```ruby
-Backup::Logger.configure do
+Logger.configure do
   console.quiet = true
 end
 ```
@@ -56,7 +56,7 @@ Logfile Options
 ---------------
 
 ```ruby
-Backup::Logger.configure do
+Logger.configure do
   logfile.enabled   = true
   logfile.log_path  = 'log'
   logfile.max_bytes = 500_000
@@ -100,7 +100,7 @@ Syslog Options
 --------------
 
 ```ruby
-Backup::Logger.configure do
+Logger.configure do
   syslog.enabled  = false
   syslog.ident    = 'backup'
   syslog.options  = Syslog::LOG_PID
@@ -168,7 +168,7 @@ Whenever Backup's Logger receives `:warn` level messages, this will cause Backup
 messages that can't be avoided for some reason, you can configure Backup's Logger to ignore these messages.
 
 ```rb
-Backup::Logger.configure do
+Logger.configure do
   ignore_warning 'that contains this string'
   ignore_warning /that matches this regexp/
 end
