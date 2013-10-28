@@ -4,7 +4,7 @@ Archives
 Archives are created using the `archive` command:
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   archive :my_archive do |archive|
     # Run the `tar` command using `sudo`
     archive.use_sudo
@@ -114,7 +114,7 @@ Compressing Archives
 To create a compressed archive, simply add a [Compressor](Compressors) to your Backup _model_.
 
 ```rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   archive :my_archive do |archive|
     # add/exclude files/folders
   end
