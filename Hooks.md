@@ -2,7 +2,7 @@ Before/After Hooks
 ==================
 
 ```rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   before do
     # your code
   end
