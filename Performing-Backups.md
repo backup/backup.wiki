@@ -12,7 +12,7 @@ relative to it's location. So, by default this will be: `~/Backup/models/`.
 Therefore, in order for the above command to work, a model must exist which defines the `my_backup` trigger.
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   # backup configuration...
 end
 ```
@@ -202,7 +202,7 @@ Options, you can do so using environment-variables. For example:
 Then, you can access these in the `my_backup.rb` model:
 
 ```rb
-Backup::Model.new(:my_backup, 'Description for my_backup') do
+Model.new(:my_backup, 'Description for my_backup') do
   database MongoDB do |db|
     db.name = ENV["DB_NAME"] || "default_name"
     #...
@@ -221,7 +221,7 @@ Or you can use a single environment-variable to setup a number of local variable
 Then, configure your model using:
 
 ```rb
-Backup::Model.new(:my_backup, 'Description for my_backup') do
+Model.new(:my_backup, 'Description for my_backup') do
   case ENV['BACKUP_ENV']
   when 'production'
     db_name = 'my_app_production'
