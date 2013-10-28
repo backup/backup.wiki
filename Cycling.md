@@ -23,7 +23,7 @@ cycling data.
 For example, to store your backup to 2 different servers using SFTP, you could do:
 
 ``` rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
 
   archive :my_archive do |archive|
     # archive some stuff...
