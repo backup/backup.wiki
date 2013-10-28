@@ -56,7 +56,7 @@ The `trigger` identifies the model and is set when it is defined.
 
 ``` rb
 # The trigger here is: my_backup
-Backup::Model.new(:my_backup, 'Description for my_backup') do
+Model.new(:my_backup, 'Description for my_backup') do
   # etc...
 end
 ```
