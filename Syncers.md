@@ -72,7 +72,7 @@ The configuration of `RSync::Push` and `RSync::Pull` are identical. Only the dir
 following shows all the configuration options, along with an explanation of use based on the `mode` of operation.
 
 ```rb
-Backup::Model.new(:my_backup, 'My Backup') do
+Model.new(:my_backup, 'My Backup') do
   sync_with RSync::Push do |rsync| # or: sync_with RSync::Pull do |rsync|
     ##
     # :ssh is the default mode if not specified.
@@ -371,44 +371,6 @@ sync_with Cloud::CloudFiles do |cf|
   cf.servicenet = true
 end
 ```
-
-
-Default Configuration
-=====================
-
-If you want to create multiple RSync syncer objects then you might want to configure some default settings to reduce redundancy.
-For example, if you always want to enable mirroring and compression for RSync syncers, and you always want to use the
-same server host, port and ssh_user, then you can do the following:
-
-``` rb
-Backup::Syncer::RSync::Push.defaults do |rsync|
-  rsync.host     = "123.45.678.90"
-  rsync.port     = 22
-  rsync.ssh_user = "my_username"
-  rsync.mirror   = true
-  rsync.compress = true
-end
-```
-
-With this in place, whenever you want to use the above default configuration
-you can just omit it from your backup models, like so:
-
-``` rb
-sync_with RSync::Push do |rsync|
-  rsync.path = "~/backups/for_my_other_app"
-
-  rsync.directories do |directory|
-    directory.add "/var/apps/my_other_app/public/uploads"
-    directory.add "/var/apps/my_other_app/logs"
-  end
-end
-```
-
-Since we didn't specify the `host`, `port`, `ssh_user`, `mirror` and `compress` options,
-it'll default to the values we specified in the configuration block.
-
-To set default configuration for S3 or CloudFiles, use `Backup::Syncer::Cloud::S3.defaults` and
-`Backup::Syncer::Cloud::CloudFiles.defaults`.
 
 Syncer ID
 ---------
