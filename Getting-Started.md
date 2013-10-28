@@ -23,7 +23,7 @@ The above generator will provide us with a backup model file (located in `~/Back
 #
 # $ backup perform -t my_backup [-c <path_to_configuration_file>]
 #
-Backup::Model.new(:my_backup, 'Description for my_backup') do
+Model.new(:my_backup, 'Description for my_backup') do
   ##
   # Split [Splitter]
   #
@@ -141,7 +141,7 @@ Now that you've setup your model, you can run this backup by issuing the followi
 The `my_backup` refers to the `:my_backup` symbol in:
 
 ``` rb
-Backup::Model.new(:my_backup, 'Description for my_backup') do
+Model.new(:my_backup, 'Description for my_backup') do
 ```
 
 When completed, you will find your backup in the `Storage` path you specified. There you will find a folder named after
