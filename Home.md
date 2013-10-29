@@ -15,6 +15,7 @@ Backup Documentation
   - [Technical Overview][]
 - Configuration
   - [Generator][]
+  - [Setting Defaults][]
   - [Logging][]
   - [Utilities][]
 - Data Sources and Filesystem
@@ -53,6 +54,7 @@ In The Wild...
 [Technical Overview]:       https://github.com/meskyanichi/backup/wiki/Technical-Overview
 [Release Notes]:            https://github.com/meskyanichi/backup/wiki/Release-Notes
 [Generator]:                https://github.com/meskyanichi/backup/wiki/Generator
+[Setting Defaults]:         https://github.com/meskyanichi/backup/wiki/Setting-Defaults
 [Logging]:                  https://github.com/meskyanichi/backup/wiki/Logging
 [Utilities]:                https://github.com/meskyanichi/backup/wiki/Utilities
 [Databases]:                https://github.com/meskyanichi/backup/wiki/Databases
