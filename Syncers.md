@@ -311,6 +311,22 @@ sync_with Cloud::S3 do |s3|
 end
 ```
 
+**Fog Options**
+
+If you need to pass additional options for fog, you can specify those using `fog_options`.
+
+```rb
+sync_with Cloud::S3 do |s3|
+  s3.fog_options = {
+    :path_style => true,
+    :persistent => true
+    :connection_options => { :tcp_nodelay => true } # these are Excon options
+  }
+end
+```
+These options will be merged into those used to establish the connection via fog.  
+e.g. `Fog::Storage.new({ :provider => 'AWS'}.merge(fog_options))`
+
 
 Rackspace Cloud Files
 ---------------------
@@ -371,6 +387,21 @@ sync_with Cloud::CloudFiles do |cf|
   cf.servicenet = true
 end
 ```
+
+**Fog Options**
+
+If you need to pass additional options for fog, you can specify those using `fog_options`.
+
+```rb
+sync_with Cloud::CloudFiles do |cf|
+  cf.fog_options = {
+    :persistent => true
+    :connection_options => { :tcp_nodelay => true } # these are Excon options
+  }
+end
+```
+These options will be merged into those used to establish the connection via fog.  
+e.g. `Fog::Storage.new({ :provider => 'Rackspace'}.merge(fog_options))`
 
 Syncer ID
 ---------
