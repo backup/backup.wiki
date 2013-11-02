@@ -133,6 +133,20 @@ your backups after a specified period of time. This may also be used in conjunct
 so you could transition backups to Glacier after a period of time, then have them automatically removed
 at a later date.
 
+**Fog Options**
+
+If you need to pass additional options for fog, you can specify those using `fog_options`.
+
+```rb
+store_with S3 do |s3|
+  s3.fog_options = {
+    :path_style => true,
+    :connection_options => { :nonblock => false } # these are Excon options
+  }
+end
+```
+These options will be merged into those used to establish the connection via fog.  
+e.g. `Fog::Storage.new({ :provider => 'AWS'}.merge(fog_options))`
 
 [Object Lifecycle Management]: http://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html
 [transition objects to Glacier]: http://docs.aws.amazon.com/AmazonS3/latest/dev/object-archival.html
@@ -248,6 +262,21 @@ file being uploaded will be re-transmitted.
 
 All data is uploaded along with a MD5 checksum which Cloud Files uses to verify the data received. If the data uploaded
 fails this integrity check, the error will be handled as stated above and the data will be retransmitted.
+
+**Fog Options**
+
+If you need to pass additional options for fog, you can specify those using `fog_options`.
+
+```rb
+store_with CloudFiles do |cf|
+  cf.fog_options = {
+    :persistent => true,
+    :connection_options => { :nonblock => false } # these are Excon options
+  }
+end
+```
+These options will be merged into those used to establish the connection via fog.  
+e.g. `Fog::Storage.new({ :provider => 'Rackspace'}.merge(fog_options))`
 
 
 Ninefold Cloud Storage
