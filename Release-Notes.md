@@ -8,6 +8,15 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.9.0
+-----
+
+- Adds ability to create custom `Models` in your `config.rb` with preconfigured components.
+  See the [Setting Defaults](Setting-Defaults) page for details.
+
+- Additional options to pass to fog (and excon) may now be configured
+  for the S3 and CloudFiles [Storages](Storages) and [Syncers](Syncers)
+
 3.8.0
 -----
 
