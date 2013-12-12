@@ -10,6 +10,7 @@ Notifiers
 - Hipchat
 - Pushover
 - HttpPost
+- Nagios
 
 Examples
 --------
