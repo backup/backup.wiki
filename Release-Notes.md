@@ -8,6 +8,15 @@ However, the use of deprecated options will cause your backup jobs to complete "
 your configuration files are updated. You can check your current configuration using `backup check`.
 See the [The Command Line Utility](The-Command-Line-Utility) page for details.
 
+3.10.0
+------
+
+- The S3 [Storage](Storages) and [Syncer](Syncers) can now handle deleting more than 1000 objects.
+
+- The suffix length for the [Splitter](Splitter) may now be configured (defaults to 2).
+
+- The Redis [Database](Databases) will now retry `invoke_save` if a `SAVE` is already in progress.
+
 3.9.0
 -----
 
