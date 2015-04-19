@@ -1,1 +1,1 @@
-The Backup documentation has moved to <http://meskyanichi.github.io/backup>
+The Backup documentation has moved to <http://backup.github.io/backup>
